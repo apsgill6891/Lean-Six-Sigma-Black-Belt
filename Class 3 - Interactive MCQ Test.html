@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lean Six Sigma Black Belt — Class 3 Interactive MCQ Test</title>
+<style>
+  :root{
+    --navy:#1F3864; --blue:#2E75B6; --light:#D9E2F3;
+    --green:#3F7E3F; --greenbg:#E2EFDA; --red:#B23A3A; --redbg:#F8E1E1;
+    --tip:#FFF2CC; --tipb:#BF9000;
+    --bg:#eef1f6; --card:#ffffff; --ink:#222; --mut:#666;
+    --optbg:#ffffff; --optborder:#d8dee8; --opthover:#f6f9ff;
+    --grey:#F2F2F2; --keyfill:#eef4ff; --headtext:#ffffff;
+    --shadow:rgba(0,0,0,.07); --hdrgrad1:#1F3864; --hdrgrad2:#2E75B6;
+  }
+  body.dark{
+    --navy:#9db8e0; --blue:#6f9fd8; --light:#2a3346;
+    --green:#7ec77e; --greenbg:#22351f; --red:#e58a8a; --redbg:#3a2020;
+    --tip:#3a3320; --tipb:#e8c75a;
+    --bg:#13161c; --card:#1d2330; --ink:#e6e9ef; --mut:#9aa3b2;
+    --optbg:#242b3a; --optborder:#3a4458; --opthover:#2b3446;
+    --grey:#222a38; --keyfill:#26324a; --headtext:#0f1320;
+    --shadow:rgba(0,0,0,.5); --hdrgrad1:#243a63; --hdrgrad2:#2c5283;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.5;
+    padding:24px 14px 60px; transition:background .25s,color .25s;
+  }
+  .wrap{max-width:780px;margin:0 auto;}
+  header{
+    background:linear-gradient(135deg,var(--hdrgrad1),var(--hdrgrad2));
+    color:#fff;border-radius:14px;padding:24px 28px;margin-bottom:18px;
+    box-shadow:0 4px 14px var(--shadow);position:relative;
+  }
+  header h1{font-size:21px;letter-spacing:.3px;padding-right:54px;}
+  header p{font-size:14px;opacity:.9;margin-top:4px;}
+  #darkBtn{
+    position:absolute;top:20px;right:22px;width:38px;height:38px;
+    border:0;border-radius:50%;cursor:pointer;font-size:18px;
+    background:rgba(255,255,255,.18);color:#fff;line-height:1;
+  }
+  #darkBtn:hover{background:rgba(255,255,255,.32);}
+  .panel{
+    background:var(--card);border-radius:14px;padding:22px 24px;
+    box-shadow:0 2px 10px var(--shadow);margin-bottom:16px;transition:background .25s;
+  }
+  .controls{display:flex;flex-wrap:wrap;gap:16px;align-items:center;}
+  .ctl-group{flex:1;min-width:230px;}
+  .ctl-group h3{font-size:13px;text-transform:uppercase;letter-spacing:.6px;
+    color:var(--mut);margin-bottom:8px;}
+  .seg{display:flex;border:2px solid var(--blue);border-radius:9px;overflow:hidden;}
+  .seg button{flex:1;border:0;background:var(--card);color:var(--blue);
+    padding:9px 8px;font-size:13px;font-weight:600;cursor:pointer;}
+  .seg button.on{background:var(--blue);color:#fff;}
+  .modehint{font-size:12px;color:var(--mut);margin-top:7px;}
+  .btn{border:0;border-radius:9px;padding:11px 20px;font-size:14px;
+    font-weight:700;cursor:pointer;transition:transform .05s,filter .15s;}
+  .btn:active{transform:scale(.98);}
+  .btn-primary{background:var(--navy);color:var(--headtext);}
+  .btn-primary:hover{filter:brightness(1.15);}
+  .btn-ghost{background:var(--grey);color:var(--navy);}
+  .btn-ghost:hover{filter:brightness(.96);}
+  .btn:disabled{opacity:.4;cursor:not-allowed;}
+  .startrow{margin-top:20px;text-align:center;}
+  .startrow .btn{font-size:16px;padding:14px 40px;}
+  .topbar{display:flex;justify-content:space-between;align-items:center;
+    font-size:13px;color:var(--mut);margin-bottom:10px;}
+  .topbar b{color:var(--navy);}
+  .pbar{height:8px;background:var(--light);border-radius:6px;overflow:hidden;margin-bottom:18px;}
+  .pfill{height:100%;background:linear-gradient(90deg,var(--blue),var(--navy));width:0;transition:width .3s;}
+  .qtag{display:inline-block;background:var(--light);color:var(--navy);
+    font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+    padding:3px 9px;border-radius:20px;margin-bottom:10px;}
+  .qtext{font-size:17px;font-weight:600;margin-bottom:16px;color:var(--ink);}
+  .opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;
+    background:var(--optbg);border:2px solid var(--optborder);border-radius:11px;
+    padding:13px 15px;margin-bottom:10px;cursor:pointer;font-size:15px;color:var(--ink);
+    transition:border-color .12s,background .12s;}
+  .opt:hover:not(.locked){border-color:var(--blue);background:var(--opthover);}
+  .opt .key{flex:none;width:25px;height:25px;border-radius:50%;
+    background:var(--light);color:var(--navy);font-weight:700;font-size:13px;
+    display:flex;align-items:center;justify-content:center;}
+  .opt.sel{border-color:var(--blue);background:var(--keyfill);}
+  .opt.sel .key{background:var(--blue);color:#fff;}
+  .opt.correct{border-color:var(--green);background:var(--greenbg);}
+  .opt.correct .key{background:var(--green);color:#fff;}
+  .opt.wrong{border-color:var(--red);background:var(--redbg);}
+  .opt.wrong .key{background:var(--red);color:#fff;}
+  .opt.locked{cursor:default;}
+  .mark{margin-left:auto;font-weight:800;font-size:16px;}
+  .explain{border-left:5px solid var(--tipb);background:var(--tip);
+    border-radius:8px;padding:12px 15px;margin-top:6px;font-size:14px;
+    display:none;color:var(--ink);}
+  .explain.show{display:block;}
+  .explain b{color:var(--tipb);}
+  .navrow{display:flex;justify-content:space-between;gap:10px;margin-top:18px;}
+  .scorebig{font-size:54px;font-weight:800;text-align:center;color:var(--navy);line-height:1;}
+  .scoresub{text-align:center;font-size:15px;color:var(--mut);margin-top:6px;}
+  .verdict{text-align:center;font-weight:800;font-size:20px;margin:14px 0;}
+  .pass{color:var(--green);}
+  .fail{color:var(--red);}
+  .ring{width:160px;height:160px;margin:6px auto 4px;position:relative;}
+  .ring svg{transform:rotate(-90deg);}
+  .ring .ctr{position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;}
+  .review h3{margin:18px 0 8px;color:var(--navy);font-size:16px;}
+  .rv{border:1px solid var(--optborder);border-radius:10px;padding:12px 14px;margin-bottom:9px;font-size:14px;}
+  .rv .rvq{font-weight:600;margin-bottom:6px;}
+  .rv .rvline{font-size:13px;margin:2px 0;}
+  .rv .ok{color:var(--green);font-weight:600;}
+  .rv .no{color:var(--red);font-weight:600;}
+  .rv .rvtag{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;}
+  .hide{display:none;}
+  .foot{text-align:center;font-size:12px;color:var(--mut);margin-top:10px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <button id="darkBtn" title="Toggle dark mode">&#9790;</button>
+    <h1>Lean Six Sigma Black Belt — Class 3 MCQ Test</h1>
+    <p>Interactive practice exam · Project Charter, Process Mapping &amp; Measure begins</p>
+  </header>
+
+  <div class="panel" id="startScreen">
+    <div class="controls">
+      <div class="ctl-group">
+        <h3>Feedback mode</h3>
+        <div class="seg" id="modeSeg">
+          <button data-mode="instant" class="on">Instant feedback</button>
+          <button data-mode="exam">Exam mode</button>
+        </div>
+        <div class="modehint" id="modeHint">
+          Instant: each answer is marked correct/wrong right away, with an explanation.
+        </div>
+      </div>
+      <div class="ctl-group">
+        <h3>Question order</h3>
+        <div class="seg" id="shufSeg">
+          <button data-shuf="yes" class="on">Shuffle</button>
+          <button data-shuf="no">In guide order</button>
+        </div>
+        <div class="modehint">Shuffle randomises questions and options each attempt.</div>
+      </div>
+    </div>
+    <div class="startrow">
+      <button class="btn btn-primary" id="startBtn">Start Test &nbsp;&rarr;</button>
+      <div class="modehint" id="qCount" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <div class="panel hide" id="quizScreen">
+    <div class="topbar">
+      <span>Question <b id="qNow">1</b> / <b id="qTot">0</b></span>
+      <span id="modeBadge"></span>
+      <span><span id="scoreLbl">Score:</span> <b id="scoreNow">0</b></span>
+    </div>
+    <div class="pbar"><div class="pfill" id="pfill"></div></div>
+    <div class="qtag" id="qTag">Topic</div>
+    <div class="qtext" id="qText">…</div>
+    <div id="optBox"></div>
+    <div class="explain" id="explainBox"></div>
+    <div class="navrow">
+      <button class="btn btn-ghost" id="prevBtn">&larr; Previous</button>
+      <button class="btn btn-primary" id="nextBtn">Next &rarr;</button>
+    </div>
+  </div>
+
+  <div class="panel hide" id="resultScreen">
+    <div class="ring" id="ring"></div>
+    <div class="scorebig" id="rScore">0%</div>
+    <div class="scoresub" id="rSub">0 of 0 correct</div>
+    <div class="verdict" id="rVerdict"></div>
+    <div style="text-align:center;">
+      <button class="btn btn-primary" id="retryBtn">Take Test Again</button>
+      <button class="btn btn-ghost" id="reviewBtn">Show / Hide Review</button>
+    </div>
+    <div class="review hide" id="reviewBox"></div>
+  </div>
+
+  <div class="foot">Based on the Class 3 Study Guide (Define complete &amp; Measure begins) · KPMG Lean Six Sigma Black Belt programme</div>
+</div>
+
+<script>
+const BANK = [
+ {topic:"CTQ",
+  q:"A CTQ (Critical To Quality) is best defined as:",
+  options:["The tangible output of a process","A specific, measurable attribute of the output that is critical to customer satisfaction","A list of project team members","The cost of a project"],
+  correct:1,
+  explain:"A CTQ is a specific, measurable attribute of the output of a process that is a key requirement for customer satisfaction — the project Y."},
+ {topic:"CTQ",
+  q:"For an invoice-generation process, which is the OUTPUT and which could be the CTQ?",
+  options:["Output = turnaround time; CTQ = the invoice","Output = the invoice; CTQ = turnaround time of invoice generation","Both are the invoice","Both are turnaround time"],
+  correct:1,
+  explain:"The output is the tangible invoice; the CTQ is a measurable attribute of it (e.g. turnaround time) that the customer cares about."},
+ {topic:"CTQ",
+  q:"In the Y = f(X) framework, the CTQ corresponds to:",
+  options:["The X (process factors)","The Y (the output to be measured and improved)","The control chart","The supplier"],
+  correct:1,
+  explain:"The CTQ is the Y — the output you measure and improve."},
+ {topic:"CTQ",
+  q:"How many project charters do you prepare per CTQ?",
+  options:["One charter per CTQ","One charter for all CTQs","Three charters per CTQ","Charters are not linked to CTQs"],
+  correct:0,
+  explain:"One CTQ → one project charter. Multiple CTQs → multiple charters, run in parallel."},
+
+ {topic:"Project Charter",
+  q:"How many elements does a Project Charter have?",
+  options:["Four","Five","Seven","Ten"],
+  correct:2,
+  explain:"Seven: Project Title, Business Case, Problem Statement, Goal Statement, Project Scope, Timelines/Milestones, Team Members."},
+ {topic:"Project Charter",
+  q:"Which of these is NOT one of the seven elements of a Project Charter?",
+  options:["Business Case","Goal Statement","Root Cause Analysis","Project Scope"],
+  correct:2,
+  explain:"A charter contains no causes and no solutions. Root cause analysis is done later, in Analyze."},
+ {topic:"Project Charter",
+  q:"A Project Charter is best described as:",
+  options:["A fixed document that cannot change","A live document — an MOU with top management, amendable up to the Analyze phase","A statistical report","A control chart"],
+  correct:1,
+  explain:"The charter is a live document and effectively an MOU with management; it can be amended up to the Analyze phase."},
+ {topic:"Project Charter",
+  q:"A Project Charter should NEVER contain:",
+  options:["A problem statement","A goal statement","Causes and solutions","A project scope"],
+  correct:2,
+  explain:"The charter states the problem, case, goal and scope — never causes or solutions."},
+
+ {topic:"Problem Statement",
+  q:"A good problem statement specifically describes which four things?",
+  options:["Cause, solution, cost, owner","What, where, since when, and the impact","Title, scope, team, timeline","Supplier, input, output, customer"],
+  correct:1,
+  explain:"A problem statement states what the issue is, where (which process), since when, and the impact on the business — and nothing else."},
+ {topic:"Problem Statement",
+  q:"A problem statement should be written:",
+  options:["As bullet points","In prose (a paragraph), 2–3 lines, specific","As a long detailed report","As a flowchart"],
+  correct:1,
+  explain:"It is written in prose, 2–3 lines, specific and fact-based — not in bullet points."},
+ {topic:"Problem Statement",
+  q:"Which must a problem statement avoid?",
+  options:["Stating the impact","Prejudging a cause, prescribing a solution, or blaming a person/function","Stating when the problem started","Being specific"],
+  correct:1,
+  explain:"It must not prejudge a cause, prescribe a solution, blame anyone, or include irrelevant detail."},
+ {topic:"Problem Statement",
+  q:"The 'since when' line of a problem statement provides the:",
+  options:["Solution","Baseline data for calculating the current sigma level","Team list","Project budget"],
+  correct:1,
+  explain:"The 'since when' is the baseline data from which the current sigma level will later be calculated."},
+
+ {topic:"Business Case",
+  q:"The Business Case is best described as:",
+  options:["A two-line summary of the problem","The elaboration of the problem statement, ending with a sense of urgency","A list of causes","The control plan"],
+  correct:1,
+  explain:"The business case elaborates the problem statement into a story and ends with a sense of urgency."},
+ {topic:"Business Case",
+  q:"A Business Case creates a sense of urgency with top management mainly through:",
+  options:["Emotional appeals","Money / quantified benefits","Threats","Long technical detail"],
+  correct:1,
+  explain:"The business case builds urgency on money — quantified benefits of acting and losses of not acting."},
+ {topic:"Business Case",
+  q:"Project benefits and monetary impact belong in the:",
+  options:["Goal statement","Business case (and problem statement)","Project title","Team members section"],
+  correct:1,
+  explain:"Benefits and monetary impact belong in the business case (and problem statement) — not the goal statement."},
+
+ {topic:"Goal Statement",
+  q:"A goal statement must be:",
+  options:["SMART — Specific, Measurable, Achievable, Realistic, Time-bound","As vague as possible","Written before the problem statement","Free of any date"],
+  correct:0,
+  explain:"A goal statement is SMART: Specific, Measurable, Achievable, Realistic, Time-bound."},
+ {topic:"Goal Statement",
+  q:"The correct format of a goal statement is:",
+  options:["A verb + from value A to value B + by a specific date","A description of the cause","A list of solutions","A monetary benefit figure"],
+  correct:0,
+  explain:"It starts with a verb, states the move from A to B, and carries a definite date."},
+ {topic:"Goal Statement",
+  q:"The target date in a goal statement should align with the:",
+  options:["End of the Define phase","End of the Control phase","Start of the project","End of the Measure phase"],
+  correct:1,
+  explain:"The date should align with the end of the Control phase."},
+ {topic:"Goal Statement",
+  q:"Which should NOT appear in a goal statement?",
+  options:["A verb","A target value","The financial impact / benefit","A deadline"],
+  correct:2,
+  explain:"The impact/benefit goes in the problem statement and business case, not the goal statement."},
+
+ {topic:"Scope & Timelines",
+  q:"The project scope defines:",
+  options:["The team budget","The boundary of the project — start/end point or specific area","The list of causes","The sampling method"],
+  correct:1,
+  explain:"Scope defines the boundary — the start and end point, or the specific area/branch/plant."},
+ {topic:"Scope & Timelines",
+  q:"A typical DMAIC project runs for approximately:",
+  options:["1 week","6–7 months","3 years","1 day"],
+  correct:1,
+  explain:"A typical DMAIC project runs about 6–7 months (a reference; it scales with scope)."},
+ {topic:"Scope & Timelines",
+  q:"In the reference DMAIC timeline, which phase is allotted the most time?",
+  options:["Define","Measure","Analyze (≈2 months)","Control"],
+  correct:2,
+  explain:"Reference split: Define 1, Measure 1, Analyze 2, Improve 1, Control 1 (months) — Analyze gets the most."},
+
+ {topic:"LSS Project Test",
+  q:"Which set of conditions makes a problem suitable for a DMAIC project?",
+  options:["Cause known, solution known, sporadic","Problem known but not causes/solution; chronic; complex & cross-functional","Sporadic, simple, single-team","Solution already decided"],
+  correct:1,
+  explain:"All three must hold: you know the problem but not the causes/solution; it is chronic; and it is complex & cross-functional."},
+ {topic:"LSS Project Test",
+  q:"A sporadic problem (comes and goes, cause known) is best handled by:",
+  options:["A full DMAIC project","CAPA — corrective and preventive action","Ignoring it","A new project charter"],
+  correct:1,
+  explain:"A sporadic problem is handled with CAPA and a quick root-cause analysis — not a DMAIC project."},
+ {topic:"LSS Project Test",
+  q:"In the LSS-project test, 'chronic' means:",
+  options:["Happening occasionally","Happening over a long time (e.g. past 6 months / 1 year)","Already solved","Caused by one machine"],
+  correct:1,
+  explain:"Chronic = the problem has persisted over a long period; sporadic = it comes and goes."},
+
+ {topic:"Tollgate Review",
+  q:"A tollgate review takes place:",
+  options:["Only at the end of the project","At the end of every DMAIC phase","Only before the project starts","Never"],
+  correct:1,
+  explain:"A tollgate review is conducted at the end of every DMAIC phase (Define, Measure, Analyze, …)."},
+ {topic:"Tollgate Review",
+  q:"The correct order of buy-in/approval in a tollgate review is:",
+  options:["Apex Council → Champion → Process Owner","Process Owner → Champion/Sponsor → Apex Council","Team Members → Customer → Process Owner","Green Belt → Black Belt → Customer"],
+  correct:1,
+  explain:"Process Owners buy in first, then Champions & Sponsors, then the Apex Council approves."},
+
+ {topic:"Process Mapping",
+  q:"When mapping a process you should always map the:",
+  options:["To-be (future) process","As-is (current) process","Ideal process","Competitor's process"],
+  correct:1,
+  explain:"Always map the as-is process — capture reality, not the improved version."},
+ {topic:"Process Mapping",
+  q:"A guideline for process mapping is:",
+  options:["Copy an existing process map for reference","Stay on the process, observe and ask — never assume","Map only from your desk","Map the to-be process first"],
+  correct:1,
+  explain:"Stay on the process (Gemba), believe your eyes, ask questions, and never assume; avoid copying an existing map."},
+
+ {topic:"SIPOC",
+  q:"SIPOC stands for:",
+  options:["Supplier, Input, Process, Output, Customer","System, Input, Plan, Output, Control","Supplier, Inspection, Process, Order, Customer","Scope, Input, Problem, Output, Cause"],
+  correct:0,
+  explain:"SIPOC = Supplier, Input, Process, Output, Customer."},
+ {topic:"SIPOC",
+  q:"A SIPOC is a:",
+  options:["Detailed micro-level map of every step","High-level macro map of ~6–8 major steps","Statistical control chart","List of defects"],
+  correct:1,
+  explain:"SIPOC is a very high-level macro map — about 6–8 major steps, no detail."},
+ {topic:"SIPOC",
+  q:"The two outcomes of doing a SIPOC are:",
+  options:["Identify causes and solutions","Identify the stakeholders and identify the scope","Calculate sigma level and DPMO","Build the control plan"],
+  correct:1,
+  explain:"SIPOC helps you (1) identify all the stakeholders and (2) identify the project scope."},
+ {topic:"SIPOC",
+  q:"In a SIPOC chain, the customer of one step:",
+  options:["Is always the external customer","Becomes the supplier of the next step","Is irrelevant","Is the same as the process owner"],
+  correct:1,
+  explain:"The customer of one step becomes the supplier of the next — outputs chain into inputs."},
+ {topic:"SIPOC",
+  q:"SIPOC is most appropriate for:",
+  options:["A small single-team process","A bigger, cross-functional process","Counting defects","A control chart"],
+  correct:1,
+  explain:"SIPOC suits bigger, cross-functional processes; for a small single-team process, go straight to a flowchart."},
+
+ {topic:"Flowcharts",
+  q:"In a flowchart, the oval symbol (Terminator) represents:",
+  options:["A decision","The start and end point","A document","A delay"],
+  correct:1,
+  explain:"The Terminator (oval) marks the start and end point; every flowchart needs both."},
+ {topic:"Flowcharts",
+  q:"A decision box (diamond) has how many outputs?",
+  options:["One output","Exactly two outputs (yes/no)","Three outputs","Four outputs"],
+  correct:1,
+  explain:"A decision box has 1 input and exactly 2 outputs (e.g. yes/no, approve/not-approve) — never 3."},
+ {topic:"Flowcharts",
+  q:"The rectangle symbol in a flowchart represents:",
+  options:["A decision","An activity / process step","The start point","A document"],
+  correct:1,
+  explain:"The rectangle is the Activity / Process box — a process step."},
+ {topic:"Flowcharts",
+  q:"Which is one of the three flowchart formats?",
+  options:["Pareto flowchart","Top-down flowchart","Histogram flowchart","Control flowchart"],
+  correct:1,
+  explain:"The three formats are: process flowchart, top-down flowchart, and swim-lane (cross-functional) flowchart."},
+
+ {topic:"Swim-Lane Flowchart",
+  q:"The main purpose of a swim-lane (cross-functional) flowchart is to reveal:",
+  options:["The defect rate","The transfer / hand-off points between departments","The sigma level","The customer rating"],
+  correct:1,
+  explain:"A swim-lane flowchart places steps in departmental lanes to expose the transfer/hand-off points between functions."},
+ {topic:"Swim-Lane Flowchart",
+  q:"If a process map is hopelessly criss-crossed with too many decision boxes, you should:",
+  options:["Keep improving it with DMAIC","Demolish and rebuild the process — switching the project to DMADV","Ignore it","Add more decision boxes"],
+  correct:1,
+  explain:"A process beyond improvement must be rebuilt — converting the project from DMAIC to DMADV."},
+ {topic:"Swim-Lane Flowchart",
+  q:"Transfer points identified on a swim-lane flowchart help you find:",
+  options:["Quick wins and SLAs / internal-customer expectations","The project budget","The sample size","The control limits"],
+  correct:0,
+  explain:"Transfer points reveal quick wins, sender/receiver SLAs and internal-customer needs."},
+
+ {topic:"Measure Phase",
+  q:"The objective of the Measure phase is to:",
+  options:["Generate solutions","Define the baseline — the current sigma level of the Y","Validate root causes","Write the charter"],
+  correct:1,
+  explain:"Measure aims to define the baseline — the current sigma level of the Y (the output/CTQ)."},
+ {topic:"Measure Phase",
+  q:"Which is part of the Measure-phase roadmap?",
+  options:["Affinity diagram","MSA (Measurement System Analysis), stability and capability","Kano model","Project charter"],
+  correct:1,
+  explain:"Measure includes data collection, graphing, normality testing, MSA, stability and capability."},
+
+ {topic:"Types of Data",
+  q:"Continuous data is also called:",
+  options:["Attribute data","Variable data","Binary data","Nominal data"],
+  correct:1,
+  explain:"Continuous data is also called variable data; discrete data is also called attribute data."},
+ {topic:"Types of Data",
+  q:"Which best distinguishes continuous from discrete data?",
+  options:["Continuous is counted; discrete is measured","Continuous is measured ('how much', has units); discrete is counted ('how many', no units)","They are identical","Continuous has no units"],
+  correct:1,
+  explain:"Continuous = measured on a scale, 'how much', has units. Discrete = counted, 'how many', no units."},
+ {topic:"Types of Data",
+  q:"'Number of employees' is which type of data?",
+  options:["Continuous","Discrete (it is counted, has no units, cannot be 3.5)","Ordinal continuous","Variable"],
+  correct:1,
+  explain:"Number of employees is discrete — counted, no units, and cannot be a fraction."},
+ {topic:"Types of Data",
+  q:"Which is a type of discrete data?",
+  options:["Binary, Nominal, Ordinal","Length, Weight, Time","Mean, Median, Mode","Cp, Cpk, DPMO"],
+  correct:0,
+  explain:"Discrete data sub-types are Binary, Nominal (categorical) and Ordinal."},
+ {topic:"Types of Data",
+  q:"A 1-to-5 rating scale (e.g. 5-star feedback) is which type of discrete data?",
+  options:["Binary","Nominal","Ordinal","Continuous"],
+  correct:2,
+  explain:"A ranked scale like 1–5 is ordinal data — categories with an order."},
+ {topic:"Types of Data",
+  q:"Which statement about percentage is correct?",
+  options:["Percentage is always continuous data","Percentage is always discrete data","Percentage is not data — it is a representation of data, and can be continuous or discrete","Percentage cannot be used in Six Sigma"],
+  correct:2,
+  explain:"A percentage is not data itself — it is a representation of data; it may be continuous or discrete depending on what is calculated."},
+
+ {topic:"Data Collection Plan",
+  q:"Why do you need a Data Collection Plan (DCP)?",
+  options:["To assign blame","So data from different people, times and places can be combined consistently","To skip sampling","To replace the charter"],
+  correct:1,
+  explain:"A DCP removes ambiguity so that data gathered by different people/times/places is comparable and combinable."},
+ {topic:"Data Collection Plan",
+  q:"Which is a field of a Data Collection Plan?",
+  options:["Operational definition","Sigma level","Control limits","Pareto rank"],
+  correct:0,
+  explain:"A DCP contains: operational definition, source, frequency, sampling technique, and who is responsible."},
+ {topic:"Data Collection Plan",
+  q:"The most important field of a DCP is the operational definition, because it:",
+  options:["Lists the team","Clearly describes what is measured and how, so everyone measures the same thing the same way","Calculates the budget","Sets the deadline"],
+  correct:1,
+  explain:"The operational definition is a clear, concise description of what is measured and how — ensuring consistency."},
+
+ {topic:"Sampling",
+  q:"Why is sampling used instead of studying the whole population?",
+  options:["It is less accurate on purpose","Studying the whole population is often too costly and time-consuming","It is required by law","Populations do not exist"],
+  correct:1,
+  explain:"A sample is used because examining the entire population is usually too costly and time-consuming."},
+ {topic:"Sampling",
+  q:"In random sampling:",
+  options:["Every unit has an equal chance of being selected","Only the first unit is selected","Units are grouped first","Every 10th unit is selected"],
+  correct:0,
+  explain:"In random sampling every unit has an equal chance of being selected (valid when the medium is homogeneous)."},
+ {topic:"Sampling",
+  q:"Stratified sampling means:",
+  options:["Picking every k-th unit","Dividing the population into meaningful subgroups (strata) and sampling randomly within each","Selecting only the largest items","Sampling once a year"],
+  correct:1,
+  explain:"Stratified sampling divides the population into strata (subgroups) and then samples randomly within each."},
+ {topic:"Sampling",
+  q:"In systematic sampling, the interval k is calculated as:",
+  options:["k = n / N","k = N / n (population size ÷ sample size)","k = N × n","k = N + n"],
+  correct:1,
+  explain:"Systematic sampling selects every k-th unit, where k = N / n (population size ÷ sample size)."},
+ {topic:"Sampling",
+  q:"Statistics done ON the sample are 'descriptive'; conclusions drawn ABOUT the population are:",
+  options:["Inferential statistics","Predictive statistics","Random statistics","Nominal statistics"],
+  correct:0,
+  explain:"Descriptive statistics describe the sample; inferential statistics infer about the population from the sample."}
+];
+
+let mode="instant", shuffle=true;
+let questions=[], idx=0, answers=[], locked=[];
+const $=id=>document.getElementById(id);
+document.getElementById("qCount").textContent=BANK.length+" questions in the bank.";
+
+function applyDark(on){
+  document.body.classList.toggle("dark",on);
+  $("darkBtn").innerHTML = on ? "&#9728;" : "&#9790;";
+  try{ localStorage.setItem("lss_c3_dark", on?"1":"0"); }catch(e){}
+}
+$("darkBtn").addEventListener("click",()=>{
+  applyDark(!document.body.classList.contains("dark"));
+});
+(function(){
+  let pref=null;
+  try{ pref=localStorage.getItem("lss_c3_dark"); }catch(e){}
+  if(pref===null && window.matchMedia)
+    pref = window.matchMedia("(prefers-color-scheme: dark)").matches ? "1":"0";
+  applyDark(pref==="1");
+})();
+
+$("modeSeg").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  mode=b.dataset.mode;
+  [...$("modeSeg").children].forEach(x=>x.classList.toggle("on",x===b));
+  $("modeHint").textContent = mode==="instant"
+    ? "Instant: each answer is marked correct/wrong right away, with an explanation."
+    : "Exam mode: answer everything first, then submit to see your score and full review.";
+});
+$("shufSeg").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  shuffle=b.dataset.shuf==="yes";
+  [...$("shufSeg").children].forEach(x=>x.classList.toggle("on",x===b));
+});
+
+function shuffleArr(a){
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function buildQuestions(){
+  let src=BANK.map((q,i)=>({...q,_orig:i}));
+  if(shuffle) shuffleArr(src);
+  questions=src.map(q=>{
+    let opts=q.options.map((t,i)=>({t,correct:i===q.correct}));
+    if(shuffle) shuffleArr(opts);
+    return { topic:q.topic, q:q.q, explain:q.explain,
+      opts:opts.map(o=>o.t), correct:opts.findIndex(o=>o.correct) };
+  });
+  answers=new Array(questions.length).fill(null);
+  locked=new Array(questions.length).fill(false);
+}
+$("startBtn").addEventListener("click",()=>{
+  buildQuestions();
+  idx=0;
+  $("startScreen").classList.add("hide");
+  $("resultScreen").classList.add("hide");
+  $("quizScreen").classList.remove("hide");
+  $("qTot").textContent=questions.length;
+  $("modeBadge").textContent = mode==="instant" ? "Instant feedback" : "Exam mode";
+  render();
+});
+function render(){
+  const Q=questions[idx];
+  $("qNow").textContent=idx+1;
+  $("qTag").textContent=Q.topic;
+  $("qText").textContent=Q.q;
+  $("pfill").style.width=((idx)/questions.length*100)+"%";
+  if(mode==="instant"){
+    $("scoreLbl").textContent="Score:";
+    $("scoreNow").textContent=scoreSoFar();
+  }else{
+    $("scoreLbl").textContent="Answered:";
+    $("scoreNow").textContent=answers.filter(a=>a!==null).length;
+  }
+  const box=$("optBox"); box.innerHTML="";
+  const KEYS=["A","B","C","D","E"];
+  const showFeedback = mode==="instant" && locked[idx];
+  Q.opts.forEach((txt,i)=>{
+    const el=document.createElement("button");
+    el.className="opt";
+    el.innerHTML='<span class="key">'+KEYS[i]+'</span><span>'+txt+'</span>';
+    if(answers[idx]===i) el.classList.add("sel");
+    if(showFeedback){
+      el.classList.add("locked");
+      if(i===Q.correct){el.classList.remove("sel");el.classList.add("correct");
+        el.innerHTML+='<span class="mark">&#10003;</span>';}
+      else if(answers[idx]===i){el.classList.remove("sel");el.classList.add("wrong");
+        el.innerHTML+='<span class="mark">&#10007;</span>';}
+    }else{
+      el.addEventListener("click",()=>choose(i));
+    }
+    box.appendChild(el);
+  });
+  const ex=$("explainBox");
+  if(showFeedback){
+    const right=answers[idx]===Q.correct;
+    ex.className="explain show";
+    ex.innerHTML='<b>'+(right?"Correct.":"Not quite.")+'</b> '+Q.explain;
+  }else{
+    ex.className="explain"; ex.innerHTML="";
+  }
+  $("prevBtn").disabled = idx===0;
+  const last = idx===questions.length-1;
+  $("nextBtn").innerHTML = last ? "Finish &amp; See Score" : "Next →";
+}
+function choose(i){
+  answers[idx]=i;
+  if(mode==="instant") locked[idx]=true;
+  render();
+}
+function scoreSoFar(){
+  let s=0;
+  questions.forEach((Q,i)=>{ if(answers[i]===Q.correct) s++; });
+  return s;
+}
+$("prevBtn").addEventListener("click",()=>{ if(idx>0){idx--;render();} });
+$("nextBtn").addEventListener("click",()=>{
+  if(idx<questions.length-1){ idx++; render(); }
+  else finish();
+});
+function finish(){
+  const total=questions.length;
+  const score=scoreSoFar();
+  const pct=Math.round(score/total*100);
+  $("quizScreen").classList.add("hide");
+  $("resultScreen").classList.remove("hide");
+  $("rScore").textContent=pct+"%";
+  $("rSub").textContent=score+" of "+total+" correct";
+  const pass=pct>=70;
+  $("rVerdict").textContent = pass ? "PASS — 70% threshold met ✓"
+                                   : "Below the 70% pass mark — review and retry";
+  $("rVerdict").className = "verdict "+(pass?"pass":"fail");
+  drawRing(pct,pass);
+  buildReview();
+  $("reviewBox").classList.add("hide");
+}
+function drawRing(pct,pass){
+  const r=70, c=2*Math.PI*r;
+  const col=pass?getCss("--green"):getCss("--red");
+  const track=getCss("--light");
+  const off=c*(1-pct/100);
+  $("ring").innerHTML=
+    '<svg width="160" height="160">'+
+    '<circle cx="80" cy="80" r="'+r+'" fill="none" stroke="'+track+'" stroke-width="16"/>'+
+    '<circle cx="80" cy="80" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="16" '+
+    'stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+off+'"/>'+
+    '</svg><div class="ctr"><div style="font-size:30px;font-weight:800;color:'+col+'">'+pct+'%</div>'+
+    '<div style="font-size:12px;color:var(--mut)">score</div></div>';
+}
+function getCss(v){
+  return getComputedStyle(document.body).getPropertyValue(v).trim()||"#888";
+}
+function buildReview(){
+  const KEYS=["A","B","C","D","E"];
+  let html='<h3>Full review — every question</h3>';
+  questions.forEach((Q,i)=>{
+    const ua=answers[i];
+    const right=ua===Q.correct;
+    html+='<div class="rv">';
+    html+='<div class="rvtag">'+(i+1)+' &middot; '+Q.topic+'</div>';
+    html+='<div class="rvq">'+Q.q+'</div>';
+    html+='<div class="rvline">Your answer: '+
+      (ua==null?'<span class="no">— not answered —</span>'
+       :(right?'<span class="ok">'+KEYS[ua]+'. '+Q.opts[ua]+' ✓</span>'
+              :'<span class="no">'+KEYS[ua]+'. '+Q.opts[ua]+' ✗</span>'))+'</div>';
+    if(!right)
+      html+='<div class="rvline"><span class="ok">Correct: '+KEYS[Q.correct]+'. '+Q.opts[Q.correct]+'</span></div>';
+    html+='<div class="rvline" style="color:var(--mut);margin-top:4px;">'+Q.explain+'</div>';
+    html+='</div>';
+  });
+  $("reviewBox").innerHTML=html;
+}
+$("reviewBtn").addEventListener("click",()=>{
+  $("reviewBox").classList.toggle("hide");
+});
+$("retryBtn").addEventListener("click",()=>{
+  $("resultScreen").classList.add("hide");
+  $("startScreen").classList.remove("hide");
+});
+</script>
+</body>
+</html>

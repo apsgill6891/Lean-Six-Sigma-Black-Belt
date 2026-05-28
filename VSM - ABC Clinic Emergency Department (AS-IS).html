@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Value Stream Map — ABC Clinic Emergency Department (AS-IS)</title>
+<style>
+  :root{
+    --navy:#1F3864; --blue:#2E75B6; --light:#D9E2F3;
+    --va:#3F7E3F; --vabg:#E2EFDA; --nva:#B23A3A; --nvabg:#F8E1E1;
+    --ve:#BF9000; --vebg:#FFF2CC;
+    --bg:#eef1f6; --card:#ffffff; --ink:#222; --mut:#666;
+    --line:#cfd6e2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.5;padding:26px 14px 70px;}
+  .wrap{max-width:880px;margin:0 auto;}
+  header{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;
+    border-radius:14px;padding:24px 30px;margin-bottom:18px;box-shadow:0 4px 14px rgba(0,0,0,.1);}
+  header h1{font-size:21px;letter-spacing:.2px;}
+  header p{font-size:13.5px;opacity:.92;margin-top:5px;}
+  .panel{background:var(--card);border-radius:14px;padding:22px 26px;
+    box-shadow:0 2px 10px rgba(0,0,0,.07);margin-bottom:16px;}
+  h2{font-size:16px;color:var(--navy);margin-bottom:12px;
+    border-bottom:2px solid var(--blue);padding-bottom:6px;}
+  h3{font-size:13px;color:var(--blue);margin:16px 0 8px;text-transform:uppercase;letter-spacing:.5px;}
+  p.note{font-size:13.5px;color:var(--mut);margin-bottom:10px;}
+  /* stat cards */
+  .stats{display:flex;flex-wrap:wrap;gap:12px;}
+  .stat{flex:1;min-width:130px;border-radius:11px;padding:14px 16px;text-align:center;
+    border:2px solid var(--line);}
+  .stat .big{font-size:26px;font-weight:800;line-height:1;}
+  .stat .lbl{font-size:11.5px;color:var(--mut);margin-top:5px;text-transform:uppercase;letter-spacing:.5px;}
+  .stat.va{background:var(--vabg);border-color:var(--va);} .stat.va .big{color:var(--va);}
+  .stat.ve{background:var(--vebg);border-color:var(--ve);} .stat.ve .big{color:var(--ve);}
+  .stat.nva{background:var(--nvabg);border-color:var(--nva);} .stat.nva .big{color:var(--nva);}
+  .stat.lt{background:var(--light);border-color:var(--blue);} .stat.lt .big{color:var(--navy);}
+  .stat.pce{background:var(--navy);border-color:var(--navy);} .stat.pce .big{color:#fff;} .stat.pce .lbl{color:#cdd8 ;color:#d6deec;}
+  /* legend */
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;margin-bottom:6px;}
+  .legend span{display:flex;align-items:center;gap:7px;}
+  .chip{width:15px;height:15px;border-radius:4px;display:inline-block;}
+  .chip.va{background:var(--va);} .chip.ve{background:var(--ve);} .chip.nva{background:var(--nva);}
+  /* proportion bar */
+  .bar{display:flex;height:42px;border-radius:9px;overflow:hidden;margin:8px 0 4px;
+    border:1px solid var(--line);}
+  .bar div{display:flex;align-items:center;justify-content:center;color:#fff;
+    font-size:12.5px;font-weight:700;}
+  .bar .bva{background:var(--va);} .bar .bve{background:var(--ve);} .bar .bnva{background:var(--nva);}
+  /* process flow */
+  .stage{font-size:12px;font-weight:700;color:var(--navy);background:var(--light);
+    border-radius:7px;padding:6px 12px;margin:16px 0 10px;letter-spacing:.4px;}
+  .step{display:flex;align-items:stretch;gap:0;margin:0 auto;max-width:760px;}
+  .stepcard{display:flex;align-items:center;gap:12px;width:100%;border-radius:10px;
+    padding:10px 14px;border:2px solid;border-left-width:8px;background:var(--card);}
+  .stepcard.va{border-color:var(--va);background:var(--vabg);}
+  .stepcard.ve{border-color:var(--ve);background:var(--vebg);}
+  .stepcard.nva{border-color:var(--nva);background:var(--nvabg);}
+  .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;
+    font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;}
+  .desc{flex:1;font-size:13.5px;}
+  .desc .who{font-size:11.5px;color:var(--mut);display:block;margin-top:1px;}
+  .time{flex:none;font-weight:800;font-size:14px;width:62px;text-align:right;}
+  .tag{flex:none;width:46px;text-align:center;font-size:11px;font-weight:800;
+    padding:3px 0;border-radius:5px;color:#fff;}
+  .tag.va{background:var(--va);} .tag.ve{background:var(--ve);} .tag.nva{background:var(--nva);}
+  .arrow{height:14px;display:flex;align-items:center;justify-content:center;color:var(--line);
+    font-size:13px;}
+  /* table */
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;}
+  th{background:var(--navy);color:#fff;font-size:12px;}
+  td.r,th.r{text-align:right;}
+  tr.tot td{font-weight:800;background:var(--light);}
+  /* calc box */
+  .calc{background:var(--light);border-left:6px solid var(--navy);border-radius:8px;
+    padding:14px 18px;font-size:14px;margin-top:8px;}
+  .calc .formula{font-family:"Consolas",monospace;font-size:14px;margin:6px 0;}
+  .calc .ans{font-size:20px;font-weight:800;color:var(--navy);}
+  ul{margin:6px 0 0 20px;font-size:13.5px;}
+  li{margin-bottom:5px;}
+  .foot{text-align:center;font-size:12px;color:var(--mut);margin-top:14px;}
+  @media print{body{background:#fff;padding:0;}.panel{box-shadow:none;border:1px solid #ddd;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Value Stream Map — ABC Clinic Emergency Department</h1>
+    <p>Current AS-IS state · Scope: patient reaches the clinic → patient makes payment · Class 1 case-study worked solution</p>
+  </header>
+
+  <!-- SUMMARY -->
+  <div class="panel">
+    <h2>Headline Results</h2>
+    <div class="stats">
+      <div class="stat va"><div class="big">43</div><div class="lbl">VA min</div></div>
+      <div class="stat ve"><div class="big">36</div><div class="lbl">VE min</div></div>
+      <div class="stat nva"><div class="big">349</div><div class="lbl">NVA min</div></div>
+      <div class="stat lt"><div class="big">428</div><div class="lbl">Lead Time (min)</div></div>
+      <div class="stat pce"><div class="big">10.0%</div><div class="lbl">Process Cycle Efficiency</div></div>
+    </div>
+    <p class="note" style="margin-top:12px;">Lead Time = 428 minutes ≈ <strong>7 hours 8 minutes</strong>. Only about
+      <strong>1 in 10 minutes</strong> the patient spends in the clinic is actual value-adding care — the other 90% is
+      waiting, walking, and re-doing work.</p>
+    <h3>How the patient's time splits</h3>
+    <div class="bar">
+      <div class="bva" style="width:10.05%;" title="VA 43 min">VA 10%</div>
+      <div class="bve" style="width:8.41%;" title="VE 36 min">VE 8%</div>
+      <div class="bnva" style="width:81.54%;" title="NVA 349 min">NVA — Waste — 82%</div>
+    </div>
+    <div class="legend" style="margin-top:10px;">
+      <span><i class="chip va"></i> VA — Value Added (care the patient came for)</span>
+      <span><i class="chip ve"></i> VE — Value Enabler (necessary business step)</span>
+      <span><i class="chip nva"></i> NVA — Non-Value Added (pure waste)</span>
+    </div>
+  </div>
+
+  <!-- PROCESS MAP -->
+  <div class="panel">
+    <h2>Q1 — Current AS-IS Process Map</h2>
+    <p class="note">Every step the patient flows through, in sequence, colour-coded by classification.
+      Read top-to-bottom; the colour and right-hand tag show the bucket.</p>
+
+    <div class="stage">STAGE 1 · REGISTRATION &amp; TRIAGE</div>
+    <div class="step"><div class="stepcard nva"><div class="num">1</div><div class="desc">Patient waits before meeting the registrar<span class="who">Patient — waiting</span></div><div class="time">10 min</div><div class="tag nva">NVA</div></div></div>
+    <div class="arrow">&#9660;</div>
+    <div class="step"><div class="stepcard ve"><div class="num">2</div><div class="desc">Registrar collects demographics &amp; insurance, enters in ER system, prints record, issues barcode, hands to triage nurse<span class="who">Registrar — registration</span></div><div class="time">8 min</div><div class="tag ve">VE</div></div></div>
+    <div class="arrow">&#9660;</div>
+    <div class="step"><div class="stepcard nva"><div class="num">3</div><div class="desc">Patient waits in the waiting room before the triage nurse<span class="who">Patient — waiting</span></div><div class="time">30 min</div><div class="tag nva">NVA</div></div></div>
+    <div class="arrow">&#9660;</div>
+    <div class="step"><div class="stepcard va"><div class="num">4a</div><div class="desc">Triage assessment — chief complaint, history, measurements (temp, pulse, BP) &amp; ER-system entry<span class="who">Triage Nurse — clinical assessment</span></div><div class="time">11 min</div><div class="tag va">VA</div></div></div>
+    <div class="arrow">&#9660;</div>
+    <div class="step"><div class="stepcard nva"><div class="num">4b</div><div class="desc">Writing the same information on a paper record before entering it in the ER system (duplicate documentation)<span class="who">Triage Nurse — over-processing</span></div><div class="time">4 min</div><div class="tag nva">NVA</div></div></div>
+    <div class="arrow">&#9660;</div>
+    <div class="step"><div class="stepcard nva"><div class="num">5</div><div class="desc">Patient waits in the triage room before the ED room<span class="who">Patient — waiting</span></div><div class="time">45 min</div><div class="tag nva">NVA</div></div></div>
+
+    <div class="stage">STAGE 2 · ED ROOM ASSESSMENT</div>
+    <div class="step"><div class="stepcard nva"><div class="num">6</div><div class="desc">ED nurse re-confirms all the information already documented<span class="who">ED Nurse — over-processing (re-work)</span></div><div class="time">15 min</div><div class="tag nva">NVA</div></div></div>
+    <div class="arrow">&#9660;</div>
+    <div class="step"><div class="stepcard ve"><div class="num">7</div><div class="desc">ED nurse allocates the ED room<span class="who">ED Nurse — operational requirement</span></div><div class="time">5 min</div><div class="tag ve">VE</div></div></div>
+    <div class="arrow">&#9660;</div>
+    <div class="step"><div class="stepcard ve"><div class="num">8</div><div class="desc">ED nurse enters patient name &amp; ED room number in the ER system<span class="who">ED Nurse — necessary record</span></div><div class="time">10 min</div><div class="tag ve">VE</div></div></div>
+    <div class="arrow">&#9660;</div>
+    <div class="step"><div class="stepcard nva"><div class="num">9</div><div class="desc">Patient waits to see the physician<span class="who">Patient — waiting</span></div><div class="time">30 min</div><div class="tag nva">NVA</div></div></div>
+    <div class="arrow">&#9660;</div>
+    <div class="step"><div class="stepcard nva"><div class="num">10</div><div class="desc">Physician re-confirms the information given by the triage nurse &amp; ED nurse (3rd confirmation)<span class="who">Physician — over-processing (re-work)</span></div><div class="time">15 min</div><div class="tag nva">NVA</div></div></div>
+    <div class="arrow">&#9660;</div>
+    <div class="step"><div class="stepcard nva"><div class="num">11</div><div class="desc">Physician walks out to the ER room to enter X-ray / blood-test orders<span class="who">Physician — motion + system navigation</span></div><div class="time">20 min</div><div class="tag nva">NVA</div></div></div>
+
+    <div class="stage">STAGE 3 · DIAGNOSTICS — BLOOD &amp; X-RAY</div>
+    <div class="step"><div class="stepcard nva"><div class="num">12</div><div class="desc">ED nurse walks downstairs to the storeroom for supplies (gloves, test tubes — not correctly sorted)<span class="who">ED Nurse — motion waste</span></div><div class="time">15 min</div><div class="tag nva">NVA</div></div></div>
+    <div class="arrow">&#9660;</div>
+    <div class="step"><div class="stepcard va"><div class="num">13</div><div class="desc">ED nurse collects the blood samples<span class="who">ED Nurse — diagnostic procedure</span></div><div class="time">2 min</div><div class="tag va">VA</div></div></div>
+    <div class="arrow">&#9660;</div>
+    <div class="step"><div class="stepcard nva"><div class="num">14</div><div class="desc">Ward boy transports the patient to the radiology room<span class="who">Ward Boy — transport waste</span></div><div class="time">10 min</div><div class="tag nva">NVA</div></div></div>
+    <div class="arrow">&#9660;</div>
+    <div class="step"><div class="stepcard ve"><div class="num">15</div><div class="desc">X-ray equipment set-up<span class="who">Radiology — necessary preparation</span></div><div class="time">3 min</div><div class="tag ve">VE</div></div></div>
+    <div class="arrow">&#9660;</div>
+    <div class="step"><div class="stepcard va"><div class="num">16</div><div class="desc">Taking the X-ray<span class="who">Radiology — diagnostic imaging</span></div><div class="time">5 min</div><div class="tag va">VA</div></div></div>
+
+    <div class="stage">STAGE 4 · REPORTS &amp; PROCEDURE</div>
+    <div class="step"><div class="stepcard nva"><div class="num">17</div><div class="desc">Waiting to receive all the reports<span class="who">Patient — waiting</span></div><div class="time">45 min</div><div class="tag nva">NVA</div></div></div>
+    <div class="arrow">&#9660;</div>
+    <div class="step"><div class="stepcard va"><div class="num">18</div><div class="desc">Physician reviews the reports<span class="who">Physician — clinical review / diagnosis</span></div><div class="time">5 min</div><div class="tag va">VA</div></div></div>
+    <div class="arrow">&#9660;</div>
+    <div class="step"><div class="stepcard nva"><div class="num">19</div><div class="desc">Patient waits in the procedure room for cleaning, set-up &amp; supply issues to be settled<span class="who">Patient — waiting</span></div><div class="time">20 min</div><div class="tag nva">NVA</div></div></div>
+    <div class="arrow">&#9660;</div>
+    <div class="step"><div class="stepcard va"><div class="num">20</div><div class="desc">Physician performs the procedure<span class="who">Physician — treatment</span></div><div class="time">20 min</div><div class="tag va">VA</div></div></div>
+
+    <div class="stage">STAGE 5 · DISCHARGE &amp; PAYMENT</div>
+    <div class="step"><div class="stepcard nva"><div class="num">21</div><div class="desc">Patient waits while discharge documents are prepared in batches of 5 patients<span class="who">Physician — batching / waiting waste</span></div><div class="time">90 min</div><div class="tag nva">NVA</div></div></div>
+    <div class="arrow">&#9660;</div>
+    <div class="step"><div class="stepcard ve"><div class="num">22</div><div class="desc">Patient makes the payment and leaves the clinic<span class="who">Patient / Cashier — necessary business step</span></div><div class="time">10 min</div><div class="tag ve">VE</div></div></div>
+  </div>
+
+  <!-- EVALUATION -->
+  <div class="panel">
+    <h2>Q2 — VA / NVA / VE, Lead Time &amp; PCE</h2>
+
+    <h3>Value-Added (VA) — 43 min</h3>
+    <table>
+      <tr><th>Step</th><th>Activity</th><th class="r">Time (min)</th></tr>
+      <tr><td>4a</td><td>Triage clinical assessment (history + vitals)</td><td class="r">11</td></tr>
+      <tr><td>13</td><td>Blood sample collection</td><td class="r">2</td></tr>
+      <tr><td>16</td><td>Taking the X-ray</td><td class="r">5</td></tr>
+      <tr><td>18</td><td>Physician reviews the reports</td><td class="r">5</td></tr>
+      <tr><td>20</td><td>Physician performs the procedure</td><td class="r">20</td></tr>
+      <tr class="tot"><td colspan="2">Total VA</td><td class="r">43</td></tr>
+    </table>
+
+    <h3>Value Enabler (VE) — 36 min</h3>
+    <table>
+      <tr><th>Step</th><th>Activity</th><th class="r">Time (min)</th></tr>
+      <tr><td>2</td><td>Registration — demographics, insurance, ER entry, barcode</td><td class="r">8</td></tr>
+      <tr><td>7</td><td>ED room allocation</td><td class="r">5</td></tr>
+      <tr><td>8</td><td>Entering name &amp; room number in the ER system</td><td class="r">10</td></tr>
+      <tr><td>15</td><td>X-ray equipment set-up</td><td class="r">3</td></tr>
+      <tr><td>22</td><td>Payment</td><td class="r">10</td></tr>
+      <tr class="tot"><td colspan="2">Total VE</td><td class="r">36</td></tr>
+    </table>
+
+    <h3>Non-Value Added (NVA) — 349 min</h3>
+    <table>
+      <tr><th>Step</th><th>Activity</th><th>Waste type</th><th class="r">Time (min)</th></tr>
+      <tr><td>1</td><td>Wait before the registrar</td><td>Waiting</td><td class="r">10</td></tr>
+      <tr><td>3</td><td>Wait in the waiting room</td><td>Waiting</td><td class="r">30</td></tr>
+      <tr><td>4b</td><td>Duplicate paper documentation</td><td>Over-processing</td><td class="r">4</td></tr>
+      <tr><td>5</td><td>Wait in the triage room</td><td>Waiting</td><td class="r">45</td></tr>
+      <tr><td>6</td><td>ED nurse re-confirms information</td><td>Over-processing</td><td class="r">15</td></tr>
+      <tr><td>9</td><td>Wait to see the physician</td><td>Waiting</td><td class="r">30</td></tr>
+      <tr><td>10</td><td>Physician re-confirms information</td><td>Over-processing</td><td class="r">15</td></tr>
+      <tr><td>11</td><td>Physician walks to ER room to enter orders</td><td>Motion</td><td class="r">20</td></tr>
+      <tr><td>12</td><td>ED nurse walks to storeroom for supplies</td><td>Motion</td><td class="r">15</td></tr>
+      <tr><td>14</td><td>Ward boy transports patient to radiology</td><td>Transport</td><td class="r">10</td></tr>
+      <tr><td>17</td><td>Wait for all reports</td><td>Waiting</td><td class="r">45</td></tr>
+      <tr><td>19</td><td>Wait in the procedure room</td><td>Waiting</td><td class="r">20</td></tr>
+      <tr><td>21</td><td>Wait for batched discharge documents</td><td>Waiting / Batching</td><td class="r">90</td></tr>
+      <tr class="tot"><td colspan="3">Total NVA</td><td class="r">349</td></tr>
+    </table>
+
+    <h3>Lead Time (LT)</h3>
+    <div class="calc">
+      <div class="formula">LT = VA + VE + NVA = 43 + 36 + 349</div>
+      <div class="ans">LT = 428 minutes  (≈ 7 hr 8 min)</div>
+    </div>
+
+    <h3>Process Cycle Efficiency (PCE)</h3>
+    <div class="calc">
+      <div class="formula">PCE = (VA time ÷ Lead Time) × 100</div>
+      <div class="formula">PCE = (43 ÷ 428) × 100</div>
+      <div class="ans">PCE ≈ 10.0%</div>
+      <p class="note" style="margin-top:8px;">A PCE of ~10% means the process is heavily waste-loaded. Only value-adding
+        time goes in the numerator — VE and NVA both stay in the denominator only.</p>
+    </div>
+  </div>
+
+  <!-- WASTES + NOTES -->
+  <div class="panel">
+    <h2>Wastes Identified (improvement targets for the Analyze / Improve phase)</h2>
+    <ul>
+      <li><strong>Waiting</strong> — 270 min across 6 waits is the single biggest loss; the 90-min batched-discharge wait alone is larger than all VA time combined.</li>
+      <li><strong>Over-processing</strong> — the same patient information is documented and then re-confirmed three separate times (triage nurse → ED nurse → physician).</li>
+      <li><strong>Motion</strong> — staff walk in and out of a separate ER room for documentation, and the ED nurse walks downstairs because supplies are not sorted (a 5S opportunity).</li>
+      <li><strong>Transport</strong> — the patient is moved between rooms by a ward boy.</li>
+      <li><strong>Batching</strong> — discharge documents prepared in batches of 5 force every patient to wait for the slowest in the batch.</li>
+    </ul>
+    <h3>Notes on two judgement-call classifications</h3>
+    <p class="note">Step 11 (physician entering test orders) and step 21 (discharge documentation) each contain a small
+      genuinely-necessary element, but their times are dominated by motion and batch-waiting respectively, so each is
+      classed wholly as NVA — consistent with how the case narrative frames them. If your instructor splits these, the
+      VA total is unchanged and PCE stays ≈10%.</p>
+  </div>
+
+  <div class="foot">AS-IS Value Stream Map · ABC Clinic Emergency Department · KPMG Lean Six Sigma Black Belt — Class 1 case study</div>
+</div>
+</body>
+</html>

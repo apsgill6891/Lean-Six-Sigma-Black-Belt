@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lean Six Sigma Black Belt — Class 2 Interactive MCQ Test</title>
+<style>
+  :root{
+    --navy:#1F3864; --blue:#2E75B6; --light:#D9E2F3;
+    --green:#3F7E3F; --greenbg:#E2EFDA; --red:#B23A3A; --redbg:#F8E1E1;
+    --tip:#FFF2CC; --tipb:#BF9000;
+    --bg:#eef1f6; --card:#ffffff; --ink:#222; --mut:#666;
+    --optbg:#ffffff; --optborder:#d8dee8; --opthover:#f6f9ff;
+    --grey:#F2F2F2; --keyfill:#eef4ff; --headtext:#ffffff;
+    --shadow:rgba(0,0,0,.07); --hdrgrad1:#1F3864; --hdrgrad2:#2E75B6;
+  }
+  body.dark{
+    --navy:#9db8e0; --blue:#6f9fd8; --light:#2a3346;
+    --green:#7ec77e; --greenbg:#22351f; --red:#e58a8a; --redbg:#3a2020;
+    --tip:#3a3320; --tipb:#e8c75a;
+    --bg:#13161c; --card:#1d2330; --ink:#e6e9ef; --mut:#9aa3b2;
+    --optbg:#242b3a; --optborder:#3a4458; --opthover:#2b3446;
+    --grey:#222a38; --keyfill:#26324a; --headtext:#0f1320;
+    --shadow:rgba(0,0,0,.5); --hdrgrad1:#243a63; --hdrgrad2:#2c5283;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.5;
+    padding:24px 14px 60px; transition:background .25s,color .25s;
+  }
+  .wrap{max-width:780px;margin:0 auto;}
+  header{
+    background:linear-gradient(135deg,var(--hdrgrad1),var(--hdrgrad2));
+    color:#fff;border-radius:14px;padding:24px 28px;margin-bottom:18px;
+    box-shadow:0 4px 14px var(--shadow);position:relative;
+  }
+  header h1{font-size:21px;letter-spacing:.3px;padding-right:54px;}
+  header p{font-size:14px;opacity:.9;margin-top:4px;}
+  #darkBtn{
+    position:absolute;top:20px;right:22px;width:38px;height:38px;
+    border:0;border-radius:50%;cursor:pointer;font-size:18px;
+    background:rgba(255,255,255,.18);color:#fff;line-height:1;
+  }
+  #darkBtn:hover{background:rgba(255,255,255,.32);}
+
+  .panel{
+    background:var(--card);border-radius:14px;padding:22px 24px;
+    box-shadow:0 2px 10px var(--shadow);margin-bottom:16px;
+    transition:background .25s;
+  }
+  .controls{display:flex;flex-wrap:wrap;gap:16px;align-items:center;}
+  .ctl-group{flex:1;min-width:230px;}
+  .ctl-group h3{font-size:13px;text-transform:uppercase;letter-spacing:.6px;
+    color:var(--mut);margin-bottom:8px;}
+  .seg{display:flex;border:2px solid var(--blue);border-radius:9px;overflow:hidden;}
+  .seg button{
+    flex:1;border:0;background:var(--card);color:var(--blue);
+    padding:9px 8px;font-size:13px;font-weight:600;cursor:pointer;
+  }
+  .seg button.on{background:var(--blue);color:#fff;}
+  .modehint{font-size:12px;color:var(--mut);margin-top:7px;}
+
+  .btn{
+    border:0;border-radius:9px;padding:11px 20px;font-size:14px;
+    font-weight:700;cursor:pointer;transition:transform .05s,filter .15s;
+  }
+  .btn:active{transform:scale(.98);}
+  .btn-primary{background:var(--navy);color:var(--headtext);}
+  .btn-primary:hover{filter:brightness(1.15);}
+  .btn-ghost{background:var(--grey);color:var(--navy);}
+  .btn-ghost:hover{filter:brightness(.96);}
+  .btn:disabled{opacity:.4;cursor:not-allowed;}
+  .startrow{margin-top:20px;text-align:center;}
+  .startrow .btn{font-size:16px;padding:14px 40px;}
+
+  .topbar{display:flex;justify-content:space-between;align-items:center;
+    font-size:13px;color:var(--mut);margin-bottom:10px;}
+  .topbar b{color:var(--navy);}
+  .pbar{height:8px;background:var(--light);border-radius:6px;overflow:hidden;margin-bottom:18px;}
+  .pfill{height:100%;background:linear-gradient(90deg,var(--blue),var(--navy));
+    width:0;transition:width .3s;}
+
+  .qtag{display:inline-block;background:var(--light);color:var(--navy);
+    font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+    padding:3px 9px;border-radius:20px;margin-bottom:10px;}
+  .qtext{font-size:17px;font-weight:600;margin-bottom:16px;color:var(--ink);}
+  .opt{
+    display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;
+    background:var(--optbg);border:2px solid var(--optborder);border-radius:11px;
+    padding:13px 15px;margin-bottom:10px;cursor:pointer;font-size:15px;color:var(--ink);
+    transition:border-color .12s,background .12s;
+  }
+  .opt:hover:not(.locked){border-color:var(--blue);background:var(--opthover);}
+  .opt .key{
+    flex:none;width:25px;height:25px;border-radius:50%;
+    background:var(--light);color:var(--navy);font-weight:700;font-size:13px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .opt.sel{border-color:var(--blue);background:var(--keyfill);}
+  .opt.sel .key{background:var(--blue);color:#fff;}
+  .opt.correct{border-color:var(--green);background:var(--greenbg);}
+  .opt.correct .key{background:var(--green);color:#fff;}
+  .opt.wrong{border-color:var(--red);background:var(--redbg);}
+  .opt.wrong .key{background:var(--red);color:#fff;}
+  .opt.locked{cursor:default;}
+  .mark{margin-left:auto;font-weight:800;font-size:16px;}
+
+  .explain{
+    border-left:5px solid var(--tipb);background:var(--tip);
+    border-radius:8px;padding:12px 15px;margin-top:6px;font-size:14px;
+    display:none;color:var(--ink);
+  }
+  .explain.show{display:block;}
+  .explain b{color:var(--tipb);}
+
+  .navrow{display:flex;justify-content:space-between;gap:10px;margin-top:18px;}
+
+  .scorebig{font-size:54px;font-weight:800;text-align:center;color:var(--navy);line-height:1;}
+  .scoresub{text-align:center;font-size:15px;color:var(--mut);margin-top:6px;}
+  .verdict{text-align:center;font-weight:800;font-size:20px;margin:14px 0;}
+  .pass{color:var(--green);}
+  .fail{color:var(--red);}
+  .ring{width:160px;height:160px;margin:6px auto 4px;position:relative;}
+  .ring svg{transform:rotate(-90deg);}
+  .ring .ctr{position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;}
+  .review h3{margin:18px 0 8px;color:var(--navy);font-size:16px;}
+  .rv{border:1px solid var(--optborder);border-radius:10px;padding:12px 14px;margin-bottom:9px;font-size:14px;}
+  .rv .rvq{font-weight:600;margin-bottom:6px;}
+  .rv .rvline{font-size:13px;margin:2px 0;}
+  .rv .ok{color:var(--green);font-weight:600;}
+  .rv .no{color:var(--red);font-weight:600;}
+  .rv .rvtag{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;}
+  .hide{display:none;}
+  .foot{text-align:center;font-size:12px;color:var(--mut);margin-top:10px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <button id="darkBtn" title="Toggle dark mode">&#9790;</button>
+    <h1>Lean Six Sigma Black Belt — Class 2 MCQ Test</h1>
+    <p>Interactive practice exam · Management Philosophy, Recognize &amp; Define Phases</p>
+  </header>
+
+  <!-- ================= START SCREEN ================= -->
+  <div class="panel" id="startScreen">
+    <div class="controls">
+      <div class="ctl-group">
+        <h3>Feedback mode</h3>
+        <div class="seg" id="modeSeg">
+          <button data-mode="instant" class="on">Instant feedback</button>
+          <button data-mode="exam">Exam mode</button>
+        </div>
+        <div class="modehint" id="modeHint">
+          Instant: each answer is marked correct/wrong right away, with an explanation.
+        </div>
+      </div>
+      <div class="ctl-group">
+        <h3>Question order</h3>
+        <div class="seg" id="shufSeg">
+          <button data-shuf="yes" class="on">Shuffle</button>
+          <button data-shuf="no">In guide order</button>
+        </div>
+        <div class="modehint">Shuffle randomises questions and options each attempt.</div>
+      </div>
+    </div>
+    <div class="startrow">
+      <button class="btn btn-primary" id="startBtn">Start Test &nbsp;&rarr;</button>
+      <div class="modehint" id="qCount" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- ================= QUIZ SCREEN ================= -->
+  <div class="panel hide" id="quizScreen">
+    <div class="topbar">
+      <span>Question <b id="qNow">1</b> / <b id="qTot">0</b></span>
+      <span id="modeBadge"></span>
+      <span><span id="scoreLbl">Score:</span> <b id="scoreNow">0</b></span>
+    </div>
+    <div class="pbar"><div class="pfill" id="pfill"></div></div>
+
+    <div class="qtag" id="qTag">Topic</div>
+    <div class="qtext" id="qText">…</div>
+    <div id="optBox"></div>
+    <div class="explain" id="explainBox"></div>
+
+    <div class="navrow">
+      <button class="btn btn-ghost" id="prevBtn">&larr; Previous</button>
+      <button class="btn btn-primary" id="nextBtn">Next &rarr;</button>
+    </div>
+  </div>
+
+  <!-- ================= RESULTS SCREEN ================= -->
+  <div class="panel hide" id="resultScreen">
+    <div class="ring" id="ring"></div>
+    <div class="scorebig" id="rScore">0%</div>
+    <div class="scoresub" id="rSub">0 of 0 correct</div>
+    <div class="verdict" id="rVerdict"></div>
+    <div style="text-align:center;">
+      <button class="btn btn-primary" id="retryBtn">Take Test Again</button>
+      <button class="btn btn-ghost" id="reviewBtn">Show / Hide Review</button>
+    </div>
+    <div class="review hide" id="reviewBox"></div>
+  </div>
+
+  <div class="foot">Based on the Class 2 Study Guide (Recognize &amp; Define Phases) · KPMG Lean Six Sigma Black Belt programme</div>
+</div>
+
+<script>
+/* ============================================================
+   QUESTION BANK — built from the Class 2 Study Guide
+   ============================================================ */
+const BANK = [
+ {topic:"Takt & Lead Time",
+  q:"To meet customer demand, the relationship between Lead Time and Takt Time must be:",
+  options:["Lead Time ≤ Takt Time","Lead Time ≥ Takt Time","Lead Time = 2 × Takt Time","Lead Time is unrelated to Takt Time"],
+  correct:0,
+  explain:"To meet demand, Lead Time must be equal to or less than Takt Time. If Lead Time > Takt Time you cannot keep up."},
+
+ {topic:"Takt & Lead Time",
+  q:"The rate of generation (throughput) of a whole process is determined by:",
+  options:["The fastest step","The bottleneck — the slowest step","The takt time alone","The number of operators"],
+  correct:1,
+  explain:"The bottleneck (slowest step) sets the rate of the entire process."},
+
+ {topic:"Takt & Lead Time",
+  q:"Takt time is best described as:",
+  options:["The actual measured output rate","A theoretical / planning metric set by customer demand","The time to fix a defect","The same as lead time"],
+  correct:1,
+  explain:"Takt time is a theoretical planning metric (Available Time ÷ Demand); real output must be slightly faster to absorb breakdowns."},
+
+ {topic:"Management Philosophy",
+  q:"Which of these is one of the six drivers of Six Sigma as a management philosophy?",
+  options:["Maximise inspection","Boundaryless collaboration","Ignore the internal customer","Punish all failures"],
+  correct:1,
+  explain:"The six drivers include boundaryless collaboration, genuine focus on the customer, data-driven management, actions where the process is, proactive management and tolerate failures."},
+
+ {topic:"Management Philosophy",
+  q:"In 'genuine focus on the customer', the customer being emphasised is the:",
+  options:["External customer only","Internal customer","Competitor","Regulator"],
+  correct:1,
+  explain:"This driver stresses the INTERNAL customer — internal customers must get the same importance as external ones."},
+
+ {topic:"Management Philosophy",
+  q:"In an organisation working in silos, inefficiencies are typically found at the:",
+  options:["Top of each department","Transfer / hand-off points between departments","Customer's premises","Finance department only"],
+  correct:1,
+  explain:"Inefficiencies live at the transfer/hand-off points between departments because of the customer-supplier relationship inside the organisation."},
+
+ {topic:"Management Philosophy",
+  q:"Proactive management means rewards and recognition should be given for:",
+  options:["Only rectifying problems after they occur","Recognising problems before they happen, not only rectifying them","Hiding problems from management","Increasing inspection"],
+  correct:1,
+  explain:"Be proactive, not reactive — reward people for recognising/identifying problems early, not just for fixing them afterwards."},
+
+ {topic:"Management Philosophy",
+  q:"In the water-hyacinth pond exercise (doubles daily, pond full on day 50, frogs need 10 days to evacuate), the leader must act by:",
+  options:["Day 50","Day 25","Day 40","Day 10"],
+  correct:2,
+  explain:"Working backwards: day 49 = half, day 48 = quarter… day 40 the pond is only ~1/1024 covered. Act by day 40 at the latest."},
+
+ {topic:"Management Philosophy",
+  q:"Decisions in a Six Sigma organisation should be based on:",
+  options:["Gut feeling and experience","Data and facts","The most senior person's opinion","Customer complaints only"],
+  correct:1,
+  explain:"Data & fact-driven management — decisions, problems and causes must be backed by data, not gut feeling."},
+
+ {topic:"Management Philosophy",
+  q:"The hospital-pharmacy example (batching 50 prescriptions per trip) failed because:",
+  options:["The pharmacy was over-staffed","They thought within their own boundary and ignored the pharmacy as a stakeholder","The lift was too slow","Patients refused the medicine"],
+  correct:1,
+  explain:"They optimised within their own boundary; the bottleneck simply shifted to the pharmacy, which was never consulted — a failure of boundaryless collaboration."},
+
+ {topic:"Management Philosophy",
+  q:"'Tolerate failures' as a management driver means:",
+  options:["Every project must succeed or be cancelled","Accepting that one or two early projects may fail, since that is how people learn","Never reviewing failed projects","Failure should always be punished"],
+  correct:1,
+  explain:"Building a culture means accepting one or two early failures — that is how people learn. It is not unlimited failure, but failure must not be punished into extinction."},
+
+ {topic:"Leader vs Manager",
+  q:"In terms of communication, the difference between a leader and a manager is:",
+  options:["A manager seeks; a leader demands","A manager demands ('is everything okay?'); a leader seeks ('is there anything I need to know?')","Both only demand","Both only seek"],
+  correct:1,
+  explain:"A manager demands and wants to hear 'everything is okay'; a leader seeks and asks 'is there anything I need to know?'"},
+
+ {topic:"Leader vs Manager",
+  q:"'Walk the talk' refers to the idea that:",
+  options:["Leaders should talk more than they act","People believe what you do more than what you say","Managers should avoid the shop floor","Talking is more important than action"],
+  correct:1,
+  explain:"A leader walks the talk — people listen to what you say but believe what you do."},
+
+ {topic:"Recognize Phase",
+  q:"The purpose of the Recognize phase is to:",
+  options:["Implement solutions","Identify areas / opportunities for improvement (OFIs) that feed DMAIC","Validate root causes","Control the process"],
+  correct:1,
+  explain:"Recognize precedes Define; it surfaces OFIs — the output of Recognize is the input to DMAIC."},
+
+ {topic:"Recognize Phase",
+  q:"Which set of tools belongs to the Recognize phase?",
+  options:["Fishbone, Pareto, Histogram","BSC, COPQ, VOC, QFD","Control charts, Gauge R&R","DOE, FMEA, pilot test"],
+  correct:1,
+  explain:"Recognize-phase tools are the Balanced Scorecard, Cost of Poor Quality, Voice of Customer and Quality Function Deployment."},
+
+ {topic:"Balanced Scorecard",
+  q:"The Balanced Scorecard is best defined as:",
+  options:["A type of control chart","A performance-management system for implementing strategy and continuous improvement","A defect-counting tool","A staffing roster"],
+  correct:1,
+  explain:"BSC is a performance-management system for implementing strategic planning and achieving continuous improvement at all levels."},
+
+ {topic:"Balanced Scorecard",
+  q:"The Balanced Scorecard was first published (1992) by:",
+  options:["Kaplan and Norton","Akao and Mizuno","Deming and Juran","Womack and Jones"],
+  correct:0,
+  explain:"Robert Kaplan and David P. Norton first published the Balanced Scorecard in 1992."},
+
+ {topic:"Balanced Scorecard",
+  q:"Which of these is one of the four BSC perspectives?",
+  options:["Competitor perspective","Learning & Growth perspective","Government perspective","Marketing perspective"],
+  correct:1,
+  explain:"The four perspectives are Financial, Internal Business Processes, Customer, and Learning & Growth."},
+
+ {topic:"Balanced Scorecard",
+  q:"What problem did the Balanced Scorecard set out to fix?",
+  options:["Too many customer surveys","Performance measured on financial / external accounting data only","Excessive inventory","Slow lead times"],
+  correct:1,
+  explain:"BSC broke the tradition of measuring performance on financial data only, balancing financial with non-financial measures."},
+
+ {topic:"Balanced Scorecard",
+  q:"A 'watermelon metric' describes an organisation that is:",
+  options:["Red outside and green inside","Green outside (financials) but red inside (people, quality, etc.)","Entirely healthy","Entirely failing"],
+  correct:1,
+  explain:"Watermelon metric = green outside (financials look good) but red inside — the danger of measuring on financials only."},
+
+ {topic:"Balanced Scorecard",
+  q:"On a Balanced Scorecard, what makes a KPI become an input to an LSS project?",
+  options:["It has a target","It is financial","It shows a consistent / chronic gap against its target","It is reviewed weekly"],
+  correct:2,
+  explain:"Check the KPI's target, rationale and tracking; a consistent/chronic gap becomes an input to a DMAIC project."},
+
+ {topic:"Purpose & Vision",
+  q:"Which statement about Purpose and Vision is correct?",
+  options:["Purpose changes every year; vision never changes","Purpose is the reason for existence and never changes; vision is a 3–5-year aspiration and can change","Both never change","Both change every quarter"],
+  correct:1,
+  explain:"Purpose = the reason the organisation exists (never changes). Vision = a 3–5-year aspiration that can change."},
+
+ {topic:"Purpose & Vision",
+  q:"'Catchball' refers to:",
+  options:["A team-building game","The up-and-down negotiation of cascaded targets between management levels","A type of inspection","Throwing away defective product"],
+  correct:1,
+  explain:"Catchball is the back-and-forth: top management throws targets down, levels discuss and throw them back, until agreed and frozen."},
+
+ {topic:"Purpose & Vision",
+  q:"Breaking a long-term vision into smaller, climbable objectives produces what the session called:",
+  options:["Breakthrough objectives","Control charts","Delighters","Affinity groups"],
+  correct:0,
+  explain:"A long-term goal is broken into breakthrough objectives and then annual objectives — the activity of 'strategizing'."},
+
+ {topic:"COPQ",
+  q:"Cost of Poor Quality (COPQ) is:",
+  options:["The price a customer pays","All the cost a company bears to prevent, detect and correct poor quality","Only the cost of scrap","The cost of raw materials"],
+  correct:1,
+  explain:"COPQ is all the cost a company bears to manage poor quality — to prevent, detect and correct defects."},
+
+ {topic:"COPQ",
+  q:"The COPQ formula is:",
+  options:["Ideal Cost − Actual Cost = COPQ","Actual Cost − Ideal Cost = COPQ","Actual Cost + Ideal Cost = COPQ","Actual Cost ÷ Ideal Cost = COPQ"],
+  correct:1,
+  explain:"COPQ = Actual Cost − Ideal Cost."},
+
+ {topic:"COPQ",
+  q:"The 'ideal cost' in the COPQ formula is:",
+  options:["The cost of conversion only (what you'd pay with zero defects)","The selling price","The cost of inspection","The cost of warranty claims"],
+  correct:0,
+  explain:"Ideal cost = the pure cost of conversion (material, labour, power) — what you would pay if the process had zero defects."},
+
+ {topic:"COPQ",
+  q:"Why is the actual cost always greater than the ideal cost?",
+  options:["Because of inflation","Because no process has zero standard deviation — variation can only be managed, not eliminated","Because of taxes","Because customers demand it"],
+  correct:1,
+  explain:"Standard deviation is a 'gift of nature' — it can never be zero, so managing variation always adds cost above the ideal."},
+
+ {topic:"COPQ",
+  q:"In the COPQ iceberg, roughly how much is visible above the surface?",
+  options:["20–25%","50%","75–80%","100%"],
+  correct:0,
+  explain:"Only about 20–25% of COPQ is visible; 75–80% is hidden below the surface — the dangerous part."},
+
+ {topic:"COPQ Categories",
+  q:"Which two COPQ categories make up the Cost of Conformance (good quality)?",
+  options:["Internal Failure + External Failure","Prevention + Appraisal","Prevention + Internal Failure","Appraisal + External Failure"],
+  correct:1,
+  explain:"Cost of Conformance = Prevention Cost + Appraisal Cost — money spent on purpose to get good quality."},
+
+ {topic:"COPQ Categories",
+  q:"Which two categories make up the Cost of Non-Conformance (poor quality)?",
+  options:["Prevention + Appraisal","Internal Failure + External Failure","Prevention + Internal Failure","Appraisal + Internal Failure"],
+  correct:1,
+  explain:"Cost of Non-Conformance = Internal Failure + External Failure — money lost to poor quality."},
+
+ {topic:"COPQ Categories",
+  q:"Preventive maintenance, quality audits and process design are examples of:",
+  options:["Appraisal cost","Prevention cost","Internal failure cost","External failure cost"],
+  correct:1,
+  explain:"These are Prevention costs — money spent to prevent defects from happening."},
+
+ {topic:"COPQ Categories",
+  q:"Inspection, testing and problem analysis are examples of:",
+  options:["Prevention cost","Appraisal cost","Internal failure cost","External failure cost"],
+  correct:1,
+  explain:"Inspection, test, measurements and problem analysis are Appraisal costs — money spent to detect defects."},
+
+ {topic:"COPQ Categories",
+  q:"Scrap and rework — defects caught before reaching the customer — are:",
+  options:["Prevention cost","Appraisal cost","Internal failure cost","External failure cost"],
+  correct:2,
+  explain:"Scrap, rework, repairs and re-inspection are Internal Failure costs — defects found inside, before the customer."},
+
+ {topic:"COPQ Categories",
+  q:"Returned products, warranty claims and complaint administration are:",
+  options:["Prevention cost","Appraisal cost","Internal failure cost","External failure cost"],
+  correct:3,
+  explain:"Anything that reaches the customer — returns, warranty, liability, complaints — is External Failure cost (the most dangerous)."},
+
+ {topic:"COPQ Categories",
+  q:"When COPQ rises above roughly what share of sales does it become an 'area for improvement'?",
+  options:["2%","20%","50%","90%"],
+  correct:1,
+  explain:"If total COPQ exceeds roughly 20% of sales/revenue, it becomes an area for improvement."},
+
+ {topic:"COPQ Categories",
+  q:"The COPQ solution is counter-intuitive: invest in conformance. Roughly what return does 1 unit of prevention spend yield?",
+  options:["About 1 unit","About 10 units of saving on failure costs","Nothing","About 0.5 units"],
+  correct:1,
+  explain:"Investing 1 rupee in prevention/appraisal returns about 10 rupees of saving on failure costs — a net Delta-9 saving."},
+
+ {topic:"COPQ Categories",
+  q:"What is the difference between hard savings and soft savings?",
+  options:["Hard savings are smaller than soft savings","Hard savings show directly in the P&L; soft savings free spending but the resource is not yet productively redeployed","They are the same","Soft savings always exceed hard savings"],
+  correct:1,
+  explain:"Hard savings = absolute removal of spending, visible in the P&L. Soft savings = spending freed but the resource not yet applied productively."},
+
+ {topic:"QFD",
+  q:"Quality Function Deployment (QFD) is a tool used to:",
+  options:["Count defects per million","Map customer requirements into technical specifications before production","Schedule maintenance","Audit suppliers"],
+  correct:1,
+  explain:"QFD is a structured tool that translates customer requirements into technical specifications before the product/service is produced."},
+
+ {topic:"QFD",
+  q:"QFD is a tool primarily associated with which methodology?",
+  options:["DMAIC","DMADV / DFSS","PDCA","SIPOC"],
+  correct:1,
+  explain:"QFD is a DMADV / Design For Six Sigma (DFSS) tool — it is used when designing something new."},
+
+ {topic:"QFD",
+  q:"The first published work on QFD (1978) was by:",
+  options:["Kaplan and Norton","Yoji Akao and Shigeru Mizuno","Deming and Juran","Bill Smith"],
+  correct:1,
+  explain:"Yoji Akao and Shigeru Mizuno published the first work on QFD in 1978. (QFD originated at Bridgestone & Mitsubishi.)"},
+
+ {topic:"QFD",
+  q:"QFD is also commonly known as the:",
+  options:["House of Quality","Fishbone diagram","Control chart","Pareto chart"],
+  correct:0,
+  explain:"QFD is called the House of Quality because of its house-shaped structure (a body with a roof)."},
+
+ {topic:"QFD",
+  q:"In a House of Quality, the 'WHATs' and 'HOWs' are:",
+  options:["WHATs = customer requirements; HOWs = technical/functional requirements","WHATs = defects; HOWs = solutions","WHATs = suppliers; HOWs = customers","WHATs = costs; HOWs = prices"],
+  correct:0,
+  explain:"WHATs are the customer requirements (the VOC); HOWs are the technical/functional requirements that deliver them."},
+
+ {topic:"QFD",
+  q:"In the QFD relationship matrix, Strong / Moderate / Weak relationships are typically scored:",
+  options:["1 / 2 / 3","9 / 3 / 1 (or 9 / 5 / 1)","100 / 50 / 10","A / B / C"],
+  correct:1,
+  explain:"The relationship matrix uses 9 / 3 / 1 (or 9 / 5 / 1) for Strong / Moderate / Weak; blank means no relationship."},
+
+ {topic:"QFD",
+  q:"Which item should NOT be placed in a QFD?",
+  options:["Customer requirements","Technical functional requirements","Price","Direction of improvement"],
+  correct:2,
+  explain:"Price should not go in a QFD — pricing is a strategy derived from costing, not a functional requirement."},
+
+ {topic:"QFD",
+  q:"The triangular 'roof' of the House of Quality shows:",
+  options:["The relationship between WHATs and HOWs","The correlation between the HOWs themselves (positive or negative)","The customer ratings","The competitor scores"],
+  correct:1,
+  explain:"The roof shows the correlation among the HOWs — e.g. raising oven temperature lowers baking time (strong negative)."},
+
+ {topic:"QFD",
+  q:"How does QFD chain across departments?",
+  options:["The HOW of one department becomes the WHAT of the next","Every department uses the same QFD","QFD is used only once","The WHAT never changes"],
+  correct:0,
+  explain:"The HOW of one department becomes the WHAT of the next — outputs chain into inputs, forming a 'mind tree'."},
+
+ {topic:"Define Phase",
+  q:"A customer is best defined as:",
+  options:["Anyone who pays tax","The end recipient / consumer of the output of your process","The most senior manager","A competitor's client"],
+  correct:1,
+  explain:"A customer is the end recipient/consumer of the output of your process — and can be internal or external."},
+
+ {topic:"Define Phase",
+  q:"When identifying customers, which should you consider first?",
+  options:["The external customer","The internal customer","The regulator","The shareholder"],
+  correct:1,
+  explain:"Always consider the internal customer first; anything outside the organisation is the external customer."},
+
+ {topic:"Define Phase",
+  q:"The 'Outside-In' approach means:",
+  options:["Working from the warehouse inward","Viewing every problem from the customer's perspective","Outsourcing the process","Starting with the solution"],
+  correct:1,
+  explain:"Outside-In = approach every problem from the customer's perspective: how do they view my process, measure me, and what do they need?"},
+
+ {topic:"Voice of the Customer",
+  q:"The Voice of the Customer (VOC) essentially captures:",
+  options:["The customer's pain areas — their needs, wants and expectations","The company's profit targets","The competitor's prices","The supplier's lead times"],
+  correct:0,
+  explain:"VOC is the set of customer needs, wants and expectations — essentially the customer's pain areas."},
+
+ {topic:"Voice of the Customer",
+  q:"External VOC is typically gathered through:",
+  options:["The feedback mechanism — surveys, interviews, observation, focus groups","Only the finance department","Internal audit reports","The project charter"],
+  correct:0,
+  explain:"External VOC is gathered via the feedback mechanism (surveys, interviews, 'be a customer', focus groups, observation); internal VOC via discussions/HOD meetings."},
+
+ {topic:"Voice of the Customer",
+  q:"A good VOC statement should be:",
+  options:["As vague as possible","Specific — drilled down with data to the exact issue","Always about price","Written only by management"],
+  correct:1,
+  explain:"A VOC must be specific. 'Material non-availability' is not usable — which material, which supplier, domestic or import? Drill down with data."},
+
+ {topic:"Affinity Diagram",
+  q:"The Affinity Diagram is used to:",
+  options:["Prioritise VOCs","Categorise / bucketise a large set of VOCs","Count defects","Build a project charter"],
+  correct:1,
+  explain:"The Affinity Diagram groups (bucketises) a long list of VOCs so that within a bucket items say the same thing, and between buckets they differ."},
+
+ {topic:"Affinity Diagram",
+  q:"When building an Affinity Diagram, VOCs are typically sorted into how many groupings?",
+  options:["5–10 related groupings","Exactly 3","Exactly 50","One single group"],
+  correct:0,
+  explain:"VOCs are sorted into 5–10 related groupings, each given a header card."},
+
+ {topic:"Kano Model",
+  q:"The Kano Model is used to:",
+  options:["Categorise VOCs","Prioritise VOCs","Count defects per million","Map the process"],
+  correct:1,
+  explain:"The Affinity Diagram categorises VOCs; the Kano Model prioritises them."},
+
+ {topic:"Kano Model",
+  q:"The Kano Model was developed by:",
+  options:["Dr. Noriaki Kano","Robert Kaplan","Taiichi Ohno","Philip Crosby"],
+  correct:0,
+  explain:"The Kano Model was developed by Dr. Noriaki Kano."},
+
+ {topic:"Kano Model",
+  q:"What are the three categories of the Kano Model?",
+  options:["Prevention, Appraisal, Failure","Must-be, More-the-better, Delighter","Define, Measure, Analyze","Strong, Moderate, Weak"],
+  correct:1,
+  explain:"The Kano Model sorts VOCs into Must-be, More-the-better, and Delighter."},
+
+ {topic:"Kano Model",
+  q:"If a Kano 'Must-be' feature is present, the customer is:",
+  options:["Delighted","Merely not dissatisfied — which is not the same as satisfied","Always dissatisfied","Indifferent to the product"],
+  correct:1,
+  explain:"Meeting a must-be only removes dissatisfaction; a customer who is 'not dissatisfied' is not the same as a satisfied customer."},
+
+ {topic:"Kano Model",
+  q:"Over time, a Kano 'Delighter' tends to:",
+  options:["Stay a delighter forever","Migrate to More-the-better, then to Must-be as competitors copy it","Disappear completely","Become a defect"],
+  correct:1,
+  explain:"Delighters decay: a delighter becomes a more-the-better and eventually a must-be (e.g. phone camera, touchscreen)."},
+
+ {topic:"Kano Model",
+  q:"From the LSS point of view, which Kano category is the main improvement focus?",
+  options:["Delighters","More-the-better (plus any failing must-be)","Only must-be","None of them"],
+  correct:1,
+  explain:"LSS focuses on the more-the-better band (and any must-be currently failing); delighters are short-lived and marketing-driven."},
+
+ {topic:"CTQ & Charter",
+  q:"A CTQ (Critical To Quality) is:",
+  options:["A vague customer wish","A specific, measurable output attribute key to customer satisfaction — the project Y","A type of cost","A team role"],
+  correct:1,
+  explain:"A CTQ is a specific, measurable attribute of the output that is a key requirement for customer satisfaction — the project's Y metric."},
+
+ {topic:"CTQ & Charter",
+  q:"A well-written problem statement should NOT:",
+  options:["State what is wrong, when/where, how big and the impact","Be based on observed fact","Assign blame, presume a cause, or include a solution","Be specific"],
+  correct:2,
+  explain:"A problem statement is fact-based and states what/when-where/how big/impact — with no blame, no presumed cause, and no solution."}
+];
+
+/* ============================================================
+   QUIZ ENGINE
+   ============================================================ */
+let mode="instant", shuffle=true;
+let questions=[], idx=0, answers=[], locked=[];
+const $=id=>document.getElementById(id);
+
+document.getElementById("qCount").textContent=BANK.length+" questions in the bank.";
+
+/* ---- dark mode ---- */
+function applyDark(on){
+  document.body.classList.toggle("dark",on);
+  $("darkBtn").innerHTML = on ? "&#9728;" : "&#9790;";  // sun / moon
+  try{ localStorage.setItem("lss_c2_dark", on?"1":"0"); }catch(e){}
+}
+$("darkBtn").addEventListener("click",()=>{
+  applyDark(!document.body.classList.contains("dark"));
+});
+(function(){
+  let pref=null;
+  try{ pref=localStorage.getItem("lss_c2_dark"); }catch(e){}
+  if(pref===null && window.matchMedia)
+    pref = window.matchMedia("(prefers-color-scheme: dark)").matches ? "1":"0";
+  applyDark(pref==="1");
+})();
+
+/* ---- toggles ---- */
+$("modeSeg").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  mode=b.dataset.mode;
+  [...$("modeSeg").children].forEach(x=>x.classList.toggle("on",x===b));
+  $("modeHint").textContent = mode==="instant"
+    ? "Instant: each answer is marked correct/wrong right away, with an explanation."
+    : "Exam mode: answer everything first, then submit to see your score and full review.";
+});
+$("shufSeg").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  shuffle=b.dataset.shuf==="yes";
+  [...$("shufSeg").children].forEach(x=>x.classList.toggle("on",x===b));
+});
+
+function shuffleArr(a){
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function buildQuestions(){
+  let src=BANK.map((q,i)=>({...q,_orig:i}));
+  if(shuffle) shuffleArr(src);
+  questions=src.map(q=>{
+    let opts=q.options.map((t,i)=>({t,correct:i===q.correct}));
+    if(shuffle) shuffleArr(opts);
+    return { topic:q.topic, q:q.q, explain:q.explain,
+      opts:opts.map(o=>o.t), correct:opts.findIndex(o=>o.correct) };
+  });
+  answers=new Array(questions.length).fill(null);
+  locked=new Array(questions.length).fill(false);
+}
+
+$("startBtn").addEventListener("click",()=>{
+  buildQuestions();
+  idx=0;
+  $("startScreen").classList.add("hide");
+  $("resultScreen").classList.add("hide");
+  $("quizScreen").classList.remove("hide");
+  $("qTot").textContent=questions.length;
+  $("modeBadge").textContent = mode==="instant" ? "Instant feedback" : "Exam mode";
+  render();
+});
+
+function render(){
+  const Q=questions[idx];
+  $("qNow").textContent=idx+1;
+  $("qTag").textContent=Q.topic;
+  $("qText").textContent=Q.q;
+  $("pfill").style.width=((idx)/questions.length*100)+"%";
+  if(mode==="instant"){
+    $("scoreLbl").textContent="Score:";
+    $("scoreNow").textContent=scoreSoFar();
+  }else{
+    $("scoreLbl").textContent="Answered:";
+    $("scoreNow").textContent=answers.filter(a=>a!==null).length;
+  }
+
+  const box=$("optBox"); box.innerHTML="";
+  const KEYS=["A","B","C","D","E"];
+  const showFeedback = mode==="instant" && locked[idx];
+
+  Q.opts.forEach((txt,i)=>{
+    const el=document.createElement("button");
+    el.className="opt";
+    el.innerHTML='<span class="key">'+KEYS[i]+'</span><span>'+txt+'</span>';
+    if(answers[idx]===i) el.classList.add("sel");
+    if(showFeedback){
+      el.classList.add("locked");
+      if(i===Q.correct){el.classList.remove("sel");el.classList.add("correct");
+        el.innerHTML+='<span class="mark">&#10003;</span>';}
+      else if(answers[idx]===i){el.classList.remove("sel");el.classList.add("wrong");
+        el.innerHTML+='<span class="mark">&#10007;</span>';}
+    }else{
+      el.addEventListener("click",()=>choose(i));
+    }
+    box.appendChild(el);
+  });
+
+  const ex=$("explainBox");
+  if(showFeedback){
+    const right=answers[idx]===Q.correct;
+    ex.className="explain show";
+    ex.innerHTML='<b>'+(right?"Correct.":"Not quite.")+'</b> '+Q.explain;
+  }else{
+    ex.className="explain"; ex.innerHTML="";
+  }
+
+  $("prevBtn").disabled = idx===0;
+  const last = idx===questions.length-1;
+  $("nextBtn").innerHTML = last ? "Finish &amp; See Score" : "Next →";
+}
+
+function choose(i){
+  answers[idx]=i;
+  if(mode==="instant") locked[idx]=true;
+  render();
+}
+function scoreSoFar(){
+  let s=0;
+  questions.forEach((Q,i)=>{ if(answers[i]===Q.correct) s++; });
+  return s;
+}
+
+$("prevBtn").addEventListener("click",()=>{ if(idx>0){idx--;render();} });
+$("nextBtn").addEventListener("click",()=>{
+  if(idx<questions.length-1){ idx++; render(); }
+  else finish();
+});
+
+function finish(){
+  const total=questions.length;
+  const score=scoreSoFar();
+  const pct=Math.round(score/total*100);
+  $("quizScreen").classList.add("hide");
+  $("resultScreen").classList.remove("hide");
+  $("rScore").textContent=pct+"%";
+  $("rSub").textContent=score+" of "+total+" correct";
+  const pass=pct>=70;
+  $("rVerdict").textContent = pass ? "PASS — 70% threshold met ✓"
+                                   : "Below the 70% pass mark — review and retry";
+  $("rVerdict").className = "verdict "+(pass?"pass":"fail");
+  drawRing(pct,pass);
+  buildReview();
+  $("reviewBox").classList.add("hide");
+}
+
+function drawRing(pct,pass){
+  const r=70, c=2*Math.PI*r;
+  const col=pass?getCss("--green"):getCss("--red");
+  const track=getCss("--light");
+  const off=c*(1-pct/100);
+  $("ring").innerHTML=
+    '<svg width="160" height="160">'+
+    '<circle cx="80" cy="80" r="'+r+'" fill="none" stroke="'+track+'" stroke-width="16"/>'+
+    '<circle cx="80" cy="80" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="16" '+
+    'stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+off+'"/>'+
+    '</svg><div class="ctr"><div style="font-size:30px;font-weight:800;color:'+col+'">'+pct+'%</div>'+
+    '<div style="font-size:12px;color:var(--mut)">score</div></div>';
+}
+function getCss(v){
+  return getComputedStyle(document.body).getPropertyValue(v).trim()||"#888";
+}
+
+function buildReview(){
+  const KEYS=["A","B","C","D","E"];
+  let html='<h3>Full review — every question</h3>';
+  questions.forEach((Q,i)=>{
+    const ua=answers[i];
+    const right=ua===Q.correct;
+    html+='<div class="rv">';
+    html+='<div class="rvtag">'+(i+1)+' &middot; '+Q.topic+'</div>';
+    html+='<div class="rvq">'+Q.q+'</div>';
+    html+='<div class="rvline">Your answer: '+
+      (ua==null?'<span class="no">— not answered —</span>'
+       :(right?'<span class="ok">'+KEYS[ua]+'. '+Q.opts[ua]+' ✓</span>'
+              :'<span class="no">'+KEYS[ua]+'. '+Q.opts[ua]+' ✗</span>'))+'</div>';
+    if(!right)
+      html+='<div class="rvline"><span class="ok">Correct: '+KEYS[Q.correct]+'. '+Q.opts[Q.correct]+'</span></div>';
+    html+='<div class="rvline" style="color:var(--mut);margin-top:4px;">'+Q.explain+'</div>';
+    html+='</div>';
+  });
+  $("reviewBox").innerHTML=html;
+}
+
+$("reviewBtn").addEventListener("click",()=>{
+  $("reviewBox").classList.toggle("hide");
+});
+$("retryBtn").addEventListener("click",()=>{
+  $("resultScreen").classList.add("hide");
+  $("startScreen").classList.remove("hide");
+});
+</script>
+</body>
+</html>

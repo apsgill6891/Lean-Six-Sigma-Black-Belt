@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lean Six Sigma Black Belt — Class 4 Interactive MCQ Test</title>
+<style>
+  :root{
+    --navy:#1F3864; --blue:#2E75B6; --light:#D9E2F3;
+    --green:#3F7E3F; --greenbg:#E2EFDA; --red:#B23A3A; --redbg:#F8E1E1;
+    --tip:#FFF2CC; --tipb:#BF9000;
+    --bg:#eef1f6; --card:#ffffff; --ink:#222; --mut:#666;
+    --optbg:#ffffff; --optborder:#d8dee8; --opthover:#f6f9ff;
+    --grey:#F2F2F2; --keyfill:#eef4ff; --headtext:#ffffff;
+    --shadow:rgba(0,0,0,.07); --hdrgrad1:#1F3864; --hdrgrad2:#2E75B6;
+  }
+  body.dark{
+    --navy:#9db8e0; --blue:#6f9fd8; --light:#2a3346;
+    --green:#7ec77e; --greenbg:#22351f; --red:#e58a8a; --redbg:#3a2020;
+    --tip:#3a3320; --tipb:#e8c75a;
+    --bg:#13161c; --card:#1d2330; --ink:#e6e9ef; --mut:#9aa3b2;
+    --optbg:#242b3a; --optborder:#3a4458; --opthover:#2b3446;
+    --grey:#222a38; --keyfill:#26324a; --headtext:#0f1320;
+    --shadow:rgba(0,0,0,.5); --hdrgrad1:#243a63; --hdrgrad2:#2c5283;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.5;
+    padding:24px 14px 60px; transition:background .25s,color .25s;
+  }
+  .wrap{max-width:780px;margin:0 auto;}
+  header{
+    background:linear-gradient(135deg,var(--hdrgrad1),var(--hdrgrad2));
+    color:#fff;border-radius:14px;padding:24px 28px;margin-bottom:18px;
+    box-shadow:0 4px 14px var(--shadow);position:relative;
+  }
+  header h1{font-size:21px;letter-spacing:.3px;padding-right:54px;}
+  header p{font-size:14px;opacity:.9;margin-top:4px;}
+  #darkBtn{
+    position:absolute;top:20px;right:22px;width:38px;height:38px;
+    border:0;border-radius:50%;cursor:pointer;font-size:18px;
+    background:rgba(255,255,255,.18);color:#fff;line-height:1;
+  }
+  #darkBtn:hover{background:rgba(255,255,255,.32);}
+  .panel{
+    background:var(--card);border-radius:14px;padding:22px 24px;
+    box-shadow:0 2px 10px var(--shadow);margin-bottom:16px;transition:background .25s;
+  }
+  .controls{display:flex;flex-wrap:wrap;gap:16px;align-items:center;}
+  .ctl-group{flex:1;min-width:230px;}
+  .ctl-group h3{font-size:13px;text-transform:uppercase;letter-spacing:.6px;
+    color:var(--mut);margin-bottom:8px;}
+  .seg{display:flex;border:2px solid var(--blue);border-radius:9px;overflow:hidden;}
+  .seg button{flex:1;border:0;background:var(--card);color:var(--blue);
+    padding:9px 8px;font-size:13px;font-weight:600;cursor:pointer;}
+  .seg button.on{background:var(--blue);color:#fff;}
+  .modehint{font-size:12px;color:var(--mut);margin-top:7px;}
+  .btn{border:0;border-radius:9px;padding:11px 20px;font-size:14px;
+    font-weight:700;cursor:pointer;transition:transform .05s,filter .15s;}
+  .btn:active{transform:scale(.98);}
+  .btn-primary{background:var(--navy);color:var(--headtext);}
+  .btn-primary:hover{filter:brightness(1.15);}
+  .btn-ghost{background:var(--grey);color:var(--navy);}
+  .btn-ghost:hover{filter:brightness(.96);}
+  .btn:disabled{opacity:.4;cursor:not-allowed;}
+  .startrow{margin-top:20px;text-align:center;}
+  .startrow .btn{font-size:16px;padding:14px 40px;}
+  .topbar{display:flex;justify-content:space-between;align-items:center;
+    font-size:13px;color:var(--mut);margin-bottom:10px;}
+  .topbar b{color:var(--navy);}
+  .pbar{height:8px;background:var(--light);border-radius:6px;overflow:hidden;margin-bottom:18px;}
+  .pfill{height:100%;background:linear-gradient(90deg,var(--blue),var(--navy));width:0;transition:width .3s;}
+  .qtag{display:inline-block;background:var(--light);color:var(--navy);
+    font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+    padding:3px 9px;border-radius:20px;margin-bottom:10px;}
+  .qtext{font-size:17px;font-weight:600;margin-bottom:16px;color:var(--ink);}
+  .opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;
+    background:var(--optbg);border:2px solid var(--optborder);border-radius:11px;
+    padding:13px 15px;margin-bottom:10px;cursor:pointer;font-size:15px;color:var(--ink);
+    transition:border-color .12s,background .12s;}
+  .opt:hover:not(.locked){border-color:var(--blue);background:var(--opthover);}
+  .opt .key{flex:none;width:25px;height:25px;border-radius:50%;
+    background:var(--light);color:var(--navy);font-weight:700;font-size:13px;
+    display:flex;align-items:center;justify-content:center;}
+  .opt.sel{border-color:var(--blue);background:var(--keyfill);}
+  .opt.sel .key{background:var(--blue);color:#fff;}
+  .opt.correct{border-color:var(--green);background:var(--greenbg);}
+  .opt.correct .key{background:var(--green);color:#fff;}
+  .opt.wrong{border-color:var(--red);background:var(--redbg);}
+  .opt.wrong .key{background:var(--red);color:#fff;}
+  .opt.locked{cursor:default;}
+  .mark{margin-left:auto;font-weight:800;font-size:16px;}
+  .explain{border-left:5px solid var(--tipb);background:var(--tip);
+    border-radius:8px;padding:12px 15px;margin-top:6px;font-size:14px;
+    display:none;color:var(--ink);}
+  .explain.show{display:block;}
+  .explain b{color:var(--tipb);}
+  .navrow{display:flex;justify-content:space-between;gap:10px;margin-top:18px;}
+  .scorebig{font-size:54px;font-weight:800;text-align:center;color:var(--navy);line-height:1;}
+  .scoresub{text-align:center;font-size:15px;color:var(--mut);margin-top:6px;}
+  .verdict{text-align:center;font-weight:800;font-size:20px;margin:14px 0;}
+  .pass{color:var(--green);}
+  .fail{color:var(--red);}
+  .ring{width:160px;height:160px;margin:6px auto 4px;position:relative;}
+  .ring svg{transform:rotate(-90deg);}
+  .ring .ctr{position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;}
+  .review h3{margin:18px 0 8px;color:var(--navy);font-size:16px;}
+  .rv{border:1px solid var(--optborder);border-radius:10px;padding:12px 14px;margin-bottom:9px;font-size:14px;}
+  .rv .rvq{font-weight:600;margin-bottom:6px;}
+  .rv .rvline{font-size:13px;margin:2px 0;}
+  .rv .ok{color:var(--green);font-weight:600;}
+  .rv .no{color:var(--red);font-weight:600;}
+  .rv .rvtag{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;}
+  .hide{display:none;}
+  .foot{text-align:center;font-size:12px;color:var(--mut);margin-top:10px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <button id="darkBtn" title="Toggle dark mode">&#9790;</button>
+    <h1>Lean Six Sigma Black Belt — Class 4 MCQ Test</h1>
+    <p>Interactive practice exam · Statistics, Normal Distribution &amp; Measurement System Analysis</p>
+  </header>
+
+  <div class="panel" id="startScreen">
+    <div class="controls">
+      <div class="ctl-group">
+        <h3>Feedback mode</h3>
+        <div class="seg" id="modeSeg">
+          <button data-mode="instant" class="on">Instant feedback</button>
+          <button data-mode="exam">Exam mode</button>
+        </div>
+        <div class="modehint" id="modeHint">
+          Instant: each answer is marked correct/wrong right away, with an explanation.
+        </div>
+      </div>
+      <div class="ctl-group">
+        <h3>Question order</h3>
+        <div class="seg" id="shufSeg">
+          <button data-shuf="yes" class="on">Shuffle</button>
+          <button data-shuf="no">In guide order</button>
+        </div>
+        <div class="modehint">Shuffle randomises questions and options each attempt.</div>
+      </div>
+    </div>
+    <div class="startrow">
+      <button class="btn btn-primary" id="startBtn">Start Test &nbsp;&rarr;</button>
+      <div class="modehint" id="qCount" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <div class="panel hide" id="quizScreen">
+    <div class="topbar">
+      <span>Question <b id="qNow">1</b> / <b id="qTot">0</b></span>
+      <span id="modeBadge"></span>
+      <span><span id="scoreLbl">Score:</span> <b id="scoreNow">0</b></span>
+    </div>
+    <div class="pbar"><div class="pfill" id="pfill"></div></div>
+    <div class="qtag" id="qTag">Topic</div>
+    <div class="qtext" id="qText">…</div>
+    <div id="optBox"></div>
+    <div class="explain" id="explainBox"></div>
+    <div class="navrow">
+      <button class="btn btn-ghost" id="prevBtn">&larr; Previous</button>
+      <button class="btn btn-primary" id="nextBtn">Next &rarr;</button>
+    </div>
+  </div>
+
+  <div class="panel hide" id="resultScreen">
+    <div class="ring" id="ring"></div>
+    <div class="scorebig" id="rScore">0%</div>
+    <div class="scoresub" id="rSub">0 of 0 correct</div>
+    <div class="verdict" id="rVerdict"></div>
+    <div style="text-align:center;">
+      <button class="btn btn-primary" id="retryBtn">Take Test Again</button>
+      <button class="btn btn-ghost" id="reviewBtn">Show / Hide Review</button>
+    </div>
+    <div class="review hide" id="reviewBox"></div>
+  </div>
+
+  <div class="foot">Based on the Class 4 Study Guide (Measure phase — Statistics &amp; MSA) · KPMG Lean Six Sigma Black Belt programme</div>
+</div>
+
+<script>
+const BANK = [
+ {topic:"Central Tendency",
+  q:"Which set are the three measures of central tendency?",
+  options:["Range, Variance, Standard Deviation","Mean, Median, Mode","Cp, Cpk, DPMO","Q1, Q2, Q3"],
+  correct:1,
+  explain:"The measures of central tendency are the Mean, Median and Mode — they describe the centre of the data."},
+ {topic:"Central Tendency",
+  q:"The mean (arithmetic average) is:",
+  options:["The middle value of ordered data","The most frequent value","The sum of all values divided by the count of values","The largest minus the smallest value"],
+  correct:2,
+  explain:"The mean is the sum of all values divided by the number of values; it uses every data point."},
+ {topic:"Central Tendency",
+  q:"Which measure of central tendency is MOST affected by outliers / extreme values?",
+  options:["The mode","The median","The mean","All are equally affected"],
+  correct:2,
+  explain:"Because the mean uses every data point, extreme values drag it toward them — the mean is distorted by outliers."},
+ {topic:"Central Tendency",
+  q:"The median is best described as:",
+  options:["The average of all values","The middle value when the data is arranged in order","The most frequently occurring value","The total spread of the data"],
+  correct:1,
+  explain:"The median is the middle value of ordered data; with an even count it is the average of the two middle values."},
+ {topic:"Central Tendency",
+  q:"For salary data containing one very high CEO salary, the best measure of the 'typical' salary is the:",
+  options:["Mean, because it uses all data","Median, because it resists the outlier","Range","Variance"],
+  correct:1,
+  explain:"With an extreme outlier the mean is dragged upward; the median gives a more honest 'typical' value."},
+ {topic:"Central Tendency",
+  q:"The mode is:",
+  options:["The middle value","The value that occurs most frequently","The average value","Always unique"],
+  correct:1,
+  explain:"The mode is the most frequently occurring value; a data set may have no mode, one mode, or several."},
+
+ {topic:"Dispersion",
+  q:"Measures of dispersion describe the data's:",
+  options:["Centre","Spread / variation","Shape only","Sample size"],
+  correct:1,
+  explain:"Dispersion (spread / variation) measures how scattered the data is around its centre."},
+ {topic:"Dispersion",
+  q:"The range is calculated as:",
+  options:["Largest value minus smallest value","Sum of values divided by count","Square root of the variance","Q3 minus Q1"],
+  correct:0,
+  explain:"Range = largest value − smallest value; it uses only the two extreme data points."},
+ {topic:"Dispersion",
+  q:"The main limitation of the range as a measure of dispersion is that it:",
+  options:["Is in squared units","Uses only the two extreme data points and ignores the rest","Cannot be calculated","Is the same as the mean"],
+  correct:1,
+  explain:"The range uses only the max and min, ignoring everything in between — so it can be misleading."},
+ {topic:"Dispersion",
+  q:"Variance is defined as:",
+  options:["The square root of the standard deviation","The average of the squared deviations from the mean","The middle value","Max minus min"],
+  correct:1,
+  explain:"Variance is the average of the squared deviations from the mean — it is therefore in squared units."},
+ {topic:"Dispersion",
+  q:"The main drawback of variance is that it is:",
+  options:["Expressed in squared units, not the original units","Only based on 2 data points","Always negative","Equal to the range"],
+  correct:0,
+  explain:"Because deviations are squared, variance is in squared units — hard to interpret directly."},
+ {topic:"Dispersion",
+  q:"Standard deviation is:",
+  options:["The square of the variance","The square root of the variance","The range divided by 2","The same as the mean"],
+  correct:1,
+  explain:"Standard deviation is the square root of the variance — the typical distance of a data point from the mean."},
+ {topic:"Dispersion",
+  q:"Why is standard deviation the preferred measure of dispersion?",
+  options:["It only uses 2 data points","It uses all data points AND keeps the original units","It is always zero","It ignores outliers"],
+  correct:1,
+  explain:"Unlike the range it uses every data point, and unlike the variance it is in the same units as the data."},
+ {topic:"Dispersion",
+  q:"A process with a LOWER standard deviation has:",
+  options:["More variation","Less variation — it is more consistent","No mean","A wider spread"],
+  correct:1,
+  explain:"Lower SD means less variation and a more consistent process — the goal of Six Sigma."},
+ {topic:"Dispersion",
+  q:"The symbol σ (sigma) represents which statistic?",
+  options:["The mean","The standard deviation","The median","The range"],
+  correct:1,
+  explain:"Sigma (σ) is the standard deviation; reducing it is the core aim of the whole Six Sigma effort."},
+
+ {topic:"Histogram",
+  q:"A histogram displays the:",
+  options:["Cause-and-effect relationships","Frequency distribution / shape of continuous data","Project timeline","List of stakeholders"],
+  correct:1,
+  explain:"A histogram is a bar chart of the frequency distribution — it reveals the shape of continuous data."},
+ {topic:"Histogram",
+  q:"In a positive (right) skewed distribution:",
+  options:["The tail is long on the left; most values are high","The tail is long on the right; most values are low","Data is perfectly symmetric","There are two peaks"],
+  correct:1,
+  explain:"Positive (right) skew has a long tail to the right; most values sit low / below target."},
+ {topic:"Histogram",
+  q:"A negative (left) skewed distribution has:",
+  options:["A long tail to the left; most values are high","A long tail to the right","Equal-height bars","No peak"],
+  correct:0,
+  explain:"Negative (left) skew has a long tail to the left; most values are high."},
+ {topic:"Histogram",
+  q:"A bimodal histogram (two distinct peaks) usually indicates:",
+  options:["A perfectly normal process","Two different processes / populations mixed together","No variation","A measurement error"],
+  correct:1,
+  explain:"Two peaks usually mean two separate streams are mixed — the data should be stratified and analysed separately."},
+ {topic:"Histogram",
+  q:"A uniform distribution looks like:",
+  options:["A single tall central peak","All bars roughly equal height","Two peaks","A long right tail"],
+  correct:1,
+  explain:"In a uniform distribution all bars are roughly equal — every value is about equally likely."},
+
+ {topic:"Normal Distribution",
+  q:"The normal distribution is:",
+  options:["A skewed curve","A symmetric, bell-shaped curve","A two-peaked curve","A straight line"],
+  correct:1,
+  explain:"The normal distribution is the symmetric, bell-shaped curve — the most important distribution in Six Sigma."},
+ {topic:"Normal Distribution",
+  q:"In a perfectly normal distribution:",
+  options:["Mean > median > mode","Mean = median = mode","Mean < median < mode","There is no mode"],
+  correct:1,
+  explain:"A defining property of the normal curve is that the mean, median and mode all coincide at the centre."},
+ {topic:"Normal Distribution",
+  q:"The total area under a normal curve equals:",
+  options:["0","0.5","1 (i.e. 100% of the data)","Infinity"],
+  correct:2,
+  explain:"The total area under the normal curve is 1 — it represents 100% of the data."},
+ {topic:"Normal Distribution",
+  q:"Which is NOT a property of the normal distribution?",
+  options:["Bell-shaped and symmetric","Mean = median = mode","It has two peaks","It obeys the empirical rule"],
+  correct:2,
+  explain:"A normal distribution has a single central peak — not two. Two peaks indicate a bimodal (non-normal) distribution."},
+ {topic:"Normal Distribution",
+  q:"A normal distribution is fully described by which two parameters?",
+  options:["Range and mode","Mean (centre) and standard deviation (spread)","Q1 and Q3","Cp and Cpk"],
+  correct:1,
+  explain:"The mean fixes the curve's centre/location and the standard deviation fixes its width/spread."},
+ {topic:"Normal Distribution",
+  q:"A normal curve with a LARGER standard deviation will be:",
+  options:["Taller and narrower","Wider and flatter","Skewed to the right","Bimodal"],
+  correct:1,
+  explain:"A larger SD spreads the data out — the bell becomes wider and flatter; a smaller SD makes it taller and narrower."},
+
+ {topic:"Empirical Rule",
+  q:"Under the empirical rule, the percentage of data within ±1 standard deviation of the mean is about:",
+  options:["50%","68%","95%","99.73%"],
+  correct:1,
+  explain:"About 68% of data lies within ±1σ of the mean."},
+ {topic:"Empirical Rule",
+  q:"The percentage of data within ±2 standard deviations of the mean is about:",
+  options:["68%","95%","99.73%","100%"],
+  correct:1,
+  explain:"About 95% of data lies within ±2σ of the mean."},
+ {topic:"Empirical Rule",
+  q:"The percentage of data within ±3 standard deviations of the mean is about:",
+  options:["68%","95%","99.73%","50%"],
+  correct:2,
+  explain:"About 99.73% of data lies within ±3σ — this band becomes the natural limits of the process."},
+ {topic:"Empirical Rule",
+  q:"The empirical rule (68-95-99.7) applies to which type of distribution?",
+  options:["Any distribution","A normal distribution","Only skewed distributions","Only bimodal data"],
+  correct:1,
+  explain:"The empirical rule describes how data spreads in a NORMAL distribution."},
+ {topic:"Empirical Rule",
+  q:"The interval 'mean ± 3σ' is important because it:",
+  options:["Contains exactly 50% of data","Contains virtually all (99.73%) of the output — the process's natural limits","Is the customer specification","Is always zero"],
+  correct:1,
+  explain:"Mean ± 3σ captures 99.73% of output and becomes the natural (control) limits of the process."},
+
+ {topic:"Normality Test",
+  q:"Which test does Minitab use to check whether data is normally distributed?",
+  options:["The Pareto test","The Anderson-Darling test","The Kano test","The SIPOC test"],
+  correct:1,
+  explain:"Minitab uses the Anderson-Darling test to determine if data can be treated as normal."},
+ {topic:"Normality Test",
+  q:"In the Anderson-Darling test, a p-value GREATER than 0.05 means the data:",
+  options:["Is NOT normally distributed","IS normally distributed","Has no mean","Must be discarded"],
+  correct:1,
+  explain:"p > 0.05 → the data is normally distributed. Memory hook: 'p high, normal'."},
+ {topic:"Normality Test",
+  q:"In the Anderson-Darling test, a p-value of 0.02 (≤ 0.05) means the data:",
+  options:["Is normally distributed","Is NOT normally distributed","Is perfectly symmetric","Has zero variation"],
+  correct:1,
+  explain:"p ≤ 0.05 → the data is NOT normally distributed."},
+ {topic:"Normality Test",
+  q:"If your data turns out to be NOT normally distributed, you should:",
+  options:["Stop the project","Transform it (e.g. Box-Cox) or use non-parametric tools","Pretend it is normal","Delete all outliers"],
+  correct:1,
+  explain:"Non-normal data is handled by transforming it (e.g. Box-Cox) or by using non-parametric methods."},
+ {topic:"Normality Test",
+  q:"Why is testing for normality necessary before analysis?",
+  options:["It is a legal requirement","Most statistical tools assume the data is normal","It calculates the budget","It identifies stakeholders"],
+  correct:1,
+  explain:"Nearly every statistical tool assumes normal data, so normality must be confirmed before choosing the analysis."},
+
+ {topic:"Box Plot",
+  q:"A box plot is also known as a:",
+  options:["Control chart","Box-and-whisker plot","Pareto chart","Scatter diagram"],
+  correct:1,
+  explain:"A box plot is also called a box-and-whisker plot."},
+ {topic:"Box Plot",
+  q:"A box plot is built primarily around the:",
+  options:["Mean","Median and quartiles","Mode","Range only"],
+  correct:1,
+  explain:"Unlike the histogram (centred on the mean), the box plot is built on the median and quartiles."},
+ {topic:"Box Plot",
+  q:"The Interquartile Range (IQR) is calculated as:",
+  options:["Q3 − Q1","Q1 − Q3","Max − Min","Mean − Median"],
+  correct:0,
+  explain:"IQR = Q3 − Q1; it contains the middle 50% of the data."},
+ {topic:"Box Plot",
+  q:"The IQR contains what portion of the data?",
+  options:["The middle 25%","The middle 50%","The middle 95%","All of it"],
+  correct:1,
+  explain:"The interquartile range (Q1 to Q3) spans the middle 50% of the data."},
+ {topic:"Box Plot",
+  q:"A data point is flagged as an OUTLIER on a box plot if it lies:",
+  options:["Within the box","Above Q3 + 1.5×IQR or below Q1 − 1.5×IQR","Exactly at the median","Within ±1 standard deviation"],
+  correct:1,
+  explain:"Outliers are points beyond Q3 + 1.5×IQR or below Q1 − 1.5×IQR."},
+ {topic:"Box Plot",
+  q:"On a box plot, the position of the median line inside the box reveals the:",
+  options:["Sample size","Skew of the data","Sigma level","Customer specification"],
+  correct:1,
+  explain:"A median near the bottom of the box → right skew; near the top → left skew; in the middle → symmetric."},
+
+ {topic:"MSA",
+  q:"Measurement System Analysis (MSA) is also described as:",
+  options:["Validate the Measurement System","Define the Charter","Map the Process","Calculate the budget"],
+  correct:0,
+  explain:"MSA is the step that validates the measurement system before you trust any collected data."},
+ {topic:"MSA",
+  q:"The total variation observed in data is made up of:",
+  options:["Only process variation","Process (part-to-part) variation + measurement system variation","Only operator error","Only the mean"],
+  correct:1,
+  explain:"Total variation = process (part-to-part) variation + measurement system variation."},
+ {topic:"MSA",
+  q:"In a good measurement system you want:",
+  options:["Measurement variation to be large","Process (part-to-part) variation large and measurement variation small","Both components large","Both components zero"],
+  correct:1,
+  explain:"You want real process variation to dominate and the measurement-system variation to be small."},
+ {topic:"MSA",
+  q:"Which MSA technique is used for CONTINUOUS data?",
+  options:["Attribute Agreement Analysis","Gauge R&R","Pareto analysis","Kano model"],
+  correct:1,
+  explain:"Continuous (variable) data uses Gauge R&R; discrete data uses Attribute Agreement Analysis."},
+ {topic:"MSA",
+  q:"Which MSA technique is used for DISCRETE / attribute data?",
+  options:["Gauge R&R","Attribute Agreement Analysis","Box plot","Histogram"],
+  correct:1,
+  explain:"Discrete / attribute data uses Attribute Agreement Analysis."},
+
+ {topic:"Measurement Error",
+  q:"Which two components does a Gauge R&R study actually quantify?",
+  options:["Accuracy and Stability","Repeatability and Reproducibility","Sensitivity and Bias","Mean and Median"],
+  correct:1,
+  explain:"Gauge R&R quantifies Repeatability and Reproducibility — the two R's in its name."},
+ {topic:"Measurement Error",
+  q:"Accuracy (Bias) and Stability of a gauge are addressed by:",
+  options:["Calibration","Gauge R&R","Shuffling the data","Attribute Agreement Analysis"],
+  correct:0,
+  explain:"Accuracy and Stability are addressed by calibration; Gauge R&R covers Repeatability and Reproducibility."},
+ {topic:"Measurement Error",
+  q:"Sensitivity — the smallest unit of change an instrument can detect — is addressed by:",
+  options:["Calibration","Ensuring the correct least count of the instrument","A Pareto chart","Gauge R&R"],
+  correct:1,
+  explain:"Sensitivity is addressed by ensuring the instrument has the correct least count."},
+ {topic:"Measurement Error",
+  q:"Accuracy (Bias) is defined as:",
+  options:["The smallest detectable change","The difference between the observed average measurement and the true value","Variation over time","Variation between operators"],
+  correct:1,
+  explain:"Accuracy / Bias is the difference between the observed average of measurements and the true value."},
+
+ {topic:"Repeatability vs Reproducibility",
+  q:"Repeatability is the variation when:",
+  options:["Different operators measure the same part","The SAME operator measures the SAME part several times","The part changes each time","The gauge is recalibrated"],
+  correct:1,
+  explain:"Repeatability = variation when one operator measures the same part repeatedly — equipment variation."},
+ {topic:"Repeatability vs Reproducibility",
+  q:"Reproducibility is the variation when:",
+  options:["One operator measures one part repeatedly","DIFFERENT operators measure the same part with the same gauge","The gauge drifts over time","The part is destroyed"],
+  correct:1,
+  explain:"Reproducibility = variation when different operators measure the same part — operator variation."},
+ {topic:"Repeatability vs Reproducibility",
+  q:"If a Gauge R&R study shows poor REPEATABILITY, the likely problem is the:",
+  options:["Operators","Gauge / equipment","Customer","Sample size"],
+  correct:1,
+  explain:"Poor repeatability points to the gauge / equipment; poor reproducibility points to the operators."},
+ {topic:"Repeatability vs Reproducibility",
+  q:"Poor REPRODUCIBILITY in a Gauge R&R study suggests you should:",
+  options:["Replace the gauge","Train / standardise the operators (e.g. a common operational definition)","Increase the spec limits","Stop measuring"],
+  correct:1,
+  explain:"Poor reproducibility means operators are inconsistent — they need training or a common operational definition."},
+
+ {topic:"Gauge R&R",
+  q:"A typical Gauge R&R study uses approximately:",
+  options:["100 parts, 1 operator","~10 parts, 2–3 operators, 2–3 replicates each","1 part, 10 operators","30 parts, 1 operator"],
+  correct:1,
+  explain:"A typical Gauge R&R study uses about 10 parts, 2–3 operators, each measuring each part 2–3 times."},
+ {topic:"Gauge R&R",
+  q:"A Gauge R&R % Study Variation result BELOW 10% means the measurement system is:",
+  options:["Acceptable (green)","Marginal (yellow)","Unacceptable (red)","Impossible to judge"],
+  correct:0,
+  explain:"Below 10% study variation is the green zone — the measurement system is acceptable."},
+ {topic:"Gauge R&R",
+  q:"A Gauge R&R % Study Variation result of 10–30% falls in which zone?",
+  options:["Green — acceptable","Yellow — marginal","Red — unacceptable","There is no such zone"],
+  correct:1,
+  explain:"10–30% study variation is the yellow zone — marginal, acceptable depending on cost / application."},
+ {topic:"Gauge R&R",
+  q:"A Gauge R&R % Study Variation ABOVE 30% means the measurement system is:",
+  options:["Acceptable","Marginal","Unacceptable (red) — it must be improved before continuing","Perfect"],
+  correct:2,
+  explain:"Above 30% study variation is the red zone — the measurement system is unacceptable and must be improved."},
+
+ {topic:"Attribute Agreement Analysis",
+  q:"An Attribute Agreement Analysis study should use a minimum of how many parts?",
+  options:["10 parts","30 parts spanning good, defective and borderline cases","100 parts","5 parts"],
+  correct:1,
+  explain:"Select at least 30 parts representing the full spectrum — good, defective and borderline."},
+ {topic:"Attribute Agreement Analysis",
+  q:"In an Attribute Agreement Analysis, the known correct classification (the 'master' or 'standard') is set by:",
+  options:["The 2–3 operators by vote","An expert / SME inspector","A random number generator","The customer's lawyer"],
+  correct:1,
+  explain:"An expert / SME first classifies each part to create the master or standard answer."},
+ {topic:"Attribute Agreement Analysis",
+  q:"The statistic used to judge agreement in an Attribute Agreement Analysis is the:",
+  options:["Cp index","Kappa value","Range","p-value"],
+  correct:1,
+  explain:"The kappa statistic summarises agreement — it measures agreement beyond what would occur by chance."},
+ {topic:"Attribute Agreement Analysis",
+  q:"A kappa value GREATER than 0.90 indicates the measurement system is:",
+  options:["Not acceptable","Marginal","Acceptable — good agreement","Biased"],
+  correct:2,
+  explain:"Kappa > 0.90 is acceptable (good agreement); 0.80–0.90 is marginal; below 0.80 is not acceptable."},
+ {topic:"Attribute Agreement Analysis",
+  q:"A kappa value LESS than 0.80 means the measurement system is:",
+  options:["Acceptable","Marginal","Not acceptable — unreliable","Perfect"],
+  correct:2,
+  explain:"Kappa below 0.80 is not acceptable — the measurement system is unreliable."},
+
+ {topic:"Common vs Special Cause",
+  q:"Common cause variation is:",
+  options:["Sporadic and unpredictable","Inherent, expected, predictable, random — inside the control limits","Always outside the limits","Caused by a one-off event"],
+  correct:1,
+  explain:"Common cause variation is inherent to the process — expected, predictable, random — and sits inside the control limits."},
+ {topic:"Common vs Special Cause",
+  q:"Special cause variation is:",
+  options:["Random and routine","Unexpected, unpredictable, sporadic — outside the control limits","Inherent to the process","Always present"],
+  correct:1,
+  explain:"Special cause variation is unexpected, unpredictable and sporadic — it shows up outside the control limits."},
+ {topic:"Common vs Special Cause",
+  q:"A process that contains ONLY common cause variation is:",
+  options:["Unstable","Stable","Incapable","Bimodal"],
+  correct:1,
+  explain:"When only common (random, routine) cause variation is present, the process is stable."},
+ {topic:"Common vs Special Cause",
+  q:"The presence of special cause variation means the process is:",
+  options:["Stable","Unstable","Capable","Normal"],
+  correct:1,
+  explain:"Special cause variation makes a process unstable — its behaviour is non-random and sporadic."},
+
+ {topic:"Process Stability",
+  q:"A process is considered STABLE when its output is:",
+  options:["Random and unpredictable","Consistent and predictable over time","Always exactly at target","Outside the spec limits"],
+  correct:1,
+  explain:"A stable process produces consistent, predictable output over time."},
+ {topic:"Process Stability",
+  q:"The control limits of a process are set at:",
+  options:["The customer's USL and LSL","Mean ± 3 standard deviations","Mean ± 1 standard deviation","Q1 and Q3"],
+  correct:1,
+  explain:"Control limits = mean ± 3σ — the natural limits within which a stable process operates."},
+ {topic:"Process Stability",
+  q:"The distance between the upper and lower control limits is known as the:",
+  options:["Voice of the Customer (VOC)","Voice of the Process (VOP)","Interquartile Range","Specification width"],
+  correct:1,
+  explain:"The spread between the control limits is the Voice of the Process (VOP) — what the process naturally delivers."},
+ {topic:"Process Stability",
+  q:"Which tool is used to determine whether a process is stable?",
+  options:["Pareto chart","Control chart (plots data over time vs control limits)","Histogram","SIPOC"],
+  correct:1,
+  explain:"A control chart plots data over time against the control limits to determine stability."},
+
+ {topic:"Process Capability",
+  q:"Process capability is the ability of a STABLE process to:",
+  options:["Run quickly","Meet the customer's specifications","Eliminate all variation","Avoid measurement"],
+  correct:1,
+  explain:"Process capability = the ability of a stable process to meet customer specification limits."},
+ {topic:"Process Capability",
+  q:"The Voice of the Customer (VOC) refers to the:",
+  options:["Control limits","Specification limits (USL and LSL) set by the customer","Mean of the process","Sample size"],
+  correct:1,
+  explain:"VOC = the specification limits — Upper and Lower Spec Limits — set by the customer."},
+ {topic:"Process Capability",
+  q:"The Voice of the Process (VOP) refers to the:",
+  options:["Customer's spec limits","The process's control limits — what it naturally delivers (mean ± 3σ)","The project charter","The defect count"],
+  correct:1,
+  explain:"VOP = the control limits — mean ± 3σ — representing what the process naturally produces."},
+ {topic:"Process Capability",
+  q:"A process is CAPABLE when:",
+  options:["The VOP is wider than the VOC","The VOP fits inside the VOC","There are no customers","The mean is zero"],
+  correct:1,
+  explain:"A process is capable when its natural spread (VOP) fits inside the customer's specification window (VOC)."},
+ {topic:"Process Capability",
+  q:"To raise the sigma level of a process you should primarily:",
+  options:["Widen the specification limits","Reduce the standard deviation","Increase the sample size","Change the customer"],
+  correct:1,
+  explain:"Reducing σ shrinks the VOP, pulling more output inside the spec limits and raising the sigma level."},
+ {topic:"Process Capability",
+  q:"In what order are stability and capability assessed?",
+  options:["Capability first, then stability","Stability first, then capability","They are assessed together always","Neither is assessed"],
+  correct:1,
+  explain:"Stability is assessed first — it is meaningless to calculate the capability of an unpredictable, unstable process."},
+ {topic:"Process Capability",
+  q:"The capability indices Cp and Cpk, plus the DPMO / sigma-level calculation, are covered in:",
+  options:["Class 1","Class 4 only","Class 5","Class 2"],
+  correct:2,
+  explain:"Class 4 sets up VOC vs VOP; the Cp/Cpk indices and the sigma-level calculation are covered in Class 5."}
+];
+
+let mode="instant", shuffle=true;
+let questions=[], idx=0, answers=[], locked=[];
+const $=id=>document.getElementById(id);
+document.getElementById("qCount").textContent=BANK.length+" questions in the bank.";
+
+function applyDark(on){
+  document.body.classList.toggle("dark",on);
+  $("darkBtn").innerHTML = on ? "&#9728;" : "&#9790;";
+  try{ localStorage.setItem("lss_c4_dark", on?"1":"0"); }catch(e){}
+}
+$("darkBtn").addEventListener("click",()=>{
+  applyDark(!document.body.classList.contains("dark"));
+});
+(function(){
+  let pref=null;
+  try{ pref=localStorage.getItem("lss_c4_dark"); }catch(e){}
+  if(pref===null && window.matchMedia)
+    pref = window.matchMedia("(prefers-color-scheme: dark)").matches ? "1":"0";
+  applyDark(pref==="1");
+})();
+
+$("modeSeg").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  mode=b.dataset.mode;
+  [...$("modeSeg").children].forEach(x=>x.classList.toggle("on",x===b));
+  $("modeHint").textContent = mode==="instant"
+    ? "Instant: each answer is marked correct/wrong right away, with an explanation."
+    : "Exam mode: answer everything first, then submit to see your score and full review.";
+});
+$("shufSeg").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  shuffle=b.dataset.shuf==="yes";
+  [...$("shufSeg").children].forEach(x=>x.classList.toggle("on",x===b));
+});
+
+function shuffleArr(a){
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function buildQuestions(){
+  let src=BANK.map((q,i)=>({...q,_orig:i}));
+  if(shuffle) shuffleArr(src);
+  questions=src.map(q=>{
+    let opts=q.options.map((t,i)=>({t,correct:i===q.correct}));
+    if(shuffle) shuffleArr(opts);
+    return { topic:q.topic, q:q.q, explain:q.explain,
+      opts:opts.map(o=>o.t), correct:opts.findIndex(o=>o.correct) };
+  });
+  answers=new Array(questions.length).fill(null);
+  locked=new Array(questions.length).fill(false);
+}
+$("startBtn").addEventListener("click",()=>{
+  buildQuestions();
+  idx=0;
+  $("startScreen").classList.add("hide");
+  $("resultScreen").classList.add("hide");
+  $("quizScreen").classList.remove("hide");
+  $("qTot").textContent=questions.length;
+  $("modeBadge").textContent = mode==="instant" ? "Instant feedback" : "Exam mode";
+  render();
+});
+function render(){
+  const Q=questions[idx];
+  $("qNow").textContent=idx+1;
+  $("qTag").textContent=Q.topic;
+  $("qText").textContent=Q.q;
+  $("pfill").style.width=((idx)/questions.length*100)+"%";
+  if(mode==="instant"){
+    $("scoreLbl").textContent="Score:";
+    $("scoreNow").textContent=scoreSoFar();
+  }else{
+    $("scoreLbl").textContent="Answered:";
+    $("scoreNow").textContent=answers.filter(a=>a!==null).length;
+  }
+  const box=$("optBox"); box.innerHTML="";
+  const KEYS=["A","B","C","D","E"];
+  const showFeedback = mode==="instant" && locked[idx];
+  Q.opts.forEach((txt,i)=>{
+    const el=document.createElement("button");
+    el.className="opt";
+    el.innerHTML='<span class="key">'+KEYS[i]+'</span><span>'+txt+'</span>';
+    if(answers[idx]===i) el.classList.add("sel");
+    if(showFeedback){
+      el.classList.add("locked");
+      if(i===Q.correct){el.classList.remove("sel");el.classList.add("correct");
+        el.innerHTML+='<span class="mark">&#10003;</span>';}
+      else if(answers[idx]===i){el.classList.remove("sel");el.classList.add("wrong");
+        el.innerHTML+='<span class="mark">&#10007;</span>';}
+    }else{
+      el.addEventListener("click",()=>choose(i));
+    }
+    box.appendChild(el);
+  });
+  const ex=$("explainBox");
+  if(showFeedback){
+    const right=answers[idx]===Q.correct;
+    ex.className="explain show";
+    ex.innerHTML='<b>'+(right?"Correct.":"Not quite.")+'</b> '+Q.explain;
+  }else{
+    ex.className="explain"; ex.innerHTML="";
+  }
+  $("prevBtn").disabled = idx===0;
+  const last = idx===questions.length-1;
+  $("nextBtn").innerHTML = last ? "Finish &amp; See Score" : "Next →";
+}
+function choose(i){
+  answers[idx]=i;
+  if(mode==="instant") locked[idx]=true;
+  render();
+}
+function scoreSoFar(){
+  let s=0;
+  questions.forEach((Q,i)=>{ if(answers[i]===Q.correct) s++; });
+  return s;
+}
+$("prevBtn").addEventListener("click",()=>{ if(idx>0){idx--;render();} });
+$("nextBtn").addEventListener("click",()=>{
+  if(idx<questions.length-1){ idx++; render(); }
+  else finish();
+});
+function finish(){
+  const total=questions.length;
+  const score=scoreSoFar();
+  const pct=Math.round(score/total*100);
+  $("quizScreen").classList.add("hide");
+  $("resultScreen").classList.remove("hide");
+  $("rScore").textContent=pct+"%";
+  $("rSub").textContent=score+" of "+total+" correct";
+  const pass=pct>=70;
+  $("rVerdict").textContent = pass ? "PASS — 70% threshold met ✓"
+                                   : "Below the 70% pass mark — review and retry";
+  $("rVerdict").className = "verdict "+(pass?"pass":"fail");
+  drawRing(pct,pass);
+  buildReview();
+  $("reviewBox").classList.add("hide");
+}
+function drawRing(pct,pass){
+  const r=70, c=2*Math.PI*r;
+  const col=pass?getCss("--green"):getCss("--red");
+  const track=getCss("--light");
+  const off=c*(1-pct/100);
+  $("ring").innerHTML=
+    '<svg width="160" height="160">'+
+    '<circle cx="80" cy="80" r="'+r+'" fill="none" stroke="'+track+'" stroke-width="16"/>'+
+    '<circle cx="80" cy="80" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="16" '+
+    'stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+off+'"/>'+
+    '</svg><div class="ctr"><div style="font-size:30px;font-weight:800;color:'+col+'">'+pct+'%</div>'+
+    '<div style="font-size:12px;color:var(--mut)">score</div></div>';
+}
+function getCss(v){
+  return getComputedStyle(document.body).getPropertyValue(v).trim()||"#888";
+}
+function buildReview(){
+  const KEYS=["A","B","C","D","E"];
+  let html='<h3>Full review — every question</h3>';
+  questions.forEach((Q,i)=>{
+    const ua=answers[i];
+    const right=ua===Q.correct;
+    html+='<div class="rv">';
+    html+='<div class="rvtag">'+(i+1)+' &middot; '+Q.topic+'</div>';
+    html+='<div class="rvq">'+Q.q+'</div>';
+    html+='<div class="rvline">Your answer: '+
+      (ua==null?'<span class="no">— not answered —</span>'
+       :(right?'<span class="ok">'+KEYS[ua]+'. '+Q.opts[ua]+' ✓</span>'
+              :'<span class="no">'+KEYS[ua]+'. '+Q.opts[ua]+' ✗</span>'))+'</div>';
+    if(!right)
+      html+='<div class="rvline"><span class="ok">Correct: '+KEYS[Q.correct]+'. '+Q.opts[Q.correct]+'</span></div>';
+    html+='<div class="rvline" style="color:var(--mut);margin-top:4px;">'+Q.explain+'</div>';
+    html+='</div>';
+  });
+  $("reviewBox").innerHTML=html;
+}
+$("reviewBtn").addEventListener("click",()=>{
+  $("reviewBox").classList.toggle("hide");
+});
+$("retryBtn").addEventListener("click",()=>{
+  $("resultScreen").classList.add("hide");
+  $("startScreen").classList.remove("hide");
+});
+</script>
+</body>
+</html>

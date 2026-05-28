@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lean Six Sigma Black Belt — Class 4 Workbook Exercises MCQ (Component)</title>
+<style>
+  :root{
+    --navy:#1F3864; --blue:#2E75B6; --light:#D9E2F3;
+    --green:#3F7E3F; --greenbg:#E2EFDA; --red:#B23A3A; --redbg:#F8E1E1;
+    --tip:#FFF2CC; --tipb:#BF9000;
+    --bg:#eef1f6; --card:#ffffff; --ink:#222; --mut:#666;
+    --optbg:#ffffff; --optborder:#d8dee8; --opthover:#f6f9ff;
+    --grey:#F2F2F2; --keyfill:#eef4ff; --headtext:#ffffff;
+    --shadow:rgba(0,0,0,.07); --hdrgrad1:#1F3864; --hdrgrad2:#2E75B6;
+  }
+  body.dark{
+    --navy:#9db8e0; --blue:#6f9fd8; --light:#2a3346;
+    --green:#7ec77e; --greenbg:#22351f; --red:#e58a8a; --redbg:#3a2020;
+    --tip:#3a3320; --tipb:#e8c75a;
+    --bg:#13161c; --card:#1d2330; --ink:#e6e9ef; --mut:#9aa3b2;
+    --optbg:#242b3a; --optborder:#3a4458; --opthover:#2b3446;
+    --grey:#222a38; --keyfill:#26324a; --headtext:#0f1320;
+    --shadow:rgba(0,0,0,.5); --hdrgrad1:#243a63; --hdrgrad2:#2c5283;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.5;
+    padding:24px 14px 60px; transition:background .25s,color .25s;}
+  .wrap{max-width:780px;margin:0 auto;}
+  header{background:linear-gradient(135deg,var(--hdrgrad1),var(--hdrgrad2));
+    color:#fff;border-radius:14px;padding:24px 28px;margin-bottom:18px;
+    box-shadow:0 4px 14px var(--shadow);position:relative;}
+  header h1{font-size:21px;letter-spacing:.3px;padding-right:54px;}
+  header p{font-size:14px;opacity:.9;margin-top:4px;}
+  .badge{display:inline-block;background:rgba(255,255,255,.22);color:#fff;
+    border-radius:4px;padding:2px 8px;font-size:11px;font-weight:700;
+    letter-spacing:.4px;margin-bottom:6px;text-transform:uppercase;}
+  #darkBtn{position:absolute;top:20px;right:22px;width:38px;height:38px;
+    border:0;border-radius:50%;cursor:pointer;font-size:18px;
+    background:rgba(255,255,255,.18);color:#fff;line-height:1;}
+  #darkBtn:hover{background:rgba(255,255,255,.32);}
+  .panel{background:var(--card);border-radius:14px;padding:22px 24px;
+    box-shadow:0 2px 10px var(--shadow);margin-bottom:16px;transition:background .25s;}
+  .controls{display:flex;flex-wrap:wrap;gap:16px;align-items:center;}
+  .ctl-group{flex:1;min-width:230px;}
+  .ctl-group h3{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);margin-bottom:8px;}
+  .seg{display:flex;border:2px solid var(--blue);border-radius:9px;overflow:hidden;}
+  .seg button{flex:1;border:0;background:var(--card);color:var(--blue);padding:9px 8px;font-size:13px;font-weight:600;cursor:pointer;}
+  .seg button.on{background:var(--blue);color:#fff;}
+  .modehint{font-size:12px;color:var(--mut);margin-top:7px;}
+  .btn{border:0;border-radius:9px;padding:11px 20px;font-size:14px;font-weight:700;cursor:pointer;transition:transform .05s,filter .15s;}
+  .btn:active{transform:scale(.98);}
+  .btn-primary{background:var(--navy);color:var(--headtext);}
+  .btn-primary:hover{filter:brightness(1.15);}
+  .btn-ghost{background:var(--grey);color:var(--navy);}
+  .btn-ghost:hover{filter:brightness(.96);}
+  .btn:disabled{opacity:.4;cursor:not-allowed;}
+  .startrow{margin-top:20px;text-align:center;}
+  .startrow .btn{font-size:16px;padding:14px 40px;}
+  .topbar{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut);margin-bottom:10px;}
+  .topbar b{color:var(--navy);}
+  .pbar{height:8px;background:var(--light);border-radius:6px;overflow:hidden;margin-bottom:18px;}
+  .pfill{height:100%;background:linear-gradient(90deg,var(--blue),var(--navy));width:0;transition:width .3s;}
+  .qtag{display:inline-block;background:var(--light);color:var(--navy);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:3px 9px;border-radius:20px;margin-bottom:10px;}
+  .qtext{font-size:17px;font-weight:600;margin-bottom:16px;color:var(--ink);}
+  .opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;
+    background:var(--optbg);border:2px solid var(--optborder);border-radius:11px;
+    padding:13px 15px;margin-bottom:10px;cursor:pointer;font-size:15px;color:var(--ink);
+    transition:border-color .12s,background .12s;}
+  .opt:hover:not(.locked){border-color:var(--blue);background:var(--opthover);}
+  .opt .key{flex:none;width:25px;height:25px;border-radius:50%;background:var(--light);color:var(--navy);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;}
+  .opt.sel{border-color:var(--blue);background:var(--keyfill);}
+  .opt.sel .key{background:var(--blue);color:#fff;}
+  .opt.correct{border-color:var(--green);background:var(--greenbg);}
+  .opt.correct .key{background:var(--green);color:#fff;}
+  .opt.wrong{border-color:var(--red);background:var(--redbg);}
+  .opt.wrong .key{background:var(--red);color:#fff;}
+  .opt.locked{cursor:default;}
+  .mark{margin-left:auto;font-weight:800;font-size:16px;}
+  .explain{border-left:5px solid var(--tipb);background:var(--tip);border-radius:8px;padding:12px 15px;margin-top:6px;font-size:14px;display:none;color:var(--ink);}
+  .explain.show{display:block;}
+  .explain b{color:var(--tipb);}
+  .navrow{display:flex;justify-content:space-between;gap:10px;margin-top:18px;}
+  .scorebig{font-size:54px;font-weight:800;text-align:center;color:var(--navy);line-height:1;}
+  .scoresub{text-align:center;font-size:15px;color:var(--mut);margin-top:6px;}
+  .verdict{text-align:center;font-weight:800;font-size:20px;margin:14px 0;}
+  .pass{color:var(--green);} .fail{color:var(--red);}
+  .ring{width:160px;height:160px;margin:6px auto 4px;position:relative;}
+  .ring svg{transform:rotate(-90deg);}
+  .ring .ctr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .review h3{margin:18px 0 8px;color:var(--navy);font-size:16px;}
+  .rv{border:1px solid var(--optborder);border-radius:10px;padding:12px 14px;margin-bottom:9px;font-size:14px;}
+  .rv .rvq{font-weight:600;margin-bottom:6px;}
+  .rv .rvline{font-size:13px;margin:2px 0;}
+  .rv .ok{color:var(--green);font-weight:600;} .rv .no{color:var(--red);font-weight:600;}
+  .rv .rvtag{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;}
+  .hide{display:none;}
+  .foot{text-align:center;font-size:12px;color:var(--mut);margin-top:10px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <button id="darkBtn" title="Toggle dark mode">&#9790;</button>
+    <span class="badge">COMPONENT TEST</span>
+    <h1>Class 4 — Workbook Exercises MCQ</h1>
+    <p>Practice exam on the Measure Phase.xlsx workbook · Pharma · Boxplots · Gauge R&amp;R · Fabric AAA</p>
+  </header>
+
+  <div class="panel" id="startScreen">
+    <div class="controls">
+      <div class="ctl-group">
+        <h3>Feedback mode</h3>
+        <div class="seg" id="modeSeg">
+          <button data-mode="instant" class="on">Instant feedback</button>
+          <button data-mode="exam">Exam mode</button>
+        </div>
+        <div class="modehint" id="modeHint">Instant: each answer is marked correct/wrong right away, with an explanation.</div>
+      </div>
+      <div class="ctl-group">
+        <h3>Question order</h3>
+        <div class="seg" id="shufSeg">
+          <button data-shuf="yes" class="on">Shuffle</button>
+          <button data-shuf="no">In guide order</button>
+        </div>
+        <div class="modehint">Shuffle randomises questions and options each attempt.</div>
+      </div>
+    </div>
+    <div class="startrow">
+      <button class="btn btn-primary" id="startBtn">Start Test &nbsp;&rarr;</button>
+      <div class="modehint" id="qCount" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <div class="panel hide" id="quizScreen">
+    <div class="topbar">
+      <span>Question <b id="qNow">1</b> / <b id="qTot">0</b></span>
+      <span id="modeBadge"></span>
+      <span><span id="scoreLbl">Score:</span> <b id="scoreNow">0</b></span>
+    </div>
+    <div class="pbar"><div class="pfill" id="pfill"></div></div>
+    <div class="qtag" id="qTag">Topic</div>
+    <div class="qtext" id="qText">…</div>
+    <div id="optBox"></div>
+    <div class="explain" id="explainBox"></div>
+    <div class="navrow">
+      <button class="btn btn-ghost" id="prevBtn">&larr; Previous</button>
+      <button class="btn btn-primary" id="nextBtn">Next &rarr;</button>
+    </div>
+  </div>
+
+  <div class="panel hide" id="resultScreen">
+    <div class="ring" id="ring"></div>
+    <div class="scorebig" id="rScore">0%</div>
+    <div class="scoresub" id="rSub">0 of 0 correct</div>
+    <div class="verdict" id="rVerdict"></div>
+    <div style="text-align:center;">
+      <button class="btn btn-primary" id="retryBtn">Take Test Again</button>
+      <button class="btn btn-ghost" id="reviewBtn">Show / Hide Review</button>
+    </div>
+    <div class="review hide" id="reviewBox"></div>
+  </div>
+
+  <div class="foot">Companion to the Class 4 Workbook Exercises (Worked Solutions) · KPMG Lean Six Sigma Black Belt programme</div>
+</div>
+
+<script>
+const BANK = [
+ // ---- Pharma (Histogram) ----
+ {topic:"Pharma — Setup",
+  q:"The Pharma exercise asks you to analyse 'Time to Antibiotic' for 250 patients. Which Minitab path runs the normality test you need first?",
+  options:["Stat → Quality Tools → Capability Analysis","Stat → Basic Statistics → Normality Test","Graph → Pareto Chart","Stat → Control Charts → Xbar-R"],
+  correct:1,
+  explain:"Normality is tested via Stat → Basic Statistics → Normality Test (Anderson-Darling is the default and the method used here)."},
+ {topic:"Pharma — Stats",
+  q:"For the Pharma dataset, the mean is ~185.7 min and the median is ~167.5 min. What does this difference tell you?",
+  options:["The data is left-skewed","The data is right-skewed (positive skew) — long tail of high values pulls the mean above the median","The data is perfectly normal","The sample is too small"],
+  correct:1,
+  explain:"When mean > median the distribution is right-skewed. Long-tail high values pull the mean up; the median is unaffected."},
+ {topic:"Pharma — Normality",
+  q:"The Anderson-Darling test on the Pharma data returns a p-value well below 0.005. The correct interpretation is:",
+  options:["The data IS normally distributed","The data is NOT normally distributed","The data is exactly Gaussian","The sample is too large to test"],
+  correct:1,
+  explain:"p ≤ 0.05 → not normal. Memory hook: 'p high = normal.'"},
+ {topic:"Pharma — Action",
+  q:"Because the Pharma data is non-normal, before computing parametric capability you should:",
+  options:["Ignore the result and use it anyway","Transform the data (Box-Cox or Johnson) or use non-parametric tools","Reduce the sample to 30","Re-collect more data only"],
+  correct:1,
+  explain:"Non-normal data must be transformed (Box-Cox / Johnson) or analysed with non-parametric tests."},
+ {topic:"Pharma — Interpretation",
+  q:"The Pharma 'time to antibiotic' distribution has a physical floor at 0 min and a long upper tail. What histogram shape is most likely?",
+  options:["Symmetric/normal","Right-skewed (positive skew)","Left-skewed","Uniform"],
+  correct:1,
+  explain:"Wait-time data with a hard zero floor and unbounded upper tail almost always shows positive (right) skew."},
+
+ // ---- Week Performance Boxplot ----
+ {topic:"Week Boxplot — Setup",
+  q:"In the Week Performance exercise (plastic pipe diameters, 10 pipes × 3 weeks), the appropriate Minitab plot is:",
+  options:["Histogram of all weeks combined","Boxplot of Multiple Y's, Simple — one box per week","Pareto chart","Scatter plot"],
+  correct:1,
+  explain:"Use Graph → Boxplot → Multiple Y's, Simple to compare the three weekly distributions side by side."},
+ {topic:"Week Boxplot — Spread",
+  q:"The IQR moves from 0.96 (Week 1) → 0.50 (Week 2) → 1.64 (Week 3). What does this indicate?",
+  options:["The process is stabilising","The process is destabilising — common-cause variation is increasing in Week 3","No variation","Outliers only"],
+  correct:1,
+  explain:"A widening IQR over time signals increasing common-cause variation — the process is losing its grip."},
+ {topic:"Week Boxplot — Outlier",
+  q:"In Week 2, the value 7.00 sits well above Q3 + 1.5 × IQR. The Minitab boxplot will:",
+  options:["Hide it","Plot it as a separate point (asterisk/dot) and flag it as an outlier","Treat it as the median","Reject the dataset"],
+  correct:1,
+  explain:"Boxplots highlight outliers (points beyond Q3+1.5×IQR or Q1−1.5×IQR) as separate plotted points."},
+ {topic:"Week Boxplot — Action",
+  q:"You see the Week-2 outlier of 7.00. The right next step is to:",
+  options:["Delete it","Investigate the special cause behind that single data point","Recompute the mean","Increase the sample"],
+  correct:1,
+  explain:"An outlier flags a likely special cause — investigate the conditions of that specific measurement."},
+ {topic:"Week Boxplot — Stratification",
+  q:"The dataset also has Machine (1/2) and Operator (A/B) columns. A good next analytical step is:",
+  options:["Ignore them","Stratify the boxplot by Machine and by Operator to find a sub-group driving the variation","Compute one mean across all","Switch to a histogram"],
+  correct:1,
+  explain:"Stratification (e.g. boxplot by Machine, by Operator) often reveals which subgroup is causing the increased spread."},
+
+ // ---- Logistics Boxplot ----
+ {topic:"Logistics Boxplot — Plot",
+  q:"For the Logistics exercise (delivery days across Eastern, Central, Western centres), the cleanest single-picture comparison is:",
+  options:["Three separate histograms","A multi-group boxplot (Days by Center)","A pie chart","A control chart"],
+  correct:1,
+  explain:"A multi-group boxplot shows centre, spread and outliers for each centre on one axis."},
+ {topic:"Logistics Boxplot — Fastest",
+  q:"Median delivery times are: Eastern 4.71, Central 3.99, Western 2.95 days. The fastest centre is:",
+  options:["Eastern","Central","Western","All identical"],
+  correct:2,
+  explain:"Western is fastest — its median (2.95) is below Eastern's Q1 (3.71), so the populations clearly differ."},
+ {topic:"Logistics Boxplot — Variability",
+  q:"Central has the widest IQR (1.93 days). The interpretation is:",
+  options:["Central is the fastest","Central has the highest variability in delivery time, even if its median is mid-range","Central has no outliers","Central is identical to Western"],
+  correct:1,
+  explain:"A wider IQR means more spread — Central's main issue is consistency, not its central value."},
+ {topic:"Logistics Boxplot — Action",
+  q:"Eastern has 1 outlier and the highest median. The most sensible action is:",
+  options:["Shut Eastern down","Investigate the outlier as a special-cause event, and study Western's process to replicate the speed","Ignore both","Average all three"],
+  correct:1,
+  explain:"Outliers point to special-cause incidents; Western's faster process is the obvious benchmark to copy."},
+ {topic:"Logistics Boxplot — Filter",
+  q:"Some records have status 'Back order' with no arrival time. Before plotting Days by Center you should:",
+  options:["Include them as zero","Exclude 'Back order' rows so only 'On time' deliveries (with a Days value) are used","Set them to the median","Convert them to outliers"],
+  correct:1,
+  explain:"Back-ordered rows have no Days value — they must be filtered out before the boxplot."},
+
+ // ---- Gauge R&R / Thickness ----
+ {topic:"Gauge R&R — Setup",
+  q:"The Thickness study uses 10 parts × 3 operators × 2 trials. This is the canonical Gauge R&R layout because:",
+  options:["It minimises the number of measurements","It captures part-to-part variation, operator-to-operator variation, and repeatability","Two trials is the maximum allowed","Operators are not needed"],
+  correct:1,
+  explain:"Standard Gauge R&R needs multiple parts (part-to-part), multiple operators (reproducibility) and multiple trials (repeatability)."},
+ {topic:"Gauge R&R — Minitab path",
+  q:"Run the Gauge R&R study in Minitab via:",
+  options:["Stat → Basic Statistics → Display Descriptive Statistics","Stat → Quality Tools → Gage Study → Gage R&R Study (Crossed)","Stat → Control Charts → Xbar-R","Graph → Histogram"],
+  correct:1,
+  explain:"The correct path is Stat → Quality Tools → Gage Study → Gage R&R Study (Crossed)."},
+ {topic:"Gauge R&R — Components",
+  q:"Which component should be the LARGEST in a well-designed Gauge R&R study?",
+  options:["Repeatability","Reproducibility","Part-to-Part","Equal contribution from all"],
+  correct:2,
+  explain:"Part-to-Part should dominate — the gauge must be able to distinguish real differences between parts."},
+ {topic:"Gauge R&R — Repeatability",
+  q:"In the Thickness data, the average within-(part, operator) variance is ~0.0013. This estimates which component?",
+  options:["Reproducibility","Repeatability — variation when the SAME operator measures the SAME part multiple times","Part-to-part","Bias"],
+  correct:1,
+  explain:"Variation within a single operator's repeated measurements on the same part is repeatability."},
+ {topic:"Gauge R&R — Decision",
+  q:"A Gauge R&R % Study Variation result of 12% places the measurement system in which zone?",
+  options:["Green — acceptable","Yellow — marginal (acceptable depending on application)","Red — unacceptable","No zone"],
+  correct:1,
+  explain:"% Study Variation 10–30% is the yellow / marginal band."},
+ {topic:"Gauge R&R — Action",
+  q:"If reproducibility is much larger than repeatability in your Gauge R&R, you should:",
+  options:["Replace the gauge","Train / standardise the operators (e.g. a shared operational definition)","Stop measuring","Increase the sample size only"],
+  correct:1,
+  explain:"Poor reproducibility points to operator inconsistency — training and a shared operational definition are the fix."},
+ {topic:"Gauge R&R — Two metrics",
+  q:"Minitab reports both % Contribution and % Study Variation. Their acceptance thresholds are:",
+  options:["Identical","% Contribution: <1% / 1–9% / >9% ; % Study Variation: <10% / 10–30% / >30%","Both <30%","Both <50%"],
+  correct:1,
+  explain:"The two metrics have different thresholds: <1/1-9/>9% for Contribution, <10/10-30/>30% for Study Variation."},
+
+ // ---- Fabric AAA ----
+ {topic:"Fabric AAA — Tool",
+  q:"Fabric appraisers rate print quality on a 1–5 scale. Which MSA technique fits this discrete data?",
+  options:["Gauge R&R (Crossed)","Attribute Agreement Analysis","Capability Analysis","Pareto"],
+  correct:1,
+  explain:"Discrete / attribute data uses Attribute Agreement Analysis (AAA)."},
+ {topic:"Fabric AAA — Setup",
+  q:"The fabric study uses 4 appraisers × 30 samples × 2 trials, plus a known standard. The standard is:",
+  options:["The mean of all responses","The SME-defined correct rating for each sample","Always 3","Optional"],
+  correct:1,
+  explain:"In AAA, an SME pre-classifies each sample to create the master / standard against which appraisers are scored."},
+ {topic:"Fabric AAA — Minitab path",
+  q:"Run the analysis via:",
+  options:["Stat → Quality Tools → Attribute Agreement Analysis","Stat → Basic Statistics → Display Descriptive","Graph → Boxplot","Stat → Quality Tools → Gage R&R"],
+  correct:0,
+  explain:"Stat → Quality Tools → Attribute Agreement Analysis is the correct path."},
+ {topic:"Fabric AAA — Kappa",
+  q:"Cohen's kappa for the four appraisers comes out as Amanda 0.958, Britt 0.937, Eric 0.896, Mike 0.958. Using the standard zones, who is MARGINAL?",
+  options:["Amanda","Britt","Eric — kappa 0.896 sits in the 0.80–0.90 yellow band","Mike"],
+  correct:2,
+  explain:"Kappa zones: >0.90 acceptable, 0.80–0.90 marginal, <0.80 not acceptable. Eric's 0.896 is marginal."},
+ {topic:"Fabric AAA — Action on Eric",
+  q:"Given Eric is marginal (kappa 0.896, 90% self-consistency), the right action is to:",
+  options:["Fire him","Retrain him on the rating standard, then re-run the study before relying on his ratings","Replace the rating scale","Ignore the result"],
+  correct:1,
+  explain:"Marginal kappa calls for retraining using calibration samples and a re-run of the study."},
+ {topic:"Fabric AAA — Self-consistency",
+  q:"Amanda agreed with herself on 30/30 samples across the two trials. This metric measures her:",
+  options:["Agreement with the standard","Within-appraiser consistency (rated the same sample the same way both times)","Speed","Number of samples"],
+  correct:1,
+  explain:"Self-consistency = within-appraiser agreement across trials on the same sample."},
+ {topic:"Fabric AAA — Two views",
+  q:"In AAA you must always read BOTH:",
+  options:["Mean and median","Appraiser-vs-standard kappa AND within-appraiser self-consistency","Range and variance","Cp and Cpk"],
+  correct:1,
+  explain:"An appraiser can be self-consistent but consistently wrong (or vice versa) — always check both."},
+ {topic:"Fabric AAA — Pooled kappa",
+  q:"The pooled all-appraisers kappa vs the standard is ~0.937. The overall system is:",
+  options:["Not acceptable","Marginal","Acceptable — pooled kappa is in the green band","Cannot be calculated"],
+  correct:2,
+  explain:"Pooled kappa 0.937 > 0.90 → overall system is in the green / acceptable band, although Eric individually pulls it down."},
+
+ // ---- Cross-topic ----
+ {topic:"Cross-topic — Which tool?",
+  q:"For the Pharma data (continuous, 250 patients), which combination is appropriate?",
+  options:["Boxplot only","Histogram + descriptive stats + Anderson-Darling normality test","Gauge R&R","Attribute Agreement Analysis"],
+  correct:1,
+  explain:"Continuous summary work uses histogram + descriptives + AD normality test."},
+ {topic:"Cross-topic — Outlier rule",
+  q:"For the boxplot exercises, the outlier rule is:",
+  options:["Beyond mean ± 3σ","Above Q3 + 1.5 × IQR or below Q1 − 1.5 × IQR","More than 30% from the median","Outside USL/LSL"],
+  correct:1,
+  explain:"Boxplots use the IQR rule: outliers lie beyond Q3 + 1.5×IQR or below Q1 − 1.5×IQR."},
+ {topic:"Cross-topic — Standard vs Self",
+  q:"In Attribute Agreement Analysis, an appraiser who scores the same sample the same way both trials but disagrees with the SME has:",
+  options:["High self-consistency but low agreement with the standard — they are consistently wrong","Perfect performance","Low self-consistency","No data"],
+  correct:0,
+  explain:"Self-consistency and agreement with the standard are independent. One can be high while the other is low."},
+ {topic:"Cross-topic — Continuous vs Discrete",
+  q:"Across the workbook, continuous-data MSA uses Gauge R&R; discrete-data MSA uses:",
+  options:["Cp/Cpk","Attribute Agreement Analysis","Pareto","Cohen's-d"],
+  correct:1,
+  explain:"Continuous → Gauge R&R; Discrete → Attribute Agreement Analysis."}
+];
+
+let mode="instant", shuffle=true;
+let questions=[], idx=0, answers=[], locked=[];
+const $=id=>document.getElementById(id);
+document.getElementById("qCount").textContent=BANK.length+" questions in the bank.";
+
+function applyDark(on){
+  document.body.classList.toggle("dark",on);
+  $("darkBtn").innerHTML = on ? "&#9728;" : "&#9790;";
+  try{ localStorage.setItem("lss_c4ex_dark", on?"1":"0"); }catch(e){}
+}
+$("darkBtn").addEventListener("click",()=>{ applyDark(!document.body.classList.contains("dark")); });
+(function(){
+  let pref=null;
+  try{ pref=localStorage.getItem("lss_c4ex_dark"); }catch(e){}
+  if(pref===null && window.matchMedia)
+    pref = window.matchMedia("(prefers-color-scheme: dark)").matches ? "1":"0";
+  applyDark(pref==="1");
+})();
+
+$("modeSeg").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  mode=b.dataset.mode;
+  [...$("modeSeg").children].forEach(x=>x.classList.toggle("on",x===b));
+  $("modeHint").textContent = mode==="instant"
+    ? "Instant: each answer is marked correct/wrong right away, with an explanation."
+    : "Exam mode: answer everything first, then submit to see your score and full review.";
+});
+$("shufSeg").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  shuffle=b.dataset.shuf==="yes";
+  [...$("shufSeg").children].forEach(x=>x.classList.toggle("on",x===b));
+});
+
+function shuffleArr(a){
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function buildQuestions(){
+  let src=BANK.map((q,i)=>({...q,_orig:i}));
+  if(shuffle) shuffleArr(src);
+  questions=src.map(q=>{
+    let opts=q.options.map((t,i)=>({t,correct:i===q.correct}));
+    if(shuffle) shuffleArr(opts);
+    return { topic:q.topic, q:q.q, explain:q.explain,
+      opts:opts.map(o=>o.t), correct:opts.findIndex(o=>o.correct) };
+  });
+  answers=new Array(questions.length).fill(null);
+  locked=new Array(questions.length).fill(false);
+}
+$("startBtn").addEventListener("click",()=>{
+  buildQuestions();
+  idx=0;
+  $("startScreen").classList.add("hide");
+  $("resultScreen").classList.add("hide");
+  $("quizScreen").classList.remove("hide");
+  $("qTot").textContent=questions.length;
+  $("modeBadge").textContent = mode==="instant" ? "Instant feedback" : "Exam mode";
+  render();
+});
+function render(){
+  const Q=questions[idx];
+  $("qNow").textContent=idx+1;
+  $("qTag").textContent=Q.topic;
+  $("qText").textContent=Q.q;
+  $("pfill").style.width=((idx)/questions.length*100)+"%";
+  if(mode==="instant"){ $("scoreLbl").textContent="Score:"; $("scoreNow").textContent=scoreSoFar(); }
+  else{ $("scoreLbl").textContent="Answered:"; $("scoreNow").textContent=answers.filter(a=>a!==null).length; }
+  const box=$("optBox"); box.innerHTML="";
+  const KEYS=["A","B","C","D","E"];
+  const showFeedback = mode==="instant" && locked[idx];
+  Q.opts.forEach((txt,i)=>{
+    const el=document.createElement("button");
+    el.className="opt";
+    el.innerHTML='<span class="key">'+KEYS[i]+'</span><span>'+txt+'</span>';
+    if(answers[idx]===i) el.classList.add("sel");
+    if(showFeedback){
+      el.classList.add("locked");
+      if(i===Q.correct){el.classList.remove("sel");el.classList.add("correct");el.innerHTML+='<span class="mark">&#10003;</span>';}
+      else if(answers[idx]===i){el.classList.remove("sel");el.classList.add("wrong");el.innerHTML+='<span class="mark">&#10007;</span>';}
+    }else{ el.addEventListener("click",()=>choose(i)); }
+    box.appendChild(el);
+  });
+  const ex=$("explainBox");
+  if(showFeedback){
+    const right=answers[idx]===Q.correct;
+    ex.className="explain show";
+    ex.innerHTML='<b>'+(right?"Correct.":"Not quite.")+'</b> '+Q.explain;
+  }else{ ex.className="explain"; ex.innerHTML=""; }
+  $("prevBtn").disabled = idx===0;
+  const last = idx===questions.length-1;
+  $("nextBtn").innerHTML = last ? "Finish &amp; See Score" : "Next →";
+}
+function choose(i){ answers[idx]=i; if(mode==="instant") locked[idx]=true; render(); }
+function scoreSoFar(){ let s=0; questions.forEach((Q,i)=>{ if(answers[i]===Q.correct) s++; }); return s; }
+$("prevBtn").addEventListener("click",()=>{ if(idx>0){idx--;render();} });
+$("nextBtn").addEventListener("click",()=>{ if(idx<questions.length-1){ idx++; render(); } else finish(); });
+function finish(){
+  const total=questions.length; const score=scoreSoFar(); const pct=Math.round(score/total*100);
+  $("quizScreen").classList.add("hide"); $("resultScreen").classList.remove("hide");
+  $("rScore").textContent=pct+"%"; $("rSub").textContent=score+" of "+total+" correct";
+  const pass=pct>=70;
+  $("rVerdict").textContent = pass ? "PASS — 70% threshold met ✓" : "Below the 70% pass mark — review and retry";
+  $("rVerdict").className = "verdict "+(pass?"pass":"fail");
+  drawRing(pct,pass); buildReview(); $("reviewBox").classList.add("hide");
+}
+function drawRing(pct,pass){
+  const r=70, c=2*Math.PI*r;
+  const col=pass?getCss("--green"):getCss("--red");
+  const track=getCss("--light");
+  const off=c*(1-pct/100);
+  $("ring").innerHTML='<svg width="160" height="160">'+
+    '<circle cx="80" cy="80" r="'+r+'" fill="none" stroke="'+track+'" stroke-width="16"/>'+
+    '<circle cx="80" cy="80" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="16" '+
+    'stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+off+'"/>'+
+    '</svg><div class="ctr"><div style="font-size:30px;font-weight:800;color:'+col+'">'+pct+'%</div>'+
+    '<div style="font-size:12px;color:var(--mut)">score</div></div>';
+}
+function getCss(v){ return getComputedStyle(document.body).getPropertyValue(v).trim()||"#888"; }
+function buildReview(){
+  const KEYS=["A","B","C","D","E"];
+  let html='<h3>Full review — every question</h3>';
+  questions.forEach((Q,i)=>{
+    const ua=answers[i]; const right=ua===Q.correct;
+    html+='<div class="rv">';
+    html+='<div class="rvtag">'+(i+1)+' &middot; '+Q.topic+'</div>';
+    html+='<div class="rvq">'+Q.q+'</div>';
+    html+='<div class="rvline">Your answer: '+
+      (ua==null?'<span class="no">— not answered —</span>'
+       :(right?'<span class="ok">'+KEYS[ua]+'. '+Q.opts[ua]+' ✓</span>'
+              :'<span class="no">'+KEYS[ua]+'. '+Q.opts[ua]+' ✗</span>'))+'</div>';
+    if(!right) html+='<div class="rvline"><span class="ok">Correct: '+KEYS[Q.correct]+'. '+Q.opts[Q.correct]+'</span></div>';
+    html+='<div class="rvline" style="color:var(--mut);margin-top:4px;">'+Q.explain+'</div>';
+    html+='</div>';
+  });
+  $("reviewBox").innerHTML=html;
+}
+$("reviewBtn").addEventListener("click",()=>{ $("reviewBox").classList.toggle("hide"); });
+$("retryBtn").addEventListener("click",()=>{ $("resultScreen").classList.add("hide"); $("startScreen").classList.remove("hide"); });
+</script>
+</body>
+</html>

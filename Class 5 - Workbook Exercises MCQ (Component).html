@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lean Six Sigma Black Belt — Class 5 Workbook Exercises MCQ (Component)</title>
+<style>
+  :root{
+    --navy:#1F3864; --blue:#2E75B6; --light:#D9E2F3;
+    --green:#3F7E3F; --greenbg:#E2EFDA; --red:#B23A3A; --redbg:#F8E1E1;
+    --tip:#FFF2CC; --tipb:#BF9000;
+    --bg:#eef1f6; --card:#ffffff; --ink:#222; --mut:#666;
+    --optbg:#ffffff; --optborder:#d8dee8; --opthover:#f6f9ff;
+    --grey:#F2F2F2; --keyfill:#eef4ff; --headtext:#ffffff;
+    --shadow:rgba(0,0,0,.07); --hdrgrad1:#1F3864; --hdrgrad2:#2E75B6;
+  }
+  body.dark{
+    --navy:#9db8e0; --blue:#6f9fd8; --light:#2a3346;
+    --green:#7ec77e; --greenbg:#22351f; --red:#e58a8a; --redbg:#3a2020;
+    --tip:#3a3320; --tipb:#e8c75a;
+    --bg:#13161c; --card:#1d2330; --ink:#e6e9ef; --mut:#9aa3b2;
+    --optbg:#242b3a; --optborder:#3a4458; --opthover:#2b3446;
+    --grey:#222a38; --keyfill:#26324a; --headtext:#0f1320;
+    --shadow:rgba(0,0,0,.5); --hdrgrad1:#243a63; --hdrgrad2:#2c5283;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.5;
+    padding:24px 14px 60px; transition:background .25s,color .25s;}
+  .wrap{max-width:780px;margin:0 auto;}
+  header{background:linear-gradient(135deg,var(--hdrgrad1),var(--hdrgrad2));
+    color:#fff;border-radius:14px;padding:24px 28px;margin-bottom:18px;
+    box-shadow:0 4px 14px var(--shadow);position:relative;}
+  header h1{font-size:21px;letter-spacing:.3px;padding-right:54px;}
+  header p{font-size:14px;opacity:.9;margin-top:4px;}
+  .badge{display:inline-block;background:rgba(255,255,255,.22);color:#fff;
+    border-radius:4px;padding:2px 8px;font-size:11px;font-weight:700;
+    letter-spacing:.4px;margin-bottom:6px;text-transform:uppercase;}
+  #darkBtn{position:absolute;top:20px;right:22px;width:38px;height:38px;
+    border:0;border-radius:50%;cursor:pointer;font-size:18px;
+    background:rgba(255,255,255,.18);color:#fff;line-height:1;}
+  #darkBtn:hover{background:rgba(255,255,255,.32);}
+  .panel{background:var(--card);border-radius:14px;padding:22px 24px;
+    box-shadow:0 2px 10px var(--shadow);margin-bottom:16px;transition:background .25s;}
+  .controls{display:flex;flex-wrap:wrap;gap:16px;align-items:center;}
+  .ctl-group{flex:1;min-width:230px;}
+  .ctl-group h3{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);margin-bottom:8px;}
+  .seg{display:flex;border:2px solid var(--blue);border-radius:9px;overflow:hidden;}
+  .seg button{flex:1;border:0;background:var(--card);color:var(--blue);padding:9px 8px;font-size:13px;font-weight:600;cursor:pointer;}
+  .seg button.on{background:var(--blue);color:#fff;}
+  .modehint{font-size:12px;color:var(--mut);margin-top:7px;}
+  .btn{border:0;border-radius:9px;padding:11px 20px;font-size:14px;font-weight:700;cursor:pointer;transition:transform .05s,filter .15s;}
+  .btn:active{transform:scale(.98);}
+  .btn-primary{background:var(--navy);color:var(--headtext);}
+  .btn-primary:hover{filter:brightness(1.15);}
+  .btn-ghost{background:var(--grey);color:var(--navy);}
+  .btn-ghost:hover{filter:brightness(.96);}
+  .btn:disabled{opacity:.4;cursor:not-allowed;}
+  .startrow{margin-top:20px;text-align:center;}
+  .startrow .btn{font-size:16px;padding:14px 40px;}
+  .topbar{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut);margin-bottom:10px;}
+  .topbar b{color:var(--navy);}
+  .pbar{height:8px;background:var(--light);border-radius:6px;overflow:hidden;margin-bottom:18px;}
+  .pfill{height:100%;background:linear-gradient(90deg,var(--blue),var(--navy));width:0;transition:width .3s;}
+  .qtag{display:inline-block;background:var(--light);color:var(--navy);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:3px 9px;border-radius:20px;margin-bottom:10px;}
+  .qtext{font-size:17px;font-weight:600;margin-bottom:16px;color:var(--ink);}
+  .opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;
+    background:var(--optbg);border:2px solid var(--optborder);border-radius:11px;
+    padding:13px 15px;margin-bottom:10px;cursor:pointer;font-size:15px;color:var(--ink);
+    transition:border-color .12s,background .12s;}
+  .opt:hover:not(.locked){border-color:var(--blue);background:var(--opthover);}
+  .opt .key{flex:none;width:25px;height:25px;border-radius:50%;background:var(--light);color:var(--navy);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;}
+  .opt.sel{border-color:var(--blue);background:var(--keyfill);}
+  .opt.sel .key{background:var(--blue);color:#fff;}
+  .opt.correct{border-color:var(--green);background:var(--greenbg);}
+  .opt.correct .key{background:var(--green);color:#fff;}
+  .opt.wrong{border-color:var(--red);background:var(--redbg);}
+  .opt.wrong .key{background:var(--red);color:#fff;}
+  .opt.locked{cursor:default;}
+  .mark{margin-left:auto;font-weight:800;font-size:16px;}
+  .explain{border-left:5px solid var(--tipb);background:var(--tip);border-radius:8px;padding:12px 15px;margin-top:6px;font-size:14px;display:none;color:var(--ink);}
+  .explain.show{display:block;}
+  .explain b{color:var(--tipb);}
+  .navrow{display:flex;justify-content:space-between;gap:10px;margin-top:18px;}
+  .scorebig{font-size:54px;font-weight:800;text-align:center;color:var(--navy);line-height:1;}
+  .scoresub{text-align:center;font-size:15px;color:var(--mut);margin-top:6px;}
+  .verdict{text-align:center;font-weight:800;font-size:20px;margin:14px 0;}
+  .pass{color:var(--green);} .fail{color:var(--red);}
+  .ring{width:160px;height:160px;margin:6px auto 4px;position:relative;}
+  .ring svg{transform:rotate(-90deg);}
+  .ring .ctr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .review h3{margin:18px 0 8px;color:var(--navy);font-size:16px;}
+  .rv{border:1px solid var(--optborder);border-radius:10px;padding:12px 14px;margin-bottom:9px;font-size:14px;}
+  .rv .rvq{font-weight:600;margin-bottom:6px;}
+  .rv .rvline{font-size:13px;margin:2px 0;}
+  .rv .ok{color:var(--green);font-weight:600;} .rv .no{color:var(--red);font-weight:600;}
+  .rv .rvtag{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;}
+  .hide{display:none;}
+  .foot{text-align:center;font-size:12px;color:var(--mut);margin-top:10px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <button id="darkBtn" title="Toggle dark mode">&#9790;</button>
+    <span class="badge">COMPONENT TEST</span>
+    <h1>Class 5 — Workbook Exercises MCQ</h1>
+    <p>Practice exam on the Measure Phase.xlsx workbook · Piston · DPMO · Box-Cox · Johnson · Non-Normal Drill</p>
+  </header>
+
+  <div class="panel" id="startScreen">
+    <div class="controls">
+      <div class="ctl-group">
+        <h3>Feedback mode</h3>
+        <div class="seg" id="modeSeg">
+          <button data-mode="instant" class="on">Instant feedback</button>
+          <button data-mode="exam">Exam mode</button>
+        </div>
+        <div class="modehint" id="modeHint">Instant: each answer is marked correct/wrong right away, with an explanation.</div>
+      </div>
+      <div class="ctl-group">
+        <h3>Question order</h3>
+        <div class="seg" id="shufSeg">
+          <button data-shuf="yes" class="on">Shuffle</button>
+          <button data-shuf="no">In guide order</button>
+        </div>
+        <div class="modehint">Shuffle randomises questions and options each attempt.</div>
+      </div>
+    </div>
+    <div class="startrow">
+      <button class="btn btn-primary" id="startBtn">Start Test &nbsp;&rarr;</button>
+      <div class="modehint" id="qCount" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <div class="panel hide" id="quizScreen">
+    <div class="topbar">
+      <span>Question <b id="qNow">1</b> / <b id="qTot">0</b></span>
+      <span id="modeBadge"></span>
+      <span><span id="scoreLbl">Score:</span> <b id="scoreNow">0</b></span>
+    </div>
+    <div class="pbar"><div class="pfill" id="pfill"></div></div>
+    <div class="qtag" id="qTag">Topic</div>
+    <div class="qtext" id="qText">…</div>
+    <div id="optBox"></div>
+    <div class="explain" id="explainBox"></div>
+    <div class="navrow">
+      <button class="btn btn-ghost" id="prevBtn">&larr; Previous</button>
+      <button class="btn btn-primary" id="nextBtn">Next &rarr;</button>
+    </div>
+  </div>
+
+  <div class="panel hide" id="resultScreen">
+    <div class="ring" id="ring"></div>
+    <div class="scorebig" id="rScore">0%</div>
+    <div class="scoresub" id="rSub">0 of 0 correct</div>
+    <div class="verdict" id="rVerdict"></div>
+    <div style="text-align:center;">
+      <button class="btn btn-primary" id="retryBtn">Take Test Again</button>
+      <button class="btn btn-ghost" id="reviewBtn">Show / Hide Review</button>
+    </div>
+    <div class="review hide" id="reviewBox"></div>
+  </div>
+
+  <div class="foot">Companion to the Class 5 Workbook Exercises (Worked Solutions) · KPMG Lean Six Sigma Black Belt programme</div>
+</div>
+
+<script>
+const BANK = [
+ // ---- Piston ----
+ {topic:"Piston — Spec",
+  q:"Piston-ring spec is given as '74.0 ± 0.05'. The USL and LSL are:",
+  options:["USL = 74.0, LSL = 0.05","USL = 74.05, LSL = 73.95","USL = 0.05, LSL = 74.0","USL = 74.5, LSL = 73.5"],
+  correct:1,
+  explain:"Target ± tolerance: USL = 74.0 + 0.05 = 74.05; LSL = 74.0 − 0.05 = 73.95."},
+ {topic:"Piston — Prerequisites",
+  q:"Before computing capability on the Piston data, which two prerequisites must hold?",
+  options:["Data is discrete and the process is unstable","Data is normal (Anderson-Darling) AND the process is stable","Data is bimodal","Cp must be < 1"],
+  correct:1,
+  explain:"Capability requires normal data (AD test) and a stable process."},
+ {topic:"Piston — Normality",
+  q:"For the Piston dataset, Anderson-Darling returns p > 0.05 (AD ≈ 0.19 vs 5% critical ≈ 0.76). You should:",
+  options:["Reject the data — too skewed","Conclude the data IS normally distributed and proceed","Transform with Box-Cox first","Halve the sample"],
+  correct:1,
+  explain:"AD statistic below the critical value (and p > 0.05) means the data IS normally distributed."},
+ {topic:"Piston — Cp",
+  q:"With USL = 74.05, LSL = 73.95 and σ = 0.0102, the Cp formula (USL − LSL)/6σ gives approximately:",
+  options:["0.10","0.0612","1.634","6.34"],
+  correct:2,
+  explain:"Cp = 0.10 / (6 × 0.0102) = 0.10 / 0.0612 ≈ 1.634."},
+ {topic:"Piston — Cpk formula",
+  q:"The Cpk formula used on the Piston data is:",
+  options:["(USL − LSL) / 6σ","min[(USL − X̄)/3σ, (X̄ − LSL)/3σ]","Cp × 2","mean / σ"],
+  correct:1,
+  explain:"Cpk takes the minimum of the two half-indices and incorporates the mean — Cp does not."},
+ {topic:"Piston — Cpu/Cpl",
+  q:"For Piston (X̄ = 74.0012, σ = 0.0102), the half-indices come out as Cpu ≈ 1.596 and Cpl ≈ 1.673. The Cpk is:",
+  options:["1.673","1.596 — the minimum of the two","1.635","2.000"],
+  correct:1,
+  explain:"Cpk = min(Cpu, Cpl) = min(1.596, 1.673) = 1.596."},
+ {topic:"Piston — Critical side",
+  q:"Cpu (1.596) < Cpl (1.673). Which side is the critical (smaller-margin) one?",
+  options:["Lower spec — the mean has drifted toward LSL","Upper spec — the mean has drifted very slightly above the target, closer to USL","Neither","Both equally"],
+  correct:1,
+  explain:"The smaller half-index identifies the critical side; here Cpu being smaller means the mean is closer to the upper spec."},
+ {topic:"Piston — Sigma level",
+  q:"For the Piston data, sigma level (continuous) is calculated as:",
+  options:["Cpk × 2","Cpk × 3","Cp × 6","DPMO × 10⁶"],
+  correct:1,
+  explain:"For continuous data, Sigma level = Cpk × 3."},
+ {topic:"Piston — Sigma value",
+  q:"With Cpk ≈ 1.596, the Piston sigma level is approximately:",
+  options:["1.6","4.8 (1.596 × 3)","3.0","10.0"],
+  correct:1,
+  explain:"Sigma level = Cpk × 3 ≈ 1.596 × 3 ≈ 4.79 (Minitab's Z.bench within reads ~4.7–4.8)."},
+ {topic:"Piston — Capable?",
+  q:"With Cpk ≈ 1.60 > 1.0, the Piston process is:",
+  options:["Not capable","Capable","Just capable (= 1)","Cannot tell"],
+  correct:1,
+  explain:"Cpk > 1.0 means the process is capable; the larger the Cpk, the better."},
+ {topic:"Piston — Minitab",
+  q:"In Minitab, the sigma level for continuous data is read directly via the:",
+  options:["Pareto chart","Capability Analysis → Options → Benchmark Z (Z.bench), 'within' value","Histogram colour","Boxplot whisker"],
+  correct:1,
+  explain:"Enable the Benchmark Z option in Capability Analysis; read the 'within' Z.bench."},
+ {topic:"Piston — Always Cpk",
+  q:"Why does the trainer say 'always use Cpk, never Cp'?",
+  options:["Cp is illegal","Cp ignores process centring; Cpk accounts for the mean shift","Cp is for discrete data","Cp is always negative"],
+  correct:1,
+  explain:"Cp has no mean term — it assumes a perfectly centred process. Cpk corrects for off-centring."},
+
+ // ---- DPMO1 ----
+ {topic:"DPMO1 — Inputs",
+  q:"DPMO1 sheet inputs are N=500 units, D=12 defects, O=5 opportunities per unit. Total opportunities equals:",
+  options:["500","2,500 (500 × 5)","12","60"],
+  correct:1,
+  explain:"Total opportunities = units × opportunities per unit = 500 × 5 = 2,500."},
+ {topic:"DPMO1 — DPO",
+  q:"With 12 defects and 2,500 total opportunities, DPO equals:",
+  options:["12","2,500","0.0048 (12/2,500)","4,800"],
+  correct:2,
+  explain:"DPO = total defects ÷ total opportunities = 12 ÷ 2,500 = 0.0048."},
+ {topic:"DPMO1 — DPMO",
+  q:"DPMO is obtained from DPO by:",
+  options:["Subtracting 100","Multiplying by 1,000,000","Dividing by 1,000,000","Squaring"],
+  correct:1,
+  explain:"DPMO = DPO × 10⁶. For this exercise: 0.0048 × 10⁶ = 4,800."},
+ {topic:"DPMO1 — Sigma",
+  q:"For DPMO = 4,800, the corresponding sigma level (from the conversion table) is approximately:",
+  options:["1.5","3.0","4.09","6.0"],
+  correct:2,
+  explain:"4,800 DPMO maps to ~4.09 sigma — exactly what the worksheet's lookup formula returns."},
+ {topic:"DPMO1 — Workflow",
+  q:"After computing DPMO, the next step is always to:",
+  options:["Compute Cp","Look up the sigma level in the Sigma & DPMO conversion table","Take the square root","Run Anderson-Darling"],
+  correct:1,
+  explain:"DPMO is converted to a sigma level via the standard conversion table — never calculated by formula."},
+
+ // ---- DPMO2 ----
+ {topic:"DPMO2 — Setup",
+  q:"In DPMO2, three sequential process steps share 100 sample units. P1 has 3 opportunities, P2 has 2, P3 has 4. The total opportunities across the whole process are:",
+  options:["9","100","900 (300 + 200 + 400)","2,500"],
+  correct:2,
+  explain:"Total opportunities sum across steps: 100×3 + 100×2 + 100×4 = 300 + 200 + 400 = 900."},
+ {topic:"DPMO2 — P1",
+  q:"P1 has 3 opportunities per unit and 12 defects over 100 samples. Its DPMO is:",
+  options:["120","40,000 (0.0400 × 10⁶)","12,000","3,000"],
+  correct:1,
+  explain:"DPO = 12 / (100 × 3) = 12/300 = 0.04; DPMO = 40,000."},
+ {topic:"DPMO2 — P2",
+  q:"P2 has 2 opportunities and 9 defects over 100 samples. Its DPMO is:",
+  options:["9","45,000 (0.0450 × 10⁶)","18","90,000"],
+  correct:1,
+  explain:"DPO = 9 / (100 × 2) = 9/200 = 0.045; DPMO = 45,000."},
+ {topic:"DPMO2 — P3",
+  q:"P3 has 4 opportunities and 5 defects over 100 samples. Its DPMO is:",
+  options:["5","12,500 (0.0125 × 10⁶)","1,250","50,000"],
+  correct:1,
+  explain:"DPO = 5 / (100 × 4) = 5/400 = 0.0125; DPMO = 12,500."},
+ {topic:"DPMO2 — Worst step",
+  q:"Per-step sigma levels come out as P1 ≈ 3.25, P2 ≈ 3.20, P3 ≈ 3.74. Which step is the weakest (best improvement target)?",
+  options:["P1","P2 — lowest sigma at ~3.20","P3","All equal"],
+  correct:1,
+  explain:"P2's sigma is the smallest at ~3.20, making it the weakest step."},
+ {topic:"DPMO2 — Overall (RIGHT)",
+  q:"The CORRECT way to compute the overall sigma level for DPMO2 is to:",
+  options:["Sum the three step DPMOs","Combine total defects (26) and total opportunities (900), compute overall DPMO, then convert ONCE","Average the three step sigmas","Take the highest step value"],
+  correct:1,
+  explain:"Always combine raw totals first: overall DPMO = 26/900 × 10⁶ = 28,889 → ~3.40 sigma."},
+ {topic:"DPMO2 — Overall sigma",
+  q:"Overall DPMO = 26/900 × 10⁶ = 28,889. The overall sigma level is approximately:",
+  options:["2.8","3.40","4.0","5.0"],
+  correct:1,
+  explain:"28,889 DPMO corresponds to ~3.40 sigma in the conversion table."},
+ {topic:"DPMO2 — Wrong method",
+  q:"Adding the three step DPMOs (40,000 + 45,000 + 12,500 = 97,500) gives a result that is:",
+  options:["Correct","Wildly incorrect — never sum DPMOs or sigma levels across steps","Slightly low","Always identical to the right answer"],
+  correct:1,
+  explain:"Summing DPMOs is the trainer-flagged pitfall — it gives 97,500 (sigma ~2.8) vs the true 28,889 (sigma ~3.4). Always combine raw counts."},
+
+ // ---- Box-Cox ----
+ {topic:"Box-Cox — When",
+  q:"You use a Box-Cox transformation when:",
+  options:["Data is normal","Data is non-normal (AD p ≤ 0.05) and you want to make it normal","DPMO is too high","Sample size is small"],
+  correct:1,
+  explain:"Box-Cox is applied when the raw data fails the normality test, to make it normal before parametric analysis."},
+ {topic:"Box-Cox — Lambda range",
+  q:"The Box-Cox lambda (λ) is searched over which range?",
+  options:["0 to 1","−1 to +1","−5 to +5","0 to 100"],
+  correct:2,
+  explain:"Box-Cox lambda ranges from −5 to +5; Minitab finds the optimum value within that range."},
+ {topic:"Box-Cox — Lambda = 0",
+  q:"In Box-Cox, lambda = 0 is a special case treated as:",
+  options:["No transformation","The natural log (ln) transformation","Squaring","Inversion"],
+  correct:1,
+  explain:"Anything to the power 0 is 1; the convention is to use the natural log when λ = 0."},
+ {topic:"Box-Cox — Limitation",
+  q:"Box-Cox cannot be used on data that contains:",
+  options:["Decimal numbers","Zero or negative values","Numbers greater than 100","Whole numbers only"],
+  correct:1,
+  explain:"Because Box-Cox raises data to powers, zero or negative values create mathematical disturbances — use Johnson instead."},
+ {topic:"Box-Cox — Minitab path",
+  q:"In Minitab, Box-Cox is found at:",
+  options:["Stat → Quality Tools → Capability Analysis","Stat → Control Charts → Box-Cox Transformation","Stat → Basic Statistics → Normality Test","Graph → Boxplot"],
+  correct:1,
+  explain:"Stat → Control Charts → Box-Cox Transformation."},
+ {topic:"Box-Cox — Data 1 result",
+  q:"On Box-Cox Data 1, Minitab finds the optimum lambda very close to 0. The implied transformation is:",
+  options:["Square","Reciprocal","Natural log (ln)","Cube root"],
+  correct:2,
+  explain:"λ ≈ 0 → natural log; this matches the trainer's demonstration."},
+ {topic:"Box-Cox — After test",
+  q:"After running Box-Cox, you must always:",
+  options:["Use the transformed data immediately, no further test","Re-run Anderson-Darling on the transformed data to confirm it is now normal","Run Cp on the original data","Add a constant"],
+  correct:1,
+  explain:"Box-Cox does not always succeed — re-test normality on the transformed column with Anderson-Darling."},
+
+ // ---- Johnson ----
+ {topic:"Johnson — When",
+  q:"The Johnson transformation is used when:",
+  options:["Data is already normal","Box-Cox fails, OR the data contains zero / negative values","Sample size is < 30","You need to compute Cp"],
+  correct:1,
+  explain:"Use Johnson when Box-Cox can't find a suitable lambda or when data has zero/negative values."},
+ {topic:"Johnson — Path",
+  q:"In Minitab, Johnson is found at:",
+  options:["Stat → Quality Tools → Johnson Transformation","Stat → Control Charts → Johnson","Graph → Johnson plot","Stat → Basic Statistics → Johnson"],
+  correct:0,
+  explain:"Stat → Quality Tools → Johnson Transformation."},
+ {topic:"Johnson — Advantage",
+  q:"A key advantage of the Johnson over the Box-Cox transformation is that Johnson:",
+  options:["Is faster to type","Can handle zero and negative values","Always uses lambda = 0","Doesn't require Minitab"],
+  correct:1,
+  explain:"Johnson handles zero and negative values (Box-Cox cannot) and is more flexible when Box-Cox fails."},
+ {topic:"Johnson — Output",
+  q:"Unlike Box-Cox, the Johnson output already includes:",
+  options:["Cp","The p-value of the transformed data (so no separate AD test is needed)","DPMO","RTY"],
+  correct:1,
+  explain:"Johnson's printed output reports the normality p-value of the transformed data directly."},
+ {topic:"Johnson — Box-Cox fails",
+  q:"On the Johnson Transformation sheet, Box-Cox is tried first and finds λ ≈ 0.46 but the transformed data is still not normal (AD ≈ 1.50). The next step is:",
+  options:["Use the Box-Cox output anyway","Run Johnson transformation on the ORIGINAL raw data","Run Box-Cox again with the transformed data","Use non-parametric immediately"],
+  correct:1,
+  explain:"When Box-Cox fails, run Johnson on the raw data — never feed Box-Cox output into Johnson."},
+ {topic:"Johnson — Both work",
+  q:"If both Box-Cox and Johnson successfully transform a dataset, you keep:",
+  options:["The Box-Cox version always","The Johnson version always","The transformed dataset whose normality p-value is HIGHER","Both, averaged"],
+  correct:2,
+  explain:"When both work, choose the transformed data with the higher normality p-value (better fit to normal)."},
+
+ // ---- Non-Normal Data drill ----
+ {topic:"Non-Normal Drill",
+  q:"The Non Normal Data sheet has columns labelled 'Normal Data 1' through 'Normal Data 4'. The lesson is:",
+  options:["All four columns are normal","All four columns are non-normal","Never trust the label — always run Anderson-Darling on each column","The sheet is broken"],
+  correct:2,
+  explain:"Two of the four columns are actually NOT normal — the labels are a deliberate trap. Always test."},
+ {topic:"Non-Normal Drill — AD rule",
+  q:"The decision rule applied to each column is:",
+  options:["AD > 1 → normal","Anderson-Darling p > 0.05 → normal; p ≤ 0.05 → not normal","Skewness > 0 → not normal","Mean = median → normal"],
+  correct:1,
+  explain:"Standard Anderson-Darling rule: p > 0.05 → normal; p ≤ 0.05 → not normal. ('p high, normal.')"},
+ {topic:"Non-Normal Drill — Results",
+  q:"On the 4 datasets in this sheet, the AD test shows:",
+  options:["All four normal","All four non-normal","Data 1 and Data 3 normal; Data 2 and Data 4 NOT normal","Only Data 1 normal"],
+  correct:2,
+  explain:"AD results: Data 1 & 3 → normal; Data 2 & 4 → not normal."},
+ {topic:"Non-Normal Drill — Action",
+  q:"For Data 2 and Data 4 (not normal), before any parametric analysis you should:",
+  options:["Use them anyway","Try Box-Cox (or Johnson if Box-Cox fails / data has zero/negative), then re-test","Delete them","Compute Cp directly"],
+  correct:1,
+  explain:"Non-normal data needs a transformation (Box-Cox → Johnson fallback) before parametric methods like capability."},
+
+ // ---- Cross / formula ----
+ {topic:"Formulas",
+  q:"From memory: which is the correct Cp formula?",
+  options:["Cp = mean / σ","Cp = (USL − LSL) / 6σ","Cp = Cpk × 2","Cp = DPMO × 10⁶"],
+  correct:1,
+  explain:"Cp = (USL − LSL) / 6σ — the ratio of customer spec width to process spread."},
+ {topic:"Formulas",
+  q:"Continuous-data sigma level from Cpk is:",
+  options:["Cpk + 3","Cpk × 3","Cpk × 6","Cpk ÷ 3"],
+  correct:1,
+  explain:"Sigma level (continuous) = Cpk × 3."},
+ {topic:"Formulas",
+  q:"DPMO is calculated as:",
+  options:["DPO ÷ 10⁶","DPO × 10⁶ where DPO = total defects / total opportunities","Defects per unit × 10⁶","Cpk × 10⁶"],
+  correct:1,
+  explain:"DPMO = DPO × 10⁶; DPO uses total opportunities = units × opportunities per unit."},
+ {topic:"Formulas",
+  q:"Landmark conversion: DPMO of 3.4 corresponds to:",
+  options:["3 Sigma","4 Sigma","6 Sigma","1 Sigma"],
+  correct:2,
+  explain:"3.4 DPMO = 6 Sigma — the definition of Six Sigma performance."}
+];
+
+let mode="instant", shuffle=true;
+let questions=[], idx=0, answers=[], locked=[];
+const $=id=>document.getElementById(id);
+document.getElementById("qCount").textContent=BANK.length+" questions in the bank.";
+
+function applyDark(on){
+  document.body.classList.toggle("dark",on);
+  $("darkBtn").innerHTML = on ? "&#9728;" : "&#9790;";
+  try{ localStorage.setItem("lss_c5ex_dark", on?"1":"0"); }catch(e){}
+}
+$("darkBtn").addEventListener("click",()=>{ applyDark(!document.body.classList.contains("dark")); });
+(function(){
+  let pref=null;
+  try{ pref=localStorage.getItem("lss_c5ex_dark"); }catch(e){}
+  if(pref===null && window.matchMedia)
+    pref = window.matchMedia("(prefers-color-scheme: dark)").matches ? "1":"0";
+  applyDark(pref==="1");
+})();
+
+$("modeSeg").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  mode=b.dataset.mode;
+  [...$("modeSeg").children].forEach(x=>x.classList.toggle("on",x===b));
+  $("modeHint").textContent = mode==="instant"
+    ? "Instant: each answer is marked correct/wrong right away, with an explanation."
+    : "Exam mode: answer everything first, then submit to see your score and full review.";
+});
+$("shufSeg").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  shuffle=b.dataset.shuf==="yes";
+  [...$("shufSeg").children].forEach(x=>x.classList.toggle("on",x===b));
+});
+
+function shuffleArr(a){
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function buildQuestions(){
+  let src=BANK.map((q,i)=>({...q,_orig:i}));
+  if(shuffle) shuffleArr(src);
+  questions=src.map(q=>{
+    let opts=q.options.map((t,i)=>({t,correct:i===q.correct}));
+    if(shuffle) shuffleArr(opts);
+    return { topic:q.topic, q:q.q, explain:q.explain,
+      opts:opts.map(o=>o.t), correct:opts.findIndex(o=>o.correct) };
+  });
+  answers=new Array(questions.length).fill(null);
+  locked=new Array(questions.length).fill(false);
+}
+$("startBtn").addEventListener("click",()=>{
+  buildQuestions();
+  idx=0;
+  $("startScreen").classList.add("hide");
+  $("resultScreen").classList.add("hide");
+  $("quizScreen").classList.remove("hide");
+  $("qTot").textContent=questions.length;
+  $("modeBadge").textContent = mode==="instant" ? "Instant feedback" : "Exam mode";
+  render();
+});
+function render(){
+  const Q=questions[idx];
+  $("qNow").textContent=idx+1;
+  $("qTag").textContent=Q.topic;
+  $("qText").textContent=Q.q;
+  $("pfill").style.width=((idx)/questions.length*100)+"%";
+  if(mode==="instant"){ $("scoreLbl").textContent="Score:"; $("scoreNow").textContent=scoreSoFar(); }
+  else{ $("scoreLbl").textContent="Answered:"; $("scoreNow").textContent=answers.filter(a=>a!==null).length; }
+  const box=$("optBox"); box.innerHTML="";
+  const KEYS=["A","B","C","D","E"];
+  const showFeedback = mode==="instant" && locked[idx];
+  Q.opts.forEach((txt,i)=>{
+    const el=document.createElement("button");
+    el.className="opt";
+    el.innerHTML='<span class="key">'+KEYS[i]+'</span><span>'+txt+'</span>';
+    if(answers[idx]===i) el.classList.add("sel");
+    if(showFeedback){
+      el.classList.add("locked");
+      if(i===Q.correct){el.classList.remove("sel");el.classList.add("correct");el.innerHTML+='<span class="mark">&#10003;</span>';}
+      else if(answers[idx]===i){el.classList.remove("sel");el.classList.add("wrong");el.innerHTML+='<span class="mark">&#10007;</span>';}
+    }else{ el.addEventListener("click",()=>choose(i)); }
+    box.appendChild(el);
+  });
+  const ex=$("explainBox");
+  if(showFeedback){
+    const right=answers[idx]===Q.correct;
+    ex.className="explain show";
+    ex.innerHTML='<b>'+(right?"Correct.":"Not quite.")+'</b> '+Q.explain;
+  }else{ ex.className="explain"; ex.innerHTML=""; }
+  $("prevBtn").disabled = idx===0;
+  const last = idx===questions.length-1;
+  $("nextBtn").innerHTML = last ? "Finish &amp; See Score" : "Next →";
+}
+function choose(i){ answers[idx]=i; if(mode==="instant") locked[idx]=true; render(); }
+function scoreSoFar(){ let s=0; questions.forEach((Q,i)=>{ if(answers[i]===Q.correct) s++; }); return s; }
+$("prevBtn").addEventListener("click",()=>{ if(idx>0){idx--;render();} });
+$("nextBtn").addEventListener("click",()=>{ if(idx<questions.length-1){ idx++; render(); } else finish(); });
+function finish(){
+  const total=questions.length; const score=scoreSoFar(); const pct=Math.round(score/total*100);
+  $("quizScreen").classList.add("hide"); $("resultScreen").classList.remove("hide");
+  $("rScore").textContent=pct+"%"; $("rSub").textContent=score+" of "+total+" correct";
+  const pass=pct>=70;
+  $("rVerdict").textContent = pass ? "PASS — 70% threshold met ✓" : "Below the 70% pass mark — review and retry";
+  $("rVerdict").className = "verdict "+(pass?"pass":"fail");
+  drawRing(pct,pass); buildReview(); $("reviewBox").classList.add("hide");
+}
+function drawRing(pct,pass){
+  const r=70, c=2*Math.PI*r;
+  const col=pass?getCss("--green"):getCss("--red");
+  const track=getCss("--light");
+  const off=c*(1-pct/100);
+  $("ring").innerHTML='<svg width="160" height="160">'+
+    '<circle cx="80" cy="80" r="'+r+'" fill="none" stroke="'+track+'" stroke-width="16"/>'+
+    '<circle cx="80" cy="80" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="16" '+
+    'stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+off+'"/>'+
+    '</svg><div class="ctr"><div style="font-size:30px;font-weight:800;color:'+col+'">'+pct+'%</div>'+
+    '<div style="font-size:12px;color:var(--mut)">score</div></div>';
+}
+function getCss(v){ return getComputedStyle(document.body).getPropertyValue(v).trim()||"#888"; }
+function buildReview(){
+  const KEYS=["A","B","C","D","E"];
+  let html='<h3>Full review — every question</h3>';
+  questions.forEach((Q,i)=>{
+    const ua=answers[i]; const right=ua===Q.correct;
+    html+='<div class="rv">';
+    html+='<div class="rvtag">'+(i+1)+' &middot; '+Q.topic+'</div>';
+    html+='<div class="rvq">'+Q.q+'</div>';
+    html+='<div class="rvline">Your answer: '+
+      (ua==null?'<span class="no">— not answered —</span>'
+       :(right?'<span class="ok">'+KEYS[ua]+'. '+Q.opts[ua]+' ✓</span>'
+              :'<span class="no">'+KEYS[ua]+'. '+Q.opts[ua]+' ✗</span>'))+'</div>';
+    if(!right) html+='<div class="rvline"><span class="ok">Correct: '+KEYS[Q.correct]+'. '+Q.opts[Q.correct]+'</span></div>';
+    html+='<div class="rvline" style="color:var(--mut);margin-top:4px;">'+Q.explain+'</div>';
+    html+='</div>';
+  });
+  $("reviewBox").innerHTML=html;
+}
+$("reviewBtn").addEventListener("click",()=>{ $("reviewBox").classList.toggle("hide"); });
+$("retryBtn").addEventListener("click",()=>{ $("resultScreen").classList.add("hide"); $("startScreen").classList.remove("hide"); });
+</script>
+</body>
+</html>

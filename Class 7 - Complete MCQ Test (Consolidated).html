@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lean Six Sigma Black Belt — Class 7 Complete MCQ Test (Consolidated)</title>
+<style>
+  :root{
+    --navy:#1F3864; --blue:#2E75B6; --light:#D9E2F3;
+    --green:#3F7E3F; --greenbg:#E2EFDA; --red:#B23A3A; --redbg:#F8E1E1;
+    --tip:#FFF2CC; --tipb:#BF9000;
+    --bg:#eef1f6; --card:#ffffff; --ink:#222; --mut:#666;
+    --optbg:#ffffff; --optborder:#d8dee8; --opthover:#f6f9ff;
+    --grey:#F2F2F2; --keyfill:#eef4ff; --headtext:#ffffff;
+    --shadow:rgba(0,0,0,.07); --hdrgrad1:#1F3864; --hdrgrad2:#2E75B6;
+  }
+  body.dark{
+    --navy:#9db8e0; --blue:#6f9fd8; --light:#2a3346;
+    --green:#7ec77e; --greenbg:#22351f; --red:#e58a8a; --redbg:#3a2020;
+    --tip:#3a3320; --tipb:#e8c75a;
+    --bg:#13161c; --card:#1d2330; --ink:#e6e9ef; --mut:#9aa3b2;
+    --optbg:#242b3a; --optborder:#3a4458; --opthover:#2b3446;
+    --grey:#222a38; --keyfill:#26324a; --headtext:#0f1320;
+    --shadow:rgba(0,0,0,.5); --hdrgrad1:#243a63; --hdrgrad2:#2c5283;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.5;
+    padding:24px 14px 60px; transition:background .25s,color .25s;
+  }
+  .wrap{max-width:780px;margin:0 auto;}
+  header{
+    background:linear-gradient(135deg,var(--hdrgrad1),var(--hdrgrad2));
+    color:#fff;border-radius:14px;padding:24px 28px;margin-bottom:18px;
+    box-shadow:0 4px 14px var(--shadow);position:relative;
+  }
+  header h1{font-size:21px;letter-spacing:.3px;padding-right:54px;}
+  header p{font-size:14px;opacity:.9;margin-top:4px;}
+  #darkBtn{
+    position:absolute;top:20px;right:22px;width:38px;height:38px;
+    border:0;border-radius:50%;cursor:pointer;font-size:18px;
+    background:rgba(255,255,255,.18);color:#fff;line-height:1;
+  }
+  #darkBtn:hover{background:rgba(255,255,255,.32);}
+  .panel{
+    background:var(--card);border-radius:14px;padding:22px 24px;
+    box-shadow:0 2px 10px var(--shadow);margin-bottom:16px;transition:background .25s;
+  }
+  .controls{display:flex;flex-wrap:wrap;gap:16px;align-items:center;}
+  .ctl-group{flex:1;min-width:230px;}
+  .ctl-group h3{font-size:13px;text-transform:uppercase;letter-spacing:.6px;
+    color:var(--mut);margin-bottom:8px;}
+  .seg{display:flex;border:2px solid var(--blue);border-radius:9px;overflow:hidden;}
+  .seg button{flex:1;border:0;background:var(--card);color:var(--blue);
+    padding:9px 8px;font-size:13px;font-weight:600;cursor:pointer;}
+  .seg button.on{background:var(--blue);color:#fff;}
+  .modehint{font-size:12px;color:var(--mut);margin-top:7px;}
+  .btn{border:0;border-radius:9px;padding:11px 20px;font-size:14px;
+    font-weight:700;cursor:pointer;transition:transform .05s,filter .15s;}
+  .btn:active{transform:scale(.98);}
+  .btn-primary{background:var(--navy);color:var(--headtext);}
+  .btn-primary:hover{filter:brightness(1.15);}
+  .btn-ghost{background:var(--grey);color:var(--navy);}
+  .btn-ghost:hover{filter:brightness(.96);}
+  .btn:disabled{opacity:.4;cursor:not-allowed;}
+  .startrow{margin-top:20px;text-align:center;}
+  .startrow .btn{font-size:16px;padding:14px 40px;}
+  .topbar{display:flex;justify-content:space-between;align-items:center;
+    font-size:13px;color:var(--mut);margin-bottom:10px;}
+  .topbar b{color:var(--navy);}
+  .pbar{height:8px;background:var(--light);border-radius:6px;overflow:hidden;margin-bottom:18px;}
+  .pfill{height:100%;background:linear-gradient(90deg,var(--blue),var(--navy));width:0;transition:width .3s;}
+  .qtag{display:inline-block;background:var(--light);color:var(--navy);
+    font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+    padding:3px 9px;border-radius:20px;margin-bottom:10px;}
+  .qtext{font-size:17px;font-weight:600;margin-bottom:16px;color:var(--ink);}
+  .opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;
+    background:var(--optbg);border:2px solid var(--optborder);border-radius:11px;
+    padding:13px 15px;margin-bottom:10px;cursor:pointer;font-size:15px;color:var(--ink);
+    transition:border-color .12s,background .12s;}
+  .opt:hover:not(.locked){border-color:var(--blue);background:var(--opthover);}
+  .opt .key{flex:none;width:25px;height:25px;border-radius:50%;
+    background:var(--light);color:var(--navy);font-weight:700;font-size:13px;
+    display:flex;align-items:center;justify-content:center;}
+  .opt.sel{border-color:var(--blue);background:var(--keyfill);}
+  .opt.sel .key{background:var(--blue);color:#fff;}
+  .opt.correct{border-color:var(--green);background:var(--greenbg);}
+  .opt.correct .key{background:var(--green);color:#fff;}
+  .opt.wrong{border-color:var(--red);background:var(--redbg);}
+  .opt.wrong .key{background:var(--red);color:#fff;}
+  .opt.locked{cursor:default;}
+  .mark{margin-left:auto;font-weight:800;font-size:16px;}
+  .explain{border-left:5px solid var(--tipb);background:var(--tip);
+    border-radius:8px;padding:12px 15px;margin-top:6px;font-size:14px;
+    display:none;color:var(--ink);}
+  .explain.show{display:block;}
+  .explain b{color:var(--tipb);}
+  .navrow{display:flex;justify-content:space-between;gap:10px;margin-top:18px;}
+  .scorebig{font-size:54px;font-weight:800;text-align:center;color:var(--navy);line-height:1;}
+  .scoresub{text-align:center;font-size:15px;color:var(--mut);margin-top:6px;}
+  .verdict{text-align:center;font-weight:800;font-size:20px;margin:14px 0;}
+  .pass{color:var(--green);}
+  .fail{color:var(--red);}
+  .ring{width:160px;height:160px;margin:6px auto 4px;position:relative;}
+  .ring svg{transform:rotate(-90deg);}
+  .ring .ctr{position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;}
+  .review h3{margin:18px 0 8px;color:var(--navy);font-size:16px;}
+  .rv{border:1px solid var(--optborder);border-radius:10px;padding:12px 14px;margin-bottom:9px;font-size:14px;}
+  .rv .rvq{font-weight:600;margin-bottom:6px;}
+  .rv .rvline{font-size:13px;margin:2px 0;}
+  .rv .ok{color:var(--green);font-weight:600;}
+  .rv .no{color:var(--red);font-weight:600;}
+  .rv .rvtag{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;}
+  .hide{display:none;}
+  .foot{text-align:center;font-size:12px;color:var(--mut);margin-top:10px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <button id="darkBtn" title="Toggle dark mode">&#9790;</button>
+    <h1>Lean Six Sigma Black Belt — Class 7 Complete MCQ Test</h1>
+    <p>Consolidated practice exam · Theory + Workbook Exercises · Hypothesis Tests, Correlation, Regression, Logistic</p>
+  </header>
+
+  <div class="panel" id="startScreen">
+    <div class="controls">
+      <div class="ctl-group">
+        <h3>Feedback mode</h3>
+        <div class="seg" id="modeSeg">
+          <button data-mode="instant" class="on">Instant feedback</button>
+          <button data-mode="exam">Exam mode</button>
+        </div>
+        <div class="modehint" id="modeHint">
+          Instant: each answer is marked correct/wrong right away, with an explanation.
+        </div>
+      </div>
+      <div class="ctl-group">
+        <h3>Question order</h3>
+        <div class="seg" id="shufSeg">
+          <button data-shuf="yes" class="on">Shuffle</button>
+          <button data-shuf="no">In guide order</button>
+        </div>
+        <div class="modehint">Shuffle randomises questions and options each attempt.</div>
+      </div>
+    </div>
+    <div class="startrow">
+      <button class="btn btn-primary" id="startBtn">Start Test &nbsp;&rarr;</button>
+      <div class="modehint" id="qCount" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <div class="panel hide" id="quizScreen">
+    <div class="topbar">
+      <span>Question <b id="qNow">1</b> / <b id="qTot">0</b></span>
+      <span id="modeBadge"></span>
+      <span><span id="scoreLbl">Score:</span> <b id="scoreNow">0</b></span>
+    </div>
+    <div class="pbar"><div class="pfill" id="pfill"></div></div>
+    <div class="qtag" id="qTag">Topic</div>
+    <div class="qtext" id="qText">…</div>
+    <div id="optBox"></div>
+    <div class="explain" id="explainBox"></div>
+    <div class="navrow">
+      <button class="btn btn-ghost" id="prevBtn">&larr; Previous</button>
+      <button class="btn btn-primary" id="nextBtn">Next &rarr;</button>
+    </div>
+  </div>
+
+  <div class="panel hide" id="resultScreen">
+    <div class="ring" id="ring"></div>
+    <div class="scorebig" id="rScore">0%</div>
+    <div class="scoresub" id="rSub">0 of 0 correct</div>
+    <div class="verdict" id="rVerdict"></div>
+    <div style="text-align:center;">
+      <button class="btn btn-primary" id="retryBtn">Take Test Again</button>
+      <button class="btn btn-ghost" id="reviewBtn">Show / Hide Review</button>
+    </div>
+    <div class="review hide" id="reviewBox"></div>
+  </div>
+
+  <div class="foot">Consolidated Class 7: Analyze Phase — Hypothesis Tests, Correlation, Regression, Logistic Regression · KPMG LSS Black Belt programme</div>
+</div>
+
+<script>
+const BANK = [
+ // ============== Recap of Class 6 ==============
+ {topic:"Recap",
+  q:"By the end of Class 6, three controllable-cause types were matched to three validation tools. Which test family validates THEORY-BASED causes?",
+  options:["Pareto + 5 Whys","Hypothesis testing","Correlation & Regression","Control charts"],
+  correct:1,
+  explain:"Event-based → Pareto + 5 Whys; THEORY-BASED → Hypothesis testing; Parameter-based → Correlation & Regression."},
+
+ // ============== Paired t-test ==============
+ {topic:"Paired t — Concept",
+  q:"A paired t-test is used when:",
+  options:["Two datasets come from different subjects","Two datasets are measured on the SAME subject (before/after)","One dataset is compared to a value","Three or more groups are compared"],
+  correct:1,
+  explain:"Paired t = same subject, two measurements (e.g., before/after on same person, bike, machine)."},
+ {topic:"Paired t — Trap",
+  q:"Heart rate of 15 people measured before and 1 year after a running program — which test?",
+  options:["Two-Sample t","Paired t","One-Way ANOVA","Chi-Square"],
+  correct:1,
+  explain:"Same 15 people measured twice → Paired t-test."},
+ {topic:"Paired t — Eg 5 result",
+  q:"In Eg 5 (heart-rate before/after), p ≈ 0.017. What does this mean at α = 0.05?",
+  options:["Fail to reject H₀; no change","Reject H₀; running program created a significant change","Cannot tell from p alone","Both means are equal"],
+  correct:1,
+  explain:"p < 0.05 → reject H₀. The running program produced a statistically significant change in resting heart rate."},
+ {topic:"Paired t — vs Two-Sample",
+  q:"Hospital A patients (one set) vs Hospital B patients (different set) — which test?",
+  options:["Paired t — feels like a comparison","Two-Sample t — different subjects","ANOVA","Chi-Square"],
+  correct:1,
+  explain:"Hospital A and B have DIFFERENT patient pools → Two-Sample t, NOT paired. Pairing requires the SAME subjects."},
+
+ // ============== One-Proportion ==============
+ {topic:"One-Proportion — Concept",
+  q:"A One-Proportion test is used when:",
+  options:["You compare two proportions","You compare one proportion to a specific value","You correlate continuous data","You compare medians"],
+  correct:1,
+  explain:"One-Proportion = single sample of pass/fail data vs a benchmark value."},
+ {topic:"One-Proportion — Eg 6 setup",
+  q:"1000 households mailed an advert, 87 bought (vs 6.5% historical). Which test?",
+  options:["One-Sample t","One-Proportion","Two-Sample t","Chi-Square"],
+  correct:1,
+  explain:"Discrete pass/fail data, one sample vs a specific value (6.5%) → One-Proportion test."},
+ {topic:"One-Proportion — Entry value",
+  q:"In Minitab's One-Proportion test for a 6.5% benchmark, you enter the hypothesised value as:",
+  options:["6.5","0.065","65","6.5%"],
+  correct:1,
+  explain:"Enter the decimal: 0.065. Minitab does NOT interpret 6.5 as a percentage."},
+ {topic:"One-Proportion — Eg 6 result",
+  q:"For Eg 6 (87/1000 vs 6.5%), p ≈ 0.007. The conclusion is:",
+  options:["Fail to reject H₀; rates are equal","Reject H₀; 8.7% is statistically different from 6.5%","The sample is too small","Cannot interpret without more data"],
+  correct:1,
+  explain:"p < 0.05 → reject H₀. The 8.7% response rate is significantly different from the 6.5% benchmark."},
+
+ // ============== Two-Proportion ==============
+ {topic:"Two-Proportion — Concept",
+  q:"A Two-Proportion test is used when:",
+  options:["You have one proportion to test","You compare two proportions from two samples","You measure association of categorical variables","You compare medians"],
+  correct:1,
+  explain:"Two-Proportion = comparing pass/fail rates from two independent samples."},
+ {topic:"Two-Proportion — Prop sheet",
+  q:"802 males / 725 employed vs 712 females / 573 employed — which test?",
+  options:["One-Proportion","Two-Proportion","Chi-Square","Paired t"],
+  correct:1,
+  explain:"Two pass/fail proportions from two independent samples → Two-Proportion test."},
+ {topic:"Two-Proportion — Result",
+  q:"In the Male/Female employment test, p ≈ 0.000. The conclusion is:",
+  options:["Fail to reject H₀; rates equal","Reject H₀; male and female rates are significantly different","Need a chi-square instead","Need a paired test"],
+  correct:1,
+  explain:"p < 0.05 → reject H₀. Male and female employment rates are significantly different."},
+
+ // ============== Chi-Square Association ==============
+ {topic:"Chi-Square — Concept",
+  q:"The Chi-Square test for association is used to:",
+  options:["Compare means of >2 groups","Test whether two categorical variables are associated","Predict Y from X","Compare medians"],
+  correct:1,
+  explain:"Chi-Square tests association between two categorical variables — gender × hiring, nationality × viewing pattern, etc."},
+ {topic:"Chi-Square — Hypotheses",
+  q:"For a chi-square test for association, the hypotheses are:",
+  options:["H₀: association exists; Hₐ: no association","H₀: no association; Hₐ: association exists","Both H₀ and Hₐ test means","Both test medians"],
+  correct:1,
+  explain:"H₀: no association (independence). Hₐ: there IS an association between the two categorical variables."},
+ {topic:"Chi-Square — Eg 7 (raw data)",
+  q:"You have one row per respondent with Gender and Preference. In Minitab Chi-Square Test for Association you choose:",
+  options:["Summarised data in a two-way table","Raw data (categorical variables)","Linear regression","Frequencies in a column"],
+  correct:1,
+  explain:"Long-format raw data → Raw data option. The other option is for pre-aggregated contingency tables."},
+ {topic:"Chi-Square — Eg 8 (table)",
+  q:"You already have a 2×4 contingency table of Viewed/Not Viewed by nationality. In Minitab you choose:",
+  options:["Raw data","Summarised data in a two-way table","Time series","Pareto"],
+  correct:1,
+  explain:"Pre-aggregated counts → Summarised data in a two-way table."},
+ {topic:"Chi-Square — Eg 7 result",
+  q:"Eg 7 (gender × preference) returns p ≈ 0.034. Decision?",
+  options:["Fail to reject H₀; no association","Reject H₀; gender and preference are significantly associated","Need bigger sample","Inconclusive"],
+  correct:1,
+  explain:"p < 0.05 → reject H₀. There IS a significant association between gender and political preference."},
+ {topic:"Chi-Square — Eg 8 result",
+  q:"Eg 8 (nationality × viewing) returns p ≈ 0.239. Decision?",
+  options:["Reject H₀; association exists","Fail to reject H₀; no significant association","p too high to interpret","Sample is too small"],
+  correct:1,
+  explain:"p > 0.05 → fail to reject H₀. No statistically significant association between nationality and viewing pattern."},
+
+ // ============== Non-parametric ==============
+ {topic:"Non-parametric — When",
+  q:"You switch from parametric to non-parametric tests when:",
+  options:["The sample is large","The data is non-normal AND cannot be transformed (Box-Cox/Johnson failed)","The data is discrete","The test is too easy"],
+  correct:1,
+  explain:"Non-parametric is the fallback for non-normal continuous data that cannot be transformed. Tests the MEDIAN instead of the mean."},
+ {topic:"Non-parametric — Test family",
+  q:"Non-parametric tests are tests of:",
+  options:["The mean","The median","The mode","The standard deviation"],
+  correct:1,
+  explain:"Parametric = test of MEAN. Non-parametric = test of MEDIAN."},
+ {topic:"Non-parametric — 1 vs value",
+  q:"Non-normal data, comparing median of one dataset to a specific value:",
+  options:["One-Sample t","One-Sample Sign","Mann-Whitney","Mood's Median"],
+  correct:1,
+  explain:"Non-parametric, 1 dataset vs value → One-Sample Sign Test."},
+ {topic:"Non-parametric — Eg 9 setup",
+  q:"Price index for 29 homes (non-normal), historical population median 115, test for increase. Which test?",
+  options:["One-Sample t","One-Sample Sign","Two-Sample t","Mood's Median"],
+  correct:1,
+  explain:"Non-parametric, 1 sample's median vs a specific value (115) → One-Sample Sign Test."},
+ {topic:"Non-parametric — Eg 9 result",
+  q:"Eg 9 (One-Sample Sign on price index) returns p ≈ 0.229 with alternative 'greater than'. Decision?",
+  options:["Reject H₀; median has increased","Fail to reject H₀; insufficient evidence of increase","Need more samples","Use a parametric test"],
+  correct:1,
+  explain:"p > 0.05 → fail to reject H₀. No statistically significant evidence that the median price index has increased above 115."},
+ {topic:"Non-parametric — Mann-Whitney",
+  q:"Non-normal data, comparing medians of 2 datasets:",
+  options:["Paired t","Two-Sample t","Mann-Whitney","Mood's Median"],
+  correct:2,
+  explain:"Non-parametric analogue of the Two-Sample t-test is Mann-Whitney."},
+ {topic:"Non-parametric — Eg 11",
+  q:"Eg 11 (DBP1 vs DBP2, 'without assuming a parametric model'), p ≈ 0.268. Decision?",
+  options:["Reject H₀; medians differ","Fail to reject H₀; no significant difference","Need bigger samples","Use ANOVA"],
+  correct:1,
+  explain:"p > 0.05 → fail to reject H₀. No significant difference in the location of the two distributions."},
+ {topic:"Non-parametric — Mood's Median",
+  q:"Non-normal data, comparing medians of more than 2 datasets:",
+  options:["ANOVA","Mann-Whitney","Mood's Median (or Kruskal-Wallis)","Chi-Square"],
+  correct:2,
+  explain:"Non-parametric, >2 datasets → Mood's Median Test (Kruskal-Wallis is the more powerful alternative)."},
+ {topic:"Non-parametric — Eg 12 setup",
+  q:"Eg 12 — AHT across 5 agents, 'assume non-parametric.' Which test?",
+  options:["ANOVA","Mood's Median","Mann-Whitney","Two-Sample t"],
+  correct:1,
+  explain:"5 groups, non-parametric, comparing medians → Mood's Median Test."},
+
+ // ============== Correlation ==============
+ {topic:"Correlation — First tool",
+  q:"The first visual tool to check whether a relationship exists between X and Y is:",
+  options:["Box plot","Pareto chart","Scatter plot","Histogram"],
+  correct:2,
+  explain:"Scatter plot puts X on horizontal, Y on vertical, and shows the trend (positive, negative, or none)."},
+ {topic:"Correlation — Pearson r",
+  q:"What does the Pearson correlation coefficient r quantify?",
+  options:["The strength of a linear relationship between X and Y","The variance of X","The average of Y","The chi-square value"],
+  correct:0,
+  explain:"Pearson r quantifies the STRENGTH (and direction) of a LINEAR relationship between two continuous variables."},
+ {topic:"Correlation — r range",
+  q:"The Pearson r ranges from:",
+  options:["0 to 1","−1 to +1","0 to 100","−10 to +10"],
+  correct:1,
+  explain:"r ranges from −1 (perfect negative) through 0 (no linear relationship) to +1 (perfect positive)."},
+ {topic:"Correlation — Strong zone",
+  q:"|r| value that indicates a STRONG linear relationship (the zone in which regression is meaningful):",
+  options:["≥ 0.3","≥ 0.5","≥ 0.7","≥ 0.95"],
+  correct:2,
+  explain:"|r| ≥ 0.7 → strong. 0.5 ≤ |r| < 0.7 → moderate. |r| < 0.5 → weak / no linear relationship."},
+ {topic:"Correlation — Weak zone meaning",
+  q:"If |r| < 0.5, this means:",
+  options:["The data definitely have no relationship","No LINEAR relationship — the relationship could still be parabolic, hyperbolic, etc.","X causes Y","Y causes X"],
+  correct:1,
+  explain:"r = 0 means no LINEAR relationship; the relationship could be non-linear. Always investigate before concluding 'no relationship.'"},
+ {topic:"Correlation — Action on moderate/weak",
+  q:"If r comes out in the moderate or weak zone for X vs Y, you should:",
+  options:["Run regression anyway","STOP — don't waste effort building a regression on a weak linear pattern","Add more samples","Take the absolute value and try again"],
+  correct:1,
+  explain:"Without a strong linear relationship, regression's prediction is unreliable. Stop and look for other factors."},
+ {topic:"Correlation — Perfect negative",
+  q:"r = −1 means:",
+  options:["No relationship","Perfect negative LINEAR relationship — Y decreases exactly as X increases","Random data","Wrong measurement"],
+  correct:1,
+  explain:"r = −1 is perfect negative linear correlation: all points lie on a straight line with negative slope."},
+ {topic:"Correlation — Minitab path",
+  q:"In Minitab, the Pearson correlation between two columns is found at:",
+  options:["Stat → Quality Tools → Pareto","Stat → Basic Statistics → Correlation","Stat → Regression → Logistic","Stat → ANOVA"],
+  correct:1,
+  explain:"Stat → Basic Statistics → Correlation."},
+
+ // ============== Simple Linear Regression ==============
+ {topic:"Linear Regression — Equation",
+  q:"The simple linear regression equation is:",
+  options:["Y = M + X + C","Y = MX + C","Y = X² + C","Y = MX / C"],
+  correct:1,
+  explain:"Y = MX + C. M is the slope; C is the y-intercept; X is the predictor; Y is the dependent variable."},
+ {topic:"Linear Regression — Purpose",
+  q:"The point of simple linear regression is to:",
+  options:["Test a hypothesis about means","Build a predictive model that returns Y given X","Compare two proportions","Compute the median"],
+  correct:1,
+  explain:"Regression is a predictive model — once trained, plug in X to predict Y."},
+ {topic:"Linear Regression — Best fit",
+  q:"The 'best-fit line' is the line that:",
+  options:["Passes through the maximum number of points exactly","Minimises the total error / distance from the data points","Goes through the origin","Has the largest slope"],
+  correct:1,
+  explain:"Best fit = line with the minimum sum of squared distances from each data point to the line."},
+ {topic:"Linear Regression — R²",
+  q:"R² (the coefficient of determination) represents:",
+  options:["The slope of the line","The y-intercept","The percentage of variation in Y explained by X","The standard deviation"],
+  correct:2,
+  explain:"R² is the percentage of variation in Y that is explained by the chosen X. Range: 0–100%."},
+ {topic:"Linear Regression — R² threshold",
+  q:"For a simple linear regression to be trusted, R² should typically be:",
+  options:["> 10%","> 50%","> 99%","Always exactly 1"],
+  correct:1,
+  explain:"R² > 50% — at least half of the variation in Y is explained by the model. Higher is better."},
+ {topic:"Linear Regression — R² and r",
+  q:"R² is related to Pearson r by:",
+  options:["R² = r + 1","R² = r²","R² = √r","R² = 1 − r"],
+  correct:1,
+  explain:"R² is literally r squared. r = 0.81 → R² ≈ 0.66 (66%)."},
+ {topic:"Linear Regression — p-value",
+  q:"For the regression equation to be statistically significant, the p-value should be:",
+  options:["> 0.5","< 0.05","Exactly zero","Greater than R²"],
+  correct:1,
+  explain:"p < 0.05 means the slope is statistically different from zero — the relationship is real."},
+ {topic:"Linear Regression — Three checks",
+  q:"Before trusting a simple linear regression equation, you must check:",
+  options:["Only the p-value","Only R²","|r| ≥ 0.7 AND R² > 50% AND p < 0.05 — all three","The slope sign only"],
+  correct:2,
+  explain:"All three checks must pass: strong correlation, R² > 50%, and p < 0.05."},
+ {topic:"Linear Regression — Minitab path",
+  q:"In Minitab, the simple linear regression (with scatter + best-fit line + equation) is at:",
+  options:["Stat → Quality Tools → Pareto","Stat → Regression → Fitted Line Plot","Graph → Histogram","Stat → ANOVA"],
+  correct:1,
+  explain:"Stat → Regression → Fitted Line Plot produces the scatter plot, best-fit line, equation, R², and p-value all together."},
+ {topic:"Linear Regression — Regression 1",
+  q:"In Regression 1 (Time vs Cost), r ≈ 0.81, R² ≈ 67%, p < 0.05. Decision?",
+  options:["Stop — r too low","All three checks pass; use the equation to predict cost from time","Use a chi-square instead","Use logistic regression"],
+  correct:1,
+  explain:"r in strong zone, R² > 50%, p significant → all checks pass; the regression equation is trustworthy."},
+ {topic:"Linear Regression — Prediction",
+  q:"Equation Cost ≈ 0.86 + 4.13 × Time. Predicted cost for Time = 20:",
+  options:["20","≈ 83.5","≈ 4.13","Cannot predict without R²"],
+  correct:1,
+  explain:"Cost ≈ 0.86 + 4.13 × 20 = 0.86 + 82.6 ≈ 83.5."},
+
+ // ============== Multiple Regression ==============
+ {topic:"Multiple Regression — Concept",
+  q:"Multiple regression is used when:",
+  options:["Y is binary","Y is continuous and depends on more than one X","Y is categorical","X has only one value"],
+  correct:1,
+  explain:"Multiple regression: one continuous Y, multiple Xs (each can be continuous or discrete)."},
+ {topic:"Multiple Regression — Equation",
+  q:"The multiple regression equation looks like:",
+  options:["Y = MX + C","Y = M₁X₁ + M₂X₂ + … + C","Y = X²","Y = log(X)"],
+  correct:1,
+  explain:"Y = M₁X₁ + M₂X₂ + M₃X₃ + … + C — one slope per X."},
+ {topic:"Multiple Regression — Categorical X",
+  q:"In multiple regression, a categorical X (e.g., Gender = M/F) produces:",
+  options:["One equation","Multiple equations — one per category","A chi-square output","An error"],
+  correct:1,
+  explain:"Categorical predictors produce one equation per category — e.g., separate equations for male and female."},
+ {topic:"Multiple Regression — VIF",
+  q:"In multiple regression, VIF stands for:",
+  options:["Variance Inflation Factor","Variable Index Factor","Value In Function","Vertical Intercept Factor"],
+  correct:0,
+  explain:"VIF = Variance Inflation Factor. Detects multicollinearity (correlation between Xs)."},
+ {topic:"Multiple Regression — VIF threshold",
+  q:"For each X in a multiple regression, VIF must be:",
+  options:["> 5","< 5","Exactly 1","Greater than R²"],
+  correct:1,
+  explain:"VIF < 5 for each X. High VIF → that X is too correlated with other Xs (multicollinearity)."},
+ {topic:"Multiple Regression — Multicollinearity",
+  q:"Multicollinearity occurs when:",
+  options:["Y is missing","Two or more Xs are correlated with each other","The sample is too small","All p-values are zero"],
+  correct:1,
+  explain:"Multicollinearity = predictors correlated with each other; the model can't separate their effects."},
+ {topic:"Multiple Regression — Stepwise",
+  q:"Stepwise regression in Minitab:",
+  options:["Adds noise","Iteratively drops the worst X until all surviving Xs have p < 0.05 AND VIF < 5","Removes outliers","Plots the data"],
+  correct:1,
+  explain:"Stepwise iterates Xs in/out and returns the cleanest model where every remaining X has p < 0.05 AND VIF < 5."},
+ {topic:"Multiple Regression — Salary example",
+  q:"In the Salary = f(Years, Publication, Gender) example, p_Gender ≈ 0.685. Conclusion?",
+  options:["Gender is the strongest predictor","Gender is NOT statistically significant — once Years and Publication are known, gender adds no information","Need bigger sample","Use logistic regression"],
+  correct:1,
+  explain:"p > 0.05 → gender is statistically insignificant; it can be dropped from the model."},
+ {topic:"Multiple Regression — When stepwise",
+  q:"You should run stepwise regression when:",
+  options:["Always","Some Xs fail the p < 0.05 or VIF < 5 checks in the first model","R² is too high","The data is normal"],
+  correct:1,
+  explain:"Stepwise is the cleanup tool. Use it when the first-pass model has insignificant Xs or multicollinearity."},
+ {topic:"Multiple Regression — Two checks",
+  q:"The two checks for each X in a multiple regression are:",
+  options:["r > 0.7 and R² > 50%","p < 0.05 AND VIF < 5","Slope > 0 and intercept > 0","Mean and median agree"],
+  correct:1,
+  explain:"Multiple regression checks: p-value < 0.05 (significance) AND VIF < 5 (no multicollinearity) for each X."},
+
+ // ============== Logistic Regression ==============
+ {topic:"Logistic Regression — Concept",
+  q:"Binary logistic regression is used when:",
+  options:["Y is continuous","Y is binary (yes/no, low/high) and X can be continuous or discrete","Both X and Y are continuous","Both are discrete and ordinal"],
+  correct:1,
+  explain:"Binary logistic regression: BINARY Y; X can be continuous or discrete. Predicts conditional probability of Y."},
+ {topic:"Logistic Regression — Output",
+  q:"With a binary Y and a binary X, how many equations does logistic regression produce?",
+  options:["1","2","4","8"],
+  correct:2,
+  explain:"4 equations — one per X-category × Y-category combination. e.g., P(Low|Yes), P(Low|No), P(High|Yes), P(High|No)."},
+ {topic:"Logistic Regression — Check",
+  q:"The check in binary logistic regression for a continuous predictor is:",
+  options:["p-value < 0.05","VIF < 5","Odds Ratio > 1","R² > 50%"],
+  correct:2,
+  explain:"Logistic regression checks Odds Ratio > 1 for continuous predictors — NOT p, NOT VIF, NOT R²."},
+ {topic:"Logistic Regression — Discard rule",
+  q:"If the Odds Ratio for a continuous predictor in a logistic regression equation is < 1, you should:",
+  options:["Use the equation anyway","Discard that equation (don't use it for prediction)","Take its absolute value","Re-run with more data"],
+  correct:1,
+  explain:"Odds Ratio < 1 → unreliable equation → discard."},
+ {topic:"Logistic Regression — Pulse example",
+  q:"In the Smoking + Weight → Pulse(Low/High) example, odds ratio < 1 for the 'High' equations. You should:",
+  options:["Use all 4 equations","Use only the 2 'Low' equations (odds ratio > 1) and discard the 2 'High' equations","Combine all 4 into one equation","Run a t-test instead"],
+  correct:1,
+  explain:"Only the equations with odds ratio > 1 are usable. In this case, the Low equations are used; the High equations are discarded."},
+ {topic:"Logistic Regression — What does it predict",
+  q:"Logistic regression predicts:",
+  options:["A continuous value","The probability of a binary outcome given X values","A category like 'high' or 'low' directly","The variance"],
+  correct:1,
+  explain:"It predicts CONDITIONAL PROBABILITY — e.g., P(pulse = Low | smoke = Yes, weight = 70)."},
+ {topic:"Logistic Regression — Minitab path",
+  q:"In Minitab, binary logistic regression is at:",
+  options:["Stat → Regression → Fitted Line Plot","Stat → Regression → Binary Logistic Regression → Fit Binary Logistic Model","Stat → Quality Tools → Pareto","Stat → ANOVA"],
+  correct:1,
+  explain:"Stat → Regression → Binary Logistic Regression → Fit Binary Logistic Model."},
+ {topic:"Logistic Regression — Conditional probability",
+  q:"Each equation produced by binary logistic regression is essentially a:",
+  options:["Sigma level","Conditional probability formula","Chi-square statistic","R²"],
+  correct:1,
+  explain:"Each equation lets you compute the conditional probability of Y given specific X values."},
+
+ // ============== Summary / Decision Map ==============
+ {topic:"Cause-validation map",
+  q:"For an EVENT-based controllable cause, the right validation tool is:",
+  options:["Pareto + 5 Whys","Hypothesis test","Regression","Logistic regression"],
+  correct:0,
+  explain:"Event-based → Pareto + 5 Whys."},
+ {topic:"Cause-validation map",
+  q:"For a THEORY-based controllable cause (e.g., is Shift A faster than Shift B?), the right tool is:",
+  options:["Pareto","Hypothesis test (e.g., Two-Sample t)","Linear regression","Box plot"],
+  correct:1,
+  explain:"Theory-based causes are validated with hypothesis tests."},
+ {topic:"Cause-validation map",
+  q:"For a PARAMETER-based controllable cause (continuous X, continuous Y), the right tool is:",
+  options:["Pareto","Hypothesis test","Correlation & Regression","Chi-Square"],
+  correct:2,
+  explain:"Parameter-based (continuous X driving continuous Y) → Correlation & Regression."},
+ {topic:"Decision map — Discrete Y",
+  q:"For predicting a binary Y from continuous and/or discrete Xs, use:",
+  options:["Simple Linear Regression","Multiple Regression","Binary Logistic Regression","Chi-Square"],
+  correct:2,
+  explain:"Binary Y → Binary Logistic Regression."},
+ {topic:"Tools — single most-tested rule",
+  q:"Across all regressions, the SINGLE check shared by simple, multiple AND logistic regression validation is:",
+  options:["R² > 50% in all of them","p-value < 0.05 in all of them","Each has a DIFFERENT check (R² for simple, VIF for multiple, Odds Ratio for logistic)","r > 0.7 in all of them"],
+  correct:2,
+  explain:"Each regression has its own primary check. Simple: r, R², p. Multiple: p, VIF. Logistic: Odds Ratio."},
+ {topic:"Exam tactics",
+  q:"For the certification exam, the trainer said you will:",
+  options:["Need Minitab on the test","Use only concepts and a few DPMO/DPU calculations, no Minitab","Solve a regression in real time","Have unlimited attempts"],
+  correct:1,
+  explain:"Exam is concept-based, ~60 MCQs, 90 minutes, 70% pass, 2 attempts, no Minitab required."}
+
+
+];
+
+let mode="instant", shuffle=true;
+let questions=[], idx=0, answers=[], locked=[];
+const $=id=>document.getElementById(id);
+document.getElementById("qCount").textContent=BANK.length+" questions in the bank.";
+
+function applyDark(on){
+  document.body.classList.toggle("dark",on);
+  $("darkBtn").innerHTML = on ? "&#9728;" : "&#9790;";
+  try{ localStorage.setItem("lss_c7full_dark", on?"1":"0"); }catch(e){}
+}
+$("darkBtn").addEventListener("click",()=>{
+  applyDark(!document.body.classList.contains("dark"));
+});
+(function(){
+  let pref=null;
+  try{ pref=localStorage.getItem("lss_c7full_dark"); }catch(e){}
+  if(pref===null && window.matchMedia)
+    pref = window.matchMedia("(prefers-color-scheme: dark)").matches ? "1":"0";
+  applyDark(pref==="1");
+})();
+
+$("modeSeg").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  mode=b.dataset.mode;
+  [...$("modeSeg").children].forEach(x=>x.classList.toggle("on",x===b));
+  $("modeHint").textContent = mode==="instant"
+    ? "Instant: each answer is marked correct/wrong right away, with an explanation."
+    : "Exam mode: answer everything first, then submit to see your score and full review.";
+});
+$("shufSeg").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  shuffle=b.dataset.shuf==="yes";
+  [...$("shufSeg").children].forEach(x=>x.classList.toggle("on",x===b));
+});
+
+function shuffleArr(a){
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function buildQuestions(){
+  let src=BANK.map((q,i)=>({...q,_orig:i}));
+  if(shuffle) shuffleArr(src);
+  questions=src.map(q=>{
+    let opts=q.options.map((t,i)=>({t,correct:i===q.correct}));
+    if(shuffle) shuffleArr(opts);
+    return { topic:q.topic, q:q.q, explain:q.explain,
+      opts:opts.map(o=>o.t), correct:opts.findIndex(o=>o.correct) };
+  });
+  answers=new Array(questions.length).fill(null);
+  locked=new Array(questions.length).fill(false);
+}
+$("startBtn").addEventListener("click",()=>{
+  buildQuestions();
+  idx=0;
+  $("startScreen").classList.add("hide");
+  $("resultScreen").classList.add("hide");
+  $("quizScreen").classList.remove("hide");
+  $("qTot").textContent=questions.length;
+  $("modeBadge").textContent = mode==="instant" ? "Instant feedback" : "Exam mode";
+  render();
+});
+function render(){
+  const Q=questions[idx];
+  $("qNow").textContent=idx+1;
+  $("qTag").textContent=Q.topic;
+  $("qText").textContent=Q.q;
+  $("pfill").style.width=((idx)/questions.length*100)+"%";
+  if(mode==="instant"){
+    $("scoreLbl").textContent="Score:";
+    $("scoreNow").textContent=scoreSoFar();
+  }else{
+    $("scoreLbl").textContent="Answered:";
+    $("scoreNow").textContent=answers.filter(a=>a!==null).length;
+  }
+  const box=$("optBox"); box.innerHTML="";
+  const KEYS=["A","B","C","D","E"];
+  const showFeedback = mode==="instant" && locked[idx];
+  Q.opts.forEach((txt,i)=>{
+    const el=document.createElement("button");
+    el.className="opt";
+    el.innerHTML='<span class="key">'+KEYS[i]+'</span><span>'+txt+'</span>';
+    if(answers[idx]===i) el.classList.add("sel");
+    if(showFeedback){
+      el.classList.add("locked");
+      if(i===Q.correct){el.classList.remove("sel");el.classList.add("correct");
+        el.innerHTML+='<span class="mark">&#10003;</span>';}
+      else if(answers[idx]===i){el.classList.remove("sel");el.classList.add("wrong");
+        el.innerHTML+='<span class="mark">&#10007;</span>';}
+    }else{
+      el.addEventListener("click",()=>choose(i));
+    }
+    box.appendChild(el);
+  });
+  const ex=$("explainBox");
+  if(showFeedback){
+    const right=answers[idx]===Q.correct;
+    ex.className="explain show";
+    ex.innerHTML='<b>'+(right?"Correct.":"Not quite.")+'</b> '+Q.explain;
+  }else{
+    ex.className="explain"; ex.innerHTML="";
+  }
+  $("prevBtn").disabled = idx===0;
+  const last = idx===questions.length-1;
+  $("nextBtn").innerHTML = last ? "Finish &amp; See Score" : "Next →";
+}
+function choose(i){
+  answers[idx]=i;
+  if(mode==="instant") locked[idx]=true;
+  render();
+}
+function scoreSoFar(){
+  let s=0;
+  questions.forEach((Q,i)=>{ if(answers[i]===Q.correct) s++; });
+  return s;
+}
+$("prevBtn").addEventListener("click",()=>{ if(idx>0){idx--;render();} });
+$("nextBtn").addEventListener("click",()=>{
+  if(idx<questions.length-1){ idx++; render(); }
+  else finish();
+});
+function finish(){
+  const total=questions.length;
+  const score=scoreSoFar();
+  const pct=Math.round(score/total*100);
+  $("quizScreen").classList.add("hide");
+  $("resultScreen").classList.remove("hide");
+  $("rScore").textContent=pct+"%";
+  $("rSub").textContent=score+" of "+total+" correct";
+  const pass=pct>=70;
+  $("rVerdict").textContent = pass ? "PASS — 70% threshold met ✓"
+                                   : "Below the 70% pass mark — review and retry";
+  $("rVerdict").className = "verdict "+(pass?"pass":"fail");
+  drawRing(pct,pass);
+  buildReview();
+  $("reviewBox").classList.add("hide");
+}
+function drawRing(pct,pass){
+  const r=70, c=2*Math.PI*r;
+  const col=pass?getCss("--green"):getCss("--red");
+  const track=getCss("--light");
+  const off=c*(1-pct/100);
+  $("ring").innerHTML=
+    '<svg width="160" height="160">'+
+    '<circle cx="80" cy="80" r="'+r+'" fill="none" stroke="'+track+'" stroke-width="16"/>'+
+    '<circle cx="80" cy="80" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="16" '+
+    'stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+off+'"/>'+
+    '</svg><div class="ctr"><div style="font-size:30px;font-weight:800;color:'+col+'">'+pct+'%</div>'+
+    '<div style="font-size:12px;color:var(--mut)">score</div></div>';
+}
+function getCss(v){
+  return getComputedStyle(document.body).getPropertyValue(v).trim()||"#888";
+}
+function buildReview(){
+  const KEYS=["A","B","C","D","E"];
+  let html='<h3>Full review — every question</h3>';
+  questions.forEach((Q,i)=>{
+    const ua=answers[i];
+    const right=ua===Q.correct;
+    html+='<div class="rv">';
+    html+='<div class="rvtag">'+(i+1)+' &middot; '+Q.topic+'</div>';
+    html+='<div class="rvq">'+Q.q+'</div>';
+    html+='<div class="rvline">Your answer: '+
+      (ua==null?'<span class="no">— not answered —</span>'
+       :(right?'<span class="ok">'+KEYS[ua]+'. '+Q.opts[ua]+' ✓</span>'
+              :'<span class="no">'+KEYS[ua]+'. '+Q.opts[ua]+' ✗</span>'))+'</div>';
+    if(!right)
+      html+='<div class="rvline"><span class="ok">Correct: '+KEYS[Q.correct]+'. '+Q.opts[Q.correct]+'</span></div>';
+    html+='<div class="rvline" style="color:var(--mut);margin-top:4px;">'+Q.explain+'</div>';
+    html+='</div>';
+  });
+  $("reviewBox").innerHTML=html;
+}
+$("reviewBtn").addEventListener("click",()=>{
+  $("reviewBox").classList.toggle("hide");
+});
+$("retryBtn").addEventListener("click",()=>{
+  $("resultScreen").classList.add("hide");
+  $("startScreen").classList.remove("hide");
+});
+</script>
+</body>
+</html>

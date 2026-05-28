@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lean Six Sigma Black Belt — Class 1 Interactive MCQ Test</title>
+<style>
+  :root{
+    --navy:#1F3864; --blue:#2E75B6; --light:#D9E2F3; --grey:#F2F2F2;
+    --green:#3F7E3F; --greenbg:#E2EFDA; --red:#B23A3A; --redbg:#F8E1E1;
+    --tip:#FFF2CC; --tipb:#BF9000; --ink:#222; --mut:#666;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    background:#eef1f6; color:var(--ink); line-height:1.5;
+    padding:24px 14px 60px;
+  }
+  .wrap{max-width:780px;margin:0 auto;}
+  header{
+    background:linear-gradient(135deg,var(--navy),var(--blue));
+    color:#fff;border-radius:14px;padding:26px 28px;margin-bottom:18px;
+    box-shadow:0 4px 14px rgba(31,56,100,.25);
+  }
+  header h1{font-size:22px;letter-spacing:.3px;}
+  header p{font-size:14px;opacity:.9;margin-top:4px;}
+
+  .panel{
+    background:#fff;border-radius:14px;padding:22px 24px;
+    box-shadow:0 2px 10px rgba(0,0,0,.07);margin-bottom:16px;
+  }
+
+  /* ---- start / controls ---- */
+  .controls{display:flex;flex-wrap:wrap;gap:16px;align-items:center;}
+  .ctl-group{flex:1;min-width:230px;}
+  .ctl-group h3{font-size:13px;text-transform:uppercase;letter-spacing:.6px;
+    color:var(--mut);margin-bottom:8px;}
+  .seg{display:flex;border:2px solid var(--blue);border-radius:9px;overflow:hidden;}
+  .seg button{
+    flex:1;border:0;background:#fff;color:var(--blue);
+    padding:9px 8px;font-size:13px;font-weight:600;cursor:pointer;
+  }
+  .seg button.on{background:var(--blue);color:#fff;}
+  .modehint{font-size:12px;color:var(--mut);margin-top:7px;}
+
+  .btn{
+    border:0;border-radius:9px;padding:11px 20px;font-size:14px;
+    font-weight:700;cursor:pointer;transition:transform .05s,filter .15s;
+  }
+  .btn:active{transform:scale(.98);}
+  .btn-primary{background:var(--navy);color:#fff;}
+  .btn-primary:hover{filter:brightness(1.15);}
+  .btn-ghost{background:var(--grey);color:var(--navy);}
+  .btn-ghost:hover{filter:brightness(.96);}
+  .btn:disabled{opacity:.4;cursor:not-allowed;}
+  .startrow{margin-top:20px;text-align:center;}
+  .startrow .btn{font-size:16px;padding:14px 40px;}
+
+  /* ---- progress ---- */
+  .topbar{display:flex;justify-content:space-between;align-items:center;
+    font-size:13px;color:var(--mut);margin-bottom:10px;}
+  .topbar b{color:var(--navy);}
+  .pbar{height:8px;background:var(--light);border-radius:6px;overflow:hidden;margin-bottom:18px;}
+  .pfill{height:100%;background:linear-gradient(90deg,var(--blue),var(--navy));
+    width:0;transition:width .3s;}
+
+  /* ---- question ---- */
+  .qtag{display:inline-block;background:var(--light);color:var(--navy);
+    font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+    padding:3px 9px;border-radius:20px;margin-bottom:10px;}
+  .qtext{font-size:17px;font-weight:600;margin-bottom:16px;color:#1a1a1a;}
+  .opt{
+    display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;
+    background:#fff;border:2px solid #d8dee8;border-radius:11px;
+    padding:13px 15px;margin-bottom:10px;cursor:pointer;font-size:15px;
+    transition:border-color .12s,background .12s;
+  }
+  .opt:hover:not(.locked){border-color:var(--blue);background:#f6f9ff;}
+  .opt .key{
+    flex:none;width:25px;height:25px;border-radius:50%;
+    background:var(--light);color:var(--navy);font-weight:700;font-size:13px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .opt.sel{border-color:var(--blue);background:#eef4ff;}
+  .opt.sel .key{background:var(--blue);color:#fff;}
+  .opt.correct{border-color:var(--green);background:var(--greenbg);}
+  .opt.correct .key{background:var(--green);color:#fff;}
+  .opt.wrong{border-color:var(--red);background:var(--redbg);}
+  .opt.wrong .key{background:var(--red);color:#fff;}
+  .opt.locked{cursor:default;}
+  .mark{margin-left:auto;font-weight:800;font-size:16px;}
+
+  .explain{
+    border-left:5px solid var(--tipb);background:var(--tip);
+    border-radius:8px;padding:12px 15px;margin-top:6px;font-size:14px;
+    display:none;
+  }
+  .explain.show{display:block;}
+  .explain b{color:var(--tipb);}
+
+  .navrow{display:flex;justify-content:space-between;gap:10px;margin-top:18px;}
+
+  /* ---- results ---- */
+  .scorebig{font-size:54px;font-weight:800;text-align:center;color:var(--navy);line-height:1;}
+  .scoresub{text-align:center;font-size:15px;color:var(--mut);margin-top:6px;}
+  .verdict{text-align:center;font-weight:800;font-size:20px;margin:14px 0;}
+  .pass{color:var(--green);}
+  .fail{color:var(--red);}
+  .ring{width:160px;height:160px;margin:6px auto 4px;position:relative;}
+  .ring svg{transform:rotate(-90deg);}
+  .ring .ctr{position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;}
+  .review h3{margin:18px 0 8px;color:var(--navy);font-size:16px;}
+  .rv{border:1px solid #e2e6ee;border-radius:10px;padding:12px 14px;margin-bottom:9px;font-size:14px;}
+  .rv .rvq{font-weight:600;margin-bottom:6px;}
+  .rv .rvline{font-size:13px;margin:2px 0;}
+  .rv .ok{color:var(--green);font-weight:600;}
+  .rv .no{color:var(--red);font-weight:600;}
+  .rv .rvtag{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;}
+  .hide{display:none;}
+  .foot{text-align:center;font-size:12px;color:var(--mut);margin-top:10px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Lean Six Sigma Black Belt — Class 1 MCQ Test</h1>
+    <p>Interactive practice exam · Introduction to Lean Six Sigma</p>
+  </header>
+
+  <!-- ================= START SCREEN ================= -->
+  <div class="panel" id="startScreen">
+    <div class="controls">
+      <div class="ctl-group">
+        <h3>Feedback mode</h3>
+        <div class="seg" id="modeSeg">
+          <button data-mode="instant" class="on">Instant feedback</button>
+          <button data-mode="exam">Exam mode</button>
+        </div>
+        <div class="modehint" id="modeHint">
+          Instant: each answer is marked correct/wrong right away, with an explanation.
+        </div>
+      </div>
+      <div class="ctl-group">
+        <h3>Question order</h3>
+        <div class="seg" id="shufSeg">
+          <button data-shuf="yes" class="on">Shuffle</button>
+          <button data-shuf="no">In guide order</button>
+        </div>
+        <div class="modehint">Shuffle randomises questions and options each attempt.</div>
+      </div>
+    </div>
+    <div class="startrow">
+      <button class="btn btn-primary" id="startBtn">Start Test &nbsp;&rarr;</button>
+      <div class="modehint" id="qCount" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- ================= QUIZ SCREEN ================= -->
+  <div class="panel hide" id="quizScreen">
+    <div class="topbar">
+      <span>Question <b id="qNow">1</b> / <b id="qTot">0</b></span>
+      <span id="modeBadge"></span>
+      <span><span id="scoreLbl">Score:</span> <b id="scoreNow">0</b></span>
+    </div>
+    <div class="pbar"><div class="pfill" id="pfill"></div></div>
+
+    <div class="qtag" id="qTag">Topic</div>
+    <div class="qtext" id="qText">…</div>
+    <div id="optBox"></div>
+    <div class="explain" id="explainBox"></div>
+
+    <div class="navrow">
+      <button class="btn btn-ghost" id="prevBtn">&larr; Previous</button>
+      <button class="btn btn-primary" id="nextBtn">Next &rarr;</button>
+    </div>
+  </div>
+
+  <!-- ================= RESULTS SCREEN ================= -->
+  <div class="panel hide" id="resultScreen">
+    <div class="ring" id="ring"></div>
+    <div class="scorebig" id="rScore">0%</div>
+    <div class="scoresub" id="rSub">0 of 0 correct</div>
+    <div class="verdict" id="rVerdict"></div>
+    <div style="text-align:center;">
+      <button class="btn btn-primary" id="retryBtn">Take Test Again</button>
+      <button class="btn btn-ghost" id="reviewBtn">Show / Hide Review</button>
+    </div>
+    <div class="review hide" id="reviewBox"></div>
+  </div>
+
+  <div class="foot">Based on the Class 1 Study Guide (Introduction to Lean Six Sigma) · KPMG Lean Six Sigma Black Belt programme</div>
+</div>
+
+<script>
+/* ============================================================
+   QUESTION BANK  —  built from the Class 1 Study Guide
+   Each: {topic, q, options:[...], correct:index, explain}
+   ============================================================ */
+const BANK = [
+ {topic:"Business & Stakeholders",
+  q:"Apart from making a profit, why does a business exist?",
+  options:["To provide value to its stakeholders","To maximise inspection","To increase variation","To eliminate all customers"],
+  correct:0,
+  explain:"A business exists to provide value to its stakeholders. Profit is an outcome; delivering value is the purpose."},
+
+ {topic:"Business & Stakeholders",
+  q:"How many categories of stakeholders does the EFQM model define?",
+  options:["3","4","5","8"],
+  correct:2,
+  explain:"Five: business & governance stakeholders, customers, people, partners & suppliers, and society."},
+
+ {topic:"Business & Stakeholders",
+  q:"Which of the following is NOT one of the five EFQM stakeholder categories?",
+  options:["Customers","People (employees)","Competitors","Society"],
+  correct:2,
+  explain:"The five are business & governance, customers, people, partners & suppliers, and society. Competitors are not a category."},
+
+ {topic:"Quality (P/E)",
+  q:"In the programme's definition, Quality is expressed as which ratio?",
+  options:["Profit ÷ Expense","Performance ÷ Expectations","Process ÷ Error","People ÷ Effort"],
+  correct:1,
+  explain:"Quality = P/E — the Performance of the product/service measured against customer Expectations."},
+
+ {topic:"Quality (P/E)",
+  q:"A process where P/E < 1 most directly leads to:",
+  options:["Customer delight","Customer attrition","Repeat business","Customer loyalty"],
+  correct:1,
+  explain:"P/E < 1 means performance is below expectation → dissatisfaction → customer attrition to competitors."},
+
+ {topic:"Quality (P/E)",
+  q:"Which statement matches the instructor's framing of satisfaction vs delight?",
+  options:["Delight is a must-have; satisfaction is good-to-have","Satisfaction is a must-have; delight is good-to-have","Both are good-to-have","Neither matters once P/E = 1"],
+  correct:1,
+  explain:"Customer satisfaction (P/E = 1) is a must-have; customer delight (P/E > 1) is a good-to-have that builds loyalty and repeat business."},
+
+ {topic:"Y = f(X)",
+  q:"In the equation Y = f(X), what does Y represent?",
+  options:["The independent variable / input","The dependent variable / output","The control chart","The standard deviation"],
+  correct:1,
+  explain:"Y is the dependent variable — the output/result of a process. X represents the independent variables (process factors)."},
+
+ {topic:"Y = f(X)",
+  q:"What does Lean Six Sigma say you should do with the X's?",
+  options:["Ignore them and focus on the output","Identify and control them so Y is controlled automatically","Inspect them after production","Convert them into defects"],
+  correct:1,
+  explain:"Control the X's (process factors) and the Y (output) is controlled automatically. Don't focus on the output."},
+
+ {topic:"Y = f(X)",
+  q:"Almost every business problem boils down to which two things?",
+  options:["Profit and loss","Defect and delay","Push and pull","Cost and price"],
+  correct:1,
+  explain:"Boiled down, nearly every problem reduces to defects and delays (errors, turnaround time, productivity)."},
+
+ {topic:"Inspection",
+  q:"Does inspection drive quality?",
+  options:["Yes — it is the main driver of quality","No — it is only a confirmatory test done after production","Yes — if the sample size is large enough","No — because it adds value"],
+  correct:1,
+  explain:"Inspection does NOT drive quality. It is a confirmatory/validation test performed after the product is already made."},
+
+ {topic:"Inspection",
+  q:"In the 'count the F's' exercise, why did participants return different counts?",
+  options:["The paragraph changed each time","Inspection is subjective and varies person to person","The letter F is not a defect","They used Minitab incorrectly"],
+  correct:1,
+  explain:"The paragraph never changed — only human inspection varied. It shows inspection is subjective and unreliable."},
+
+ {topic:"Inspection",
+  q:"The correct principle about quality and inspection is:",
+  options:["Quality is inspected into the product","Quality is built into the product, not inspected in","More checkers always guarantee zero defects","Inspection is a value-added activity"],
+  correct:1,
+  explain:"Quality must be built into the product. Inspection only validates whether quality is already there; it is non-value-added."},
+
+ {topic:"Six Sigma History",
+  q:"Six Sigma was developed at which company?",
+  options:["Toyota","General Electric","Motorola","Walmart"],
+  correct:2,
+  explain:"Six Sigma was developed at Motorola. (Lean came from Toyota; GE later spread Six Sigma as a culture.)"},
+
+ {topic:"Six Sigma History",
+  q:"Who coined the term 'Six Sigma'?",
+  options:["Jack Welch","Bill Smith","Bob Galvin","Taiichi Ohno"],
+  correct:1,
+  explain:"Bill Smith, an engineer at Motorola, conceptualised Six Sigma and coined the term."},
+
+ {topic:"Six Sigma History",
+  q:"Whose remark — 'our quality stinks' — helped trigger Six Sigma at Motorola?",
+  options:["Art Sundry","Joseph Juran","Kaoru Ishikawa","Walter Shewhart"],
+  correct:0,
+  explain:"Art Sundry's blunt statement 'our quality stinks' in a town-hall meeting helped trigger the change; CEO Bob Galvin drove it."},
+
+ {topic:"Six Sigma History",
+  q:"Which company turned Six Sigma into an organisational culture under Jack Welch (1996)?",
+  options:["Motorola","General Electric (GE)","Toyota","KPMG"],
+  correct:1,
+  explain:"GE, under Jack Welch (1996), embedded Six Sigma into its culture — certification became a criterion for promotion."},
+
+ {topic:"Quality Awards",
+  q:"Which quality award is associated with Japan?",
+  options:["MBNQA","Deming Prize","EFQM","RBNQA"],
+  correct:1,
+  explain:"The Deming Prize is the Japanese award (oriented to manufacturing). MBNQA = USA, EFQM = Europe."},
+
+ {topic:"Quality Awards",
+  q:"India's RBNQA is a franchise of which award?",
+  options:["Deming Prize","EFQM","MBNQA","ISO 9001"],
+  correct:2,
+  explain:"RBNQA (Ramkrishna Bajaj National Quality Award) is a franchise of the US MBNQA."},
+
+ {topic:"Lean vs Six Sigma",
+  q:"Lean focuses mainly on the reduction of:",
+  options:["Variation","Wastages","Customers","Stakeholders"],
+  correct:1,
+  explain:"Lean focuses on reduction of wastages; Six Sigma focuses on reduction of variation."},
+
+ {topic:"Lean vs Six Sigma",
+  q:"Six Sigma is best described as a:",
+  options:["Observation-based approach","Fact-based, data-driven approach","Inspection-only approach","Push-based approach"],
+  correct:1,
+  explain:"Six Sigma is a fact-based, data-driven approach (Lean is observation-based)."},
+
+ {topic:"Lean vs Six Sigma",
+  q:"On a dartboard, 'accuracy' means the points are close to the:",
+  options:["Target","Each other","Edge","Mean of the bottleneck"],
+  correct:0,
+  explain:"Accuracy = points close to the target (driven by Lean). Precision = points close to each other (driven by Six Sigma)."},
+
+ {topic:"Lean vs Six Sigma",
+  q:"Precision (consistency / repeatability) is driven by:",
+  options:["Lean","Six Sigma","Inspection","Kanban"],
+  correct:1,
+  explain:"Precision is driven by Six Sigma; accuracy (centring) is driven by Lean. Combined, they give on-target AND consistent output."},
+
+ {topic:"Lean vs Six Sigma",
+  q:"Variation is best defined as:",
+  options:["A deviation from the set standard","The number of stakeholders","A type of inspection","The Six Sigma team size"],
+  correct:0,
+  explain:"Variation is a deviation from the set standard — the difference between what was planned and what is actual."},
+
+ {topic:"3 M's of Six Sigma",
+  q:"Which of these is one of the 'three M's' of Six Sigma?",
+  options:["Marketing","Methodology","Manufacturing","Maintenance"],
+  correct:1,
+  explain:"The three M's are Metric, Methodology (DMAIC), and Management philosophy."},
+
+ {topic:"3 M's of Six Sigma",
+  q:"As a metric, a process at Six Sigma level operates at what accuracy?",
+  options:["99.0%","95.0%","99.99967%","100%"],
+  correct:2,
+  explain:"Six Sigma = 99.99967% accuracy, equivalent to 3.4 DPMO."},
+
+ {topic:"3 M's of Six Sigma",
+  q:"'Commitment from top management is essential' relates to which of the three M's?",
+  options:["Metric","Methodology","Management philosophy","Measurement"],
+  correct:2,
+  explain:"As a management philosophy, Six Sigma needs top-management commitment to be sustained and to build a culture of improvement."},
+
+ {topic:"Sigma Levels",
+  q:"DPMO stands for:",
+  options:["Defects Per Million Opportunities","Data Process Measurement Output","Defects Per Minute Observed","Daily Production Metric Order"],
+  correct:0,
+  explain:"DPMO = Defects Per Million Opportunities. A Six Sigma process has 3.4 DPMO."},
+
+ {topic:"Sigma Levels",
+  q:"A 6-Sigma process corresponds to how many defects per million?",
+  options:["308,000","6,210","3.4","66,800"],
+  correct:2,
+  explain:"6 Sigma = 3.4 DPMO. (2σ = 308,000; 3σ = 66,800; 4σ = 6,210.)"},
+
+ {topic:"Sigma Levels",
+  q:"As the defect rate decreases, the sigma level:",
+  options:["Decreases","Increases","Stays the same","Becomes negative"],
+  correct:1,
+  explain:"Lower defect rate → higher sigma level. The relationship is inverse."},
+
+ {topic:"Sigma Levels",
+  q:"The Mumbai Dabbawalas are cited because they:",
+  options:["Use the most advanced technology","Exceed Six Sigma performance without modern technology","Operate at 2 Sigma","Never deliver lunchboxes"],
+  correct:1,
+  explain:"The Dabbawalas exceed Six Sigma performance with a near-zero defect rate, achieved without modern technology."},
+
+ {topic:"Defect vs Defective",
+  q:"A 'defect' is best defined as:",
+  options:["A non-conforming unit","A non-conformity (non-conformance to a set parameter)","A satisfied customer","A value-added activity"],
+  correct:1,
+  explain:"A defect is a non-conformity. A defective is a non-conforming UNIT containing one or more defects."},
+
+ {topic:"Defect vs Defective",
+  q:"A pen fails 3 of its 5 inspection parameters. How many defects and defectives is that?",
+  options:["3 defects, 1 defective","1 defect, 3 defectives","5 defects, 5 defectives","3 defects, 3 defectives"],
+  correct:0,
+  explain:"3 failed parameters = 3 defects; the single pen carrying them is 1 defective unit."},
+
+ {topic:"Defect vs Defective",
+  q:"A unit becomes 'defective' when it:",
+  options:["Passes all parameters","Fails even one parameter","Is inspected twice","Is sold to a customer"],
+  correct:1,
+  explain:"Failing even one parameter makes a unit defective (it contains one or more defects)."},
+
+ {topic:"Defect vs Defective",
+  q:"Which metrics are used for defects vs defectives?",
+  options:["Defects → proportion; Defectives → DPMO","Defects → DPMO/DPU; Defectives → proportion","Both use only DPMO","Both use only proportion"],
+  correct:1,
+  explain:"Defects are measured with DPMO/DPU; defectives are measured as a proportion. The metrics differ."},
+
+ {topic:"DMAIC",
+  q:"DMAIC stands for:",
+  options:["Define, Measure, Analyze, Improve, Control","Design, Measure, Apply, Implement, Check","Define, Map, Assess, Improve, Close","Detect, Measure, Analyze, Inspect, Correct"],
+  correct:0,
+  explain:"DMAIC = Define, Measure, Analyze, Improve, Control — the methodology for improving an existing process."},
+
+ {topic:"DMAIC",
+  q:"In the Define phase, the Voice of the Customer (VOC) is segregated using which tool?",
+  options:["Kano Model","Affinity Diagram","Fishbone Diagram","Control Chart"],
+  correct:1,
+  explain:"VOCs are segregated with an Affinity Diagram, then prioritised with the Kano Model."},
+
+ {topic:"DMAIC",
+  q:"VOCs are prioritised in the Define phase using the:",
+  options:["Pareto chart","Kano Model","Histogram","Gauge R&R"],
+  correct:1,
+  explain:"The Kano Model is used to prioritise the VOCs; the Affinity Diagram segregates them."},
+
+ {topic:"DMAIC",
+  q:"The main objective of the Measure phase is to:",
+  options:["Validate root causes","Define the baseline / current sigma level","Generate solutions","Build the project charter"],
+  correct:1,
+  explain:"Measure aims to define the baseline — the current sigma level — while working on the Y (output)."},
+
+ {topic:"DMAIC",
+  q:"The objective of the Analyze phase is to produce:",
+  options:["A project charter","Validated root causes","A pilot test","A balanced scorecard"],
+  correct:1,
+  explain:"Analyze identifies and statistically validates the root causes (the X's causing defects/delays)."},
+
+ {topic:"DMAIC",
+  q:"In the Analyze phase, causes are segregated with a Fishbone diagram using the 6 M's. Which is one of them?",
+  options:["Money","Mother Nature","Marketing","Maintenance"],
+  correct:1,
+  explain:"The 6 M's are Man, Machine, Material, Method, Measurement and Mother Nature."},
+
+ {topic:"DMAIC",
+  q:"For an event-based controllable cause, the recommended tool is:",
+  options:["Correlation and regression","Pareto chart","Hypothesis testing","Gauge R&R"],
+  correct:1,
+  explain:"Event-based → Pareto chart (followed by Why-Why analysis). Data-based → hypothesis testing. Parameter-based → correlation & regression."},
+
+ {topic:"Recognize Phase",
+  q:"The 'Recognize' phase that precedes Define uses tools such as:",
+  options:["BSC, COPQ, VOC, QFD","Only control charts","Only Minitab","DOE and FMEA"],
+  correct:0,
+  explain:"Recognize identifies improvement opportunities using Balanced Scorecard, COPQ, VOC and QFD. Its output is the input to DMAIC."},
+
+ {topic:"DMAIC vs DMADV",
+  q:"DMAIC is used when you want to:",
+  options:["Design a brand-new process","Improve an existing process","Close down a process","Only inspect a process"],
+  correct:1,
+  explain:"DMAIC improves an existing process; DMADV designs a new one."},
+
+ {topic:"DMAIC vs DMADV",
+  q:"DMADV stands for Define, Measure, Analyze, ___, ___:",
+  options:["Improve, Control","Design, Verify","Deploy, Validate","Develop, Check"],
+  correct:1,
+  explain:"DMADV = Define, Measure, Analyze, Design, Verify. It swaps Improve+Control for Design+Verify."},
+
+ {topic:"DMAIC vs DMADV",
+  q:"DMADV is also known as:",
+  options:["DFSS — Design For Six Sigma","PDCA","TPS","COPQ"],
+  correct:0,
+  explain:"DMADV is also called DFSS — Design For Six Sigma."},
+
+ {topic:"Quality Gurus",
+  q:"Who introduced Statistical Process Control (SPC), control charts, and the PDCA cycle?",
+  options:["Dr. Walter Shewhart","Philip Crosby","Dr. Kaoru Ishikawa","Dr. Joseph Juran"],
+  correct:0,
+  explain:"Dr. Walter Shewhart introduced SPC, control charts and the PDCA continuous-improvement cycle."},
+
+ {topic:"Quality Gurus",
+  q:"The Juran Trilogy consists of:",
+  options:["Plan, Do, Check","Quality Planning, Quality Control, Quality Improvement","Define, Measure, Analyze","Man, Machine, Method"],
+  correct:1,
+  explain:"Juran Trilogy = Quality Planning, Quality Control, Quality Improvement. Juran also applied Pareto's 'vital few'."},
+
+ {topic:"Quality Gurus",
+  q:"The concept of the 'vital few and trivial many' (Pareto) was applied to quality by:",
+  options:["Crosby","Juran","Deming","Ishikawa"],
+  correct:1,
+  explain:"Dr. Joseph Juran first applied Vilfredo Pareto's principle — the 'vital few and trivial many' — to quality issues."},
+
+ {topic:"Quality Gurus",
+  q:"'Quality performance standard is zero defects' is one of the Four Absolutes of:",
+  options:["Philip Crosby","Walter Shewhart","Kaoru Ishikawa","Edward Deming"],
+  correct:0,
+  explain:"Philip Crosby's Four Absolutes include 'quality performance standard is zero defects' and 'quality = conformance to requirements'."},
+
+ {topic:"Quality Gurus",
+  q:"The fishbone (cause-and-effect) diagram is attributed to:",
+  options:["Dr. Kaoru Ishikawa","Bill Smith","Jack Welch","Taiichi Ohno"],
+  correct:0,
+  explain:"Dr. Kaoru Ishikawa is known for the Ishikawa / fishbone / cause-and-effect diagram."},
+
+ {topic:"Quality Gurus",
+  q:"PDCA stands for:",
+  options:["Plan, Do, Check, Act","Process, Data, Control, Analyze","Plan, Define, Check, Adjust","Prevent, Detect, Correct, Audit"],
+  correct:0,
+  explain:"PDCA = Plan, Do, Check, Act — a continuous-improvement cycle. Deming renamed it PDSA (Plan-Do-Study-Act)."},
+
+ {topic:"Six Sigma Team",
+  q:"Which role sets the high-level (SMART) objectives and is the top management?",
+  options:["Green Belt","Apex Council","Team Members","Black Belt"],
+  correct:1,
+  explain:"The Apex Council (top management) sets the high-level objectives and is accountable for Six Sigma business results."},
+
+ {topic:"Six Sigma Team",
+  q:"Whose main job is to sponsor/budget projects and remove roadblocks?",
+  options:["Champion / Sponsor","Green Belt","Team Members","Master Black Belt"],
+  correct:0,
+  explain:"The Champion/Sponsor (senior manager) funds projects and removes roadblocks to smoothen implementation."},
+
+ {topic:"Six Sigma Team",
+  q:"A Black Belt is best described as a:",
+  options:["Subject-matter expert only","Project manager leading multiple cross-functional projects","Member of top management","Person who only collects data"],
+  correct:1,
+  explain:"A Black Belt is a project manager/facilitator who leads multiple cross-functional improvement projects."},
+
+ {topic:"Six Sigma Team",
+  q:"Who is the front-facing executor who prepares presentations, agendas and MOM?",
+  options:["Apex Council","Green Belt","Process Owner","Champion"],
+  correct:1,
+  explain:"The Green Belt is the front-facing executor — collects data, prepares presentations, sends agendas and MOM, follows up."},
+
+ {topic:"Team Selection",
+  q:"In the attitude–skill matrix, a person with negative attitude and negative skill is a:",
+  options:["Star","Rat","Dinosaur","Cynic"],
+  correct:2,
+  explain:"Negative attitude + negative skill = Dinosaur. They resist change and spread negativity — avoid at project start."},
+
+ {topic:"Team Selection",
+  q:"A 'Cynic' has which combination of attitude and skill?",
+  options:["Positive attitude, positive skill","Negative attitude, positive skill","Positive attitude, negative skill","Negative attitude, negative skill"],
+  correct:1,
+  explain:"A Cynic has a negative attitude but positive (high) technical skill — bring them in later for cause/solution validation."},
+
+ {topic:"Team Selection",
+  q:"The biggest challenge in any improvement project, and its antidote, are:",
+  options:["Lack of data; buy more software","Resistance to change; involve people early and continuously","Too many stars; remove them","Inspection; add more checkers"],
+  correct:1,
+  explain:"Resistance to change is the biggest barrier; involving people early and continuously is the antidote."},
+
+ {topic:"Tuckman Stages",
+  q:"What is the correct order of Tuckman's stages of team development?",
+  options:["Storming, Forming, Norming, Performing","Forming, Norming, Storming, Performing","Forming, Storming, Norming, Performing","Performing, Norming, Storming, Forming"],
+  correct:2,
+  explain:"Tuckman's order is Forming → Storming → Norming → Performing."},
+
+ {topic:"Tuckman Stages",
+  q:"In which stage do conflicts and confrontation peak?",
+  options:["Forming","Storming","Norming","Performing"],
+  correct:1,
+  explain:"Storming is where conflict peaks; the Black Belt must coach, mentor and never leave conflicts unresolved."},
+
+ {topic:"Tuckman Stages",
+  q:"In the Forming stage, the Black Belt's key tool is:",
+  options:["Statistical analysis","Clear, repeated communication of goal, roles and expectations","Punishing poor performers","Skipping straight to solutions"],
+  correct:1,
+  explain:"In Forming, members act as individuals — the Black Belt must clearly and repeatedly communicate goal, roles and expectations."},
+
+ {topic:"Lean & TPS",
+  q:"Lean originated from which production system?",
+  options:["Ford Mass Production","Toyota Production System (TPS)","Motorola Six Sigma","GE Workout"],
+  correct:1,
+  explain:"Lean originated from the Toyota Production System (TPS)."},
+
+ {topic:"Lean & TPS",
+  q:"Who is considered the 'father of Lean'?",
+  options:["Bill Smith","Taiichi Ohno","Henry Ford","Jack Welch"],
+  correct:1,
+  explain:"Taiichi Ohno, who developed TPS, is considered the father of Lean."},
+
+ {topic:"Lean & TPS",
+  q:"The term 'lean' was first coined by:",
+  options:["John Krafcik (1988)","Womack & Jones","Taiichi Ohno","Kiichiro Toyoda"],
+  correct:0,
+  explain:"The term 'lean' was first used by John Krafcik in his 1988 article 'Triumph of the Lean Production System'."},
+
+ {topic:"TPS House",
+  q:"What are the TWO pillars of the TPS House?",
+  options:["Heijunka and Kaizen","Just-In-Time and Jidoka","Pull and Push","Muri and Mura"],
+  correct:1,
+  explain:"The two pillars of TPS are Just-In-Time (JIT) and Jidoka. Heijunka, Standardized Work and Kaizen are the foundation."},
+
+ {topic:"TPS House",
+  q:"Heijunka refers to:",
+  options:["Mistake-proofing","Levelling the type and quantity of production","Stopping the machine on a defect","Counting defects"],
+  correct:1,
+  explain:"Heijunka means levelling — levelling the type and quantity of production over a fixed period."},
+
+ {topic:"TPS House",
+  q:"Kaizen means:",
+  options:["Change for good — continuous improvement in small increments","A type of inspection","A pull signal","A control chart"],
+  correct:0,
+  explain:"Kaizen = 'Kai' (change) + 'Zen' (good) — continuous improvement in small increments, involving everyone."},
+
+ {topic:"TPS House",
+  q:"The TPS '3 Mu's' that are designed out are:",
+  options:["Muri, Mura, Muda","Man, Machine, Method","Measure, Map, Manage","Metric, Method, Management"],
+  correct:0,
+  explain:"The 3 Mu's are Muri (overburden), Mura (unevenness/inconsistency) and Muda (waste)."},
+
+ {topic:"JIT / Jidoka / QA-QC",
+  q:"Jidoka is also known as:",
+  options:["Autonomation — automation with human intelligence","Mistake-proofing","Levelling","Pull signalling"],
+  correct:0,
+  explain:"Jidoka = autonomation: automation with human intelligence — the machine detects a defect and stops itself."},
+
+ {topic:"JIT / Jidoka / QA-QC",
+  q:"Poka-Yoke means:",
+  options:["Levelling demand","Mistake-proofing / error-proofing","A pull signal","Reducing variation statistically"],
+  correct:1,
+  explain:"Poka-Yoke = mistake-proofing: designing the system so a mistake cannot be made even if someone tries."},
+
+ {topic:"JIT / Jidoka / QA-QC",
+  q:"Which statement correctly distinguishes QA from QC?",
+  options:["QA detects defects; QC prevents defects","QA prevents defects; QC detects defects","QA and QC both only inspect","QA is a pull system; QC is a push system"],
+  correct:1,
+  explain:"QA (Quality Assurance) prevents defects from happening; QC (Quality Control) detects defects after they happen."},
+
+ {topic:"JIT / Jidoka / QA-QC",
+  q:"Just-In-Time (JIT) aims to deliver the right product:",
+  options:["In maximum quantity, well ahead of demand","At the right time and in the right amount","Only after full inspection","Regardless of customer demand"],
+  correct:1,
+  explain:"JIT delivers the right product, at the right time, in the right amount — cutting work-in-process inventory."},
+
+ {topic:"5 Lean Principles",
+  q:"Which is the correct order of the five Lean principles?",
+  options:["Map Value Stream, Identify Value, Pull, Flow, Perfection","Identify Value, Map the Value Stream, Create Flow, Establish Pull, Seek Perfection","Flow, Pull, Value, Perfection, Map","Identify Value, Create Flow, Pull, Map, Perfection"],
+  correct:1,
+  explain:"The five Lean principles in order: Identify Value → Map the Value Stream → Create Flow → Establish Pull → Seek Perfection."},
+
+ {topic:"5 Lean Principles",
+  q:"The five Lean principles were defined by:",
+  options:["The Lean Enterprise Institute (Womack & Jones, 1997)","Motorola, 1987","Taiichi Ohno, 1948","ISO, post-WWII"],
+  correct:0,
+  explain:"The Lean Enterprise Institute (LEI), founded by Womack & Jones in 1997, defined the five Lean principles."},
+
+ {topic:"5 Lean Principles",
+  q:"'Seek Perfection' essentially means:",
+  options:["Stop improving once Pull is established","Continual improvement — mistake-proof and repeat principles 1–4","Inspect every unit","Maximise inventory"],
+  correct:1,
+  explain:"Seek Perfection = continual improvement: mistake-proof the process, make improvement a culture, and repeat principles 1–4."},
+
+ {topic:"8 Wastes / VA-VE-NVA",
+  q:"The 8 wastes are remembered by the mnemonic:",
+  options:["DMAIC","TIMWOODS","PDCA","SMART"],
+  correct:1,
+  explain:"TIMWOODS = Transportation, Inventory, Motion, Waiting, Over-production, Over-processing, Defects, Skills."},
+
+ {topic:"8 Wastes / VA-VE-NVA",
+  q:"An activity the customer would NOT pay for but which is a necessary business/legal requirement is a:",
+  options:["Value-Added (VA)","Value Enabler (VE)","Non-Value-Added (NVA)","Defect"],
+  correct:1,
+  explain:"A Value Enabler (VE) is non-value-added from the customer's view but a necessary business requirement (e.g. compliance, setup)."},
+
+ {topic:"8 Wastes / VA-VE-NVA",
+  q:"Of the three inventory types, which did the instructor call the most dangerous?",
+  options:["Raw material","Finished goods","Work-In-Process (WIP)","Safety stock"],
+  correct:2,
+  explain:"Work-In-Process (WIP) is the most dangerous — capital is locked up and a half-finished product cannot be sold or returned."},
+
+ {topic:"8 Wastes / VA-VE-NVA",
+  q:"The Lean improvement strategy for the three buckets is:",
+  options:["Eliminate VA, keep NVA, ignore VE","Eliminate/reduce NVA, optimise VE, keep VA","Optimise NVA, eliminate VA","Keep everything as is"],
+  correct:1,
+  explain:"Strategy: eliminate/reduce NVA, optimise VE (you can't remove it), and keep VA."},
+
+ {topic:"Value Stream Mapping",
+  q:"Lead Time in a value stream is the sum of:",
+  options:["VA time only","VA + VE + NVA times","NVA time only","Takt time × demand"],
+  correct:1,
+  explain:"Lead Time = total time for one unit through the whole operation = sum of VA + VE + NVA times."},
+
+ {topic:"Value Stream Mapping",
+  q:"Process Cycle Efficiency (PCE) is calculated as:",
+  options:["Lead Time ÷ Value Time","Value Time ÷ Lead Time","Takt Time ÷ Lead Time","NVA ÷ VA"],
+  correct:1,
+  explain:"PCE = Value Time ÷ Lead Time, expressed as a percentage — the overall efficiency of the process."},
+
+ {topic:"Value Stream Mapping",
+  q:"Takt Time is calculated as:",
+  options:["Net Available Time ÷ Customer Demand","Customer Demand ÷ Available Time","VA Time ÷ Lead Time","Lead Time × Demand"],
+  correct:0,
+  explain:"Takt Time = Net Operating (Available) Time ÷ Customer Demand — the pace at which one unit must be produced."},
+
+ {topic:"Value Stream Mapping",
+  q:"To meet customer demand, the lead time should be:",
+  options:["Longer than the takt time","Shorter than the takt time","Exactly equal to the demand","Equal to the number of defects"],
+  correct:1,
+  explain:"Lead time must be shorter than the takt time to keep up with customer demand."},
+
+ {topic:"Value Stream Mapping",
+  q:"When doing a VSM, you should first map the:",
+  options:["To-be (future) process","As-is (current) process","Solution","Ideal process"],
+  correct:1,
+  explain:"Always map the as-is (current) process first — never jump straight to the to-be process or to solutions."},
+
+ {topic:"Push vs Pull / Kanban",
+  q:"In a PULL system, production happens:",
+  options:["To full capacity, then pushed to market","Only when a downstream signal / customer demand is received","Regardless of demand","Only during inspection"],
+  correct:1,
+  explain:"Pull = nothing is produced until a downstream signal is received (customer demand). Push = produce to capacity then push out."},
+
+ {topic:"Push vs Pull / Kanban",
+  q:"Kanban literally means:",
+  options:["Continuous improvement","Visual card / signboard","Mistake-proofing","Levelling"],
+  correct:1,
+  explain:"Kanban literally means 'visual card', 'signboard' or 'billboard' — the signalling tool of a pull system."},
+
+ {topic:"Push vs Pull / Kanban",
+  q:"The objective of Kanban is to:",
+  options:["Increase work-in-process inventory","Reduce work-in-process inventory","Add more inspection","Replace the customer"],
+  correct:1,
+  explain:"Kanban is the triggering/signalling action in a pull system; its objective is to reduce work-in-process inventory."},
+
+ {topic:"Push vs Pull / Kanban",
+  q:"Which is a typical example of a PULL-based product?",
+  options:["Packaged FMCG milk","Aeroplanes / shipbuilding / luxury cars","Goods stocked in a warehouse","Mass-produced commodities"],
+  correct:1,
+  explain:"Pull examples: aeroplanes, shipbuilding, luxury cars, high-end jewellery. FMCG is a classic push example."},
+
+ {topic:"Theory of Constraints",
+  q:"The throughput (rate) of a process is determined by:",
+  options:["The fastest step","The bottleneck (slowest step)","The number of inspectors","The customer's mood"],
+  correct:1,
+  explain:"The rate of any process is set by its bottleneck — the slowest/smallest step."},
+
+ {topic:"Theory of Constraints",
+  q:"In the Theory of Constraints, adding resources at the bottleneck to raise its capacity is called:",
+  options:["Heijunka","De-bottlenecking","Poka-Yoke","Kanban"],
+  correct:1,
+  explain:"De-bottlenecking means adding resources/capacity at the bottleneck so the whole process can run faster."}
+];
+
+/* ============================================================
+   QUIZ ENGINE
+   ============================================================ */
+let mode="instant", shuffle=true;
+let questions=[];          // working set (possibly shuffled, options shuffled)
+let idx=0;                 // current question index
+let answers=[];            // user's chosen option index per question (null = unanswered)
+let locked=[];             // instant mode: whether question's feedback is shown
+
+const $=id=>document.getElementById(id);
+
+document.getElementById("qCount").textContent=BANK.length+" questions in the bank.";
+
+/* ---- mode + shuffle toggles ---- */
+$("modeSeg").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  mode=b.dataset.mode;
+  [...$("modeSeg").children].forEach(x=>x.classList.toggle("on",x===b));
+  $("modeHint").textContent = mode==="instant"
+    ? "Instant: each answer is marked correct/wrong right away, with an explanation."
+    : "Exam mode: answer everything first, then submit to see your score and full review.";
+});
+$("shufSeg").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  shuffle=b.dataset.shuf==="yes";
+  [...$("shufSeg").children].forEach(x=>x.classList.toggle("on",x===b));
+});
+
+/* ---- helpers ---- */
+function shuffleArr(a){
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function buildQuestions(){
+  let src=BANK.map((q,i)=>({...q,_orig:i}));
+  if(shuffle) shuffleArr(src);
+  questions=src.map(q=>{
+    let opts=q.options.map((t,i)=>({t,correct:i===q.correct}));
+    if(shuffle) shuffleArr(opts);
+    return {
+      topic:q.topic, q:q.q, explain:q.explain,
+      opts:opts.map(o=>o.t),
+      correct:opts.findIndex(o=>o.correct)
+    };
+  });
+  answers=new Array(questions.length).fill(null);
+  locked=new Array(questions.length).fill(false);
+}
+
+/* ---- start ---- */
+$("startBtn").addEventListener("click",()=>{
+  buildQuestions();
+  idx=0;
+  $("startScreen").classList.add("hide");
+  $("resultScreen").classList.add("hide");
+  $("quizScreen").classList.remove("hide");
+  $("qTot").textContent=questions.length;
+  $("modeBadge").textContent = mode==="instant" ? "Instant feedback" : "Exam mode";
+  render();
+});
+
+/* ---- render current question ---- */
+function render(){
+  const Q=questions[idx];
+  $("qNow").textContent=idx+1;
+  $("qTag").textContent=Q.topic;
+  $("qText").textContent=Q.q;
+  $("pfill").style.width=((idx)/questions.length*100)+"%";
+  if(mode==="instant"){
+    $("scoreLbl").textContent="Score:";
+    $("scoreNow").textContent=scoreSoFar();
+  }else{
+    $("scoreLbl").textContent="Answered:";
+    $("scoreNow").textContent=answers.filter(a=>a!==null).length;
+  }
+
+  const box=$("optBox"); box.innerHTML="";
+  const KEYS=["A","B","C","D","E"];
+  const showFeedback = mode==="instant" && locked[idx];
+
+  Q.opts.forEach((txt,i)=>{
+    const el=document.createElement("button");
+    el.className="opt";
+    el.innerHTML='<span class="key">'+KEYS[i]+'</span><span>'+txt+'</span>';
+
+    if(answers[idx]===i) el.classList.add("sel");
+
+    if(showFeedback){
+      el.classList.add("locked");
+      if(i===Q.correct){el.classList.remove("sel");el.classList.add("correct");
+        el.innerHTML+='<span class="mark">&#10003;</span>';}
+      else if(answers[idx]===i){el.classList.remove("sel");el.classList.add("wrong");
+        el.innerHTML+='<span class="mark">&#10007;</span>';}
+    }else{
+      el.addEventListener("click",()=>choose(i));
+    }
+    box.appendChild(el);
+  });
+
+  // explanation box (instant mode, after answering)
+  const ex=$("explainBox");
+  if(showFeedback){
+    const right=answers[idx]===Q.correct;
+    ex.className="explain show";
+    ex.innerHTML='<b>'+(right?"Correct.":"Not quite.")+'</b> '+Q.explain;
+  }else{
+    ex.className="explain";
+    ex.innerHTML="";
+  }
+
+  // nav buttons
+  $("prevBtn").disabled = idx===0;
+  const last = idx===questions.length-1;
+  $("nextBtn").textContent = last ? "Finish &amp; See Score" : "Next →";
+  $("nextBtn").innerHTML = last ? "Finish &amp; See Score" : "Next →";
+}
+
+/* ---- choose an option ---- */
+function choose(i){
+  answers[idx]=i;
+  if(mode==="instant"){
+    locked[idx]=true;   // lock & reveal
+  }
+  render();
+}
+
+function scoreSoFar(){
+  let s=0;
+  questions.forEach((Q,i)=>{ if(answers[i]===Q.correct) s++; });
+  return s;
+}
+
+/* ---- navigation ---- */
+$("prevBtn").addEventListener("click",()=>{ if(idx>0){idx--;render();} });
+$("nextBtn").addEventListener("click",()=>{
+  if(idx<questions.length-1){ idx++; render(); }
+  else finish();
+});
+
+/* ---- finish / results ---- */
+function finish(){
+  const total=questions.length;
+  const score=scoreSoFar();
+  const pct=Math.round(score/total*100);
+  $("quizScreen").classList.add("hide");
+  $("resultScreen").classList.remove("hide");
+  $("rScore").textContent=pct+"%";
+  $("rSub").textContent=score+" of "+total+" correct";
+  const pass=pct>=70;
+  $("rVerdict").textContent = pass ? "PASS — 70% threshold met ✓"
+                                   : "Below the 70% pass mark — review and retry";
+  $("rVerdict").className = "verdict "+(pass?"pass":"fail");
+  drawRing(pct,pass);
+  buildReview();
+  $("reviewBox").classList.add("hide");
+}
+
+function drawRing(pct,pass){
+  const r=70, c=2*Math.PI*r, col=pass?"#3F7E3F":"#B23A3A";
+  const off=c*(1-pct/100);
+  $("ring").innerHTML=
+    '<svg width="160" height="160">'+
+    '<circle cx="80" cy="80" r="'+r+'" fill="none" stroke="#D9E2F3" stroke-width="16"/>'+
+    '<circle cx="80" cy="80" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="16" '+
+    'stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+off+'"/>'+
+    '</svg><div class="ctr"><div style="font-size:30px;font-weight:800;color:'+col+'">'+pct+'%</div>'+
+    '<div style="font-size:12px;color:#666">score</div></div>';
+}
+
+function buildReview(){
+  const KEYS=["A","B","C","D","E"];
+  let html='<h3>Full review — every question</h3>';
+  questions.forEach((Q,i)=>{
+    const ua=answers[i];
+    const right=ua===Q.correct;
+    html+='<div class="rv">';
+    html+='<div class="rvtag">'+(i+1)+' &middot; '+Q.topic+'</div>';
+    html+='<div class="rvq">'+Q.q+'</div>';
+    html+='<div class="rvline">Your answer: '+
+      (ua==null?'<span class="no">— not answered —</span>'
+       :(right?'<span class="ok">'+KEYS[ua]+'. '+Q.opts[ua]+' ✓</span>'
+              :'<span class="no">'+KEYS[ua]+'. '+Q.opts[ua]+' ✗</span>'))+'</div>';
+    if(!right)
+      html+='<div class="rvline"><span class="ok">Correct: '+KEYS[Q.correct]+'. '+Q.opts[Q.correct]+'</span></div>';
+    html+='<div class="rvline" style="color:#555;margin-top:4px;">'+Q.explain+'</div>';
+    html+='</div>';
+  });
+  $("reviewBox").innerHTML=html;
+}
+
+$("reviewBtn").addEventListener("click",(

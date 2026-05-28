@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lean Six Sigma Black Belt — Class 6 Complete MCQ Test (Consolidated)</title>
+<style>
+  :root{
+    --navy:#1F3864; --blue:#2E75B6; --light:#D9E2F3;
+    --green:#3F7E3F; --greenbg:#E2EFDA; --red:#B23A3A; --redbg:#F8E1E1;
+    --tip:#FFF2CC; --tipb:#BF9000;
+    --bg:#eef1f6; --card:#ffffff; --ink:#222; --mut:#666;
+    --optbg:#ffffff; --optborder:#d8dee8; --opthover:#f6f9ff;
+    --grey:#F2F2F2; --keyfill:#eef4ff; --headtext:#ffffff;
+    --shadow:rgba(0,0,0,.07); --hdrgrad1:#1F3864; --hdrgrad2:#2E75B6;
+  }
+  body.dark{
+    --navy:#9db8e0; --blue:#6f9fd8; --light:#2a3346;
+    --green:#7ec77e; --greenbg:#22351f; --red:#e58a8a; --redbg:#3a2020;
+    --tip:#3a3320; --tipb:#e8c75a;
+    --bg:#13161c; --card:#1d2330; --ink:#e6e9ef; --mut:#9aa3b2;
+    --optbg:#242b3a; --optborder:#3a4458; --opthover:#2b3446;
+    --grey:#222a38; --keyfill:#26324a; --headtext:#0f1320;
+    --shadow:rgba(0,0,0,.5); --hdrgrad1:#243a63; --hdrgrad2:#2c5283;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.5;
+    padding:24px 14px 60px; transition:background .25s,color .25s;
+  }
+  .wrap{max-width:780px;margin:0 auto;}
+  header{
+    background:linear-gradient(135deg,var(--hdrgrad1),var(--hdrgrad2));
+    color:#fff;border-radius:14px;padding:24px 28px;margin-bottom:18px;
+    box-shadow:0 4px 14px var(--shadow);position:relative;
+  }
+  header h1{font-size:21px;letter-spacing:.3px;padding-right:54px;}
+  header p{font-size:14px;opacity:.9;margin-top:4px;}
+  #darkBtn{
+    position:absolute;top:20px;right:22px;width:38px;height:38px;
+    border:0;border-radius:50%;cursor:pointer;font-size:18px;
+    background:rgba(255,255,255,.18);color:#fff;line-height:1;
+  }
+  #darkBtn:hover{background:rgba(255,255,255,.32);}
+  .panel{
+    background:var(--card);border-radius:14px;padding:22px 24px;
+    box-shadow:0 2px 10px var(--shadow);margin-bottom:16px;transition:background .25s;
+  }
+  .controls{display:flex;flex-wrap:wrap;gap:16px;align-items:center;}
+  .ctl-group{flex:1;min-width:230px;}
+  .ctl-group h3{font-size:13px;text-transform:uppercase;letter-spacing:.6px;
+    color:var(--mut);margin-bottom:8px;}
+  .seg{display:flex;border:2px solid var(--blue);border-radius:9px;overflow:hidden;}
+  .seg button{flex:1;border:0;background:var(--card);color:var(--blue);
+    padding:9px 8px;font-size:13px;font-weight:600;cursor:pointer;}
+  .seg button.on{background:var(--blue);color:#fff;}
+  .modehint{font-size:12px;color:var(--mut);margin-top:7px;}
+  .btn{border:0;border-radius:9px;padding:11px 20px;font-size:14px;
+    font-weight:700;cursor:pointer;transition:transform .05s,filter .15s;}
+  .btn:active{transform:scale(.98);}
+  .btn-primary{background:var(--navy);color:var(--headtext);}
+  .btn-primary:hover{filter:brightness(1.15);}
+  .btn-ghost{background:var(--grey);color:var(--navy);}
+  .btn-ghost:hover{filter:brightness(.96);}
+  .btn:disabled{opacity:.4;cursor:not-allowed;}
+  .startrow{margin-top:20px;text-align:center;}
+  .startrow .btn{font-size:16px;padding:14px 40px;}
+  .topbar{display:flex;justify-content:space-between;align-items:center;
+    font-size:13px;color:var(--mut);margin-bottom:10px;}
+  .topbar b{color:var(--navy);}
+  .pbar{height:8px;background:var(--light);border-radius:6px;overflow:hidden;margin-bottom:18px;}
+  .pfill{height:100%;background:linear-gradient(90deg,var(--blue),var(--navy));width:0;transition:width .3s;}
+  .qtag{display:inline-block;background:var(--light);color:var(--navy);
+    font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+    padding:3px 9px;border-radius:20px;margin-bottom:10px;}
+  .qtext{font-size:17px;font-weight:600;margin-bottom:16px;color:var(--ink);}
+  .opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;
+    background:var(--optbg);border:2px solid var(--optborder);border-radius:11px;
+    padding:13px 15px;margin-bottom:10px;cursor:pointer;font-size:15px;color:var(--ink);
+    transition:border-color .12s,background .12s;}
+  .opt:hover:not(.locked){border-color:var(--blue);background:var(--opthover);}
+  .opt .key{flex:none;width:25px;height:25px;border-radius:50%;
+    background:var(--light);color:var(--navy);font-weight:700;font-size:13px;
+    display:flex;align-items:center;justify-content:center;}
+  .opt.sel{border-color:var(--blue);background:var(--keyfill);}
+  .opt.sel .key{background:var(--blue);color:#fff;}
+  .opt.correct{border-color:var(--green);background:var(--greenbg);}
+  .opt.correct .key{background:var(--green);color:#fff;}
+  .opt.wrong{border-color:var(--red);background:var(--redbg);}
+  .opt.wrong .key{background:var(--red);color:#fff;}
+  .opt.locked{cursor:default;}
+  .mark{margin-left:auto;font-weight:800;font-size:16px;}
+  .explain{border-left:5px solid var(--tipb);background:var(--tip);
+    border-radius:8px;padding:12px 15px;margin-top:6px;font-size:14px;
+    display:none;color:var(--ink);}
+  .explain.show{display:block;}
+  .explain b{color:var(--tipb);}
+  .navrow{display:flex;justify-content:space-between;gap:10px;margin-top:18px;}
+  .scorebig{font-size:54px;font-weight:800;text-align:center;color:var(--navy);line-height:1;}
+  .scoresub{text-align:center;font-size:15px;color:var(--mut);margin-top:6px;}
+  .verdict{text-align:center;font-weight:800;font-size:20px;margin:14px 0;}
+  .pass{color:var(--green);}
+  .fail{color:var(--red);}
+  .ring{width:160px;height:160px;margin:6px auto 4px;position:relative;}
+  .ring svg{transform:rotate(-90deg);}
+  .ring .ctr{position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;}
+  .review h3{margin:18px 0 8px;color:var(--navy);font-size:16px;}
+  .rv{border:1px solid var(--optborder);border-radius:10px;padding:12px 14px;margin-bottom:9px;font-size:14px;}
+  .rv .rvq{font-weight:600;margin-bottom:6px;}
+  .rv .rvline{font-size:13px;margin:2px 0;}
+  .rv .ok{color:var(--green);font-weight:600;}
+  .rv .no{color:var(--red);font-weight:600;}
+  .rv .rvtag{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;}
+  .hide{display:none;}
+  .foot{text-align:center;font-size:12px;color:var(--mut);margin-top:10px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <button id="darkBtn" title="Toggle dark mode">&#9790;</button>
+    <h1>Lean Six Sigma Black Belt — Class 6 Complete MCQ Test</h1>
+    <p>Consolidated practice exam · Theory + Workbook Exercises · Pareto, Hypothesis Testing, Decision Tree</p>
+  </header>
+
+  <div class="panel" id="startScreen">
+    <div class="controls">
+      <div class="ctl-group">
+        <h3>Feedback mode</h3>
+        <div class="seg" id="modeSeg">
+          <button data-mode="instant" class="on">Instant feedback</button>
+          <button data-mode="exam">Exam mode</button>
+        </div>
+        <div class="modehint" id="modeHint">
+          Instant: each answer is marked correct/wrong right away, with an explanation.
+        </div>
+      </div>
+      <div class="ctl-group">
+        <h3>Question order</h3>
+        <div class="seg" id="shufSeg">
+          <button data-shuf="yes" class="on">Shuffle</button>
+          <button data-shuf="no">In guide order</button>
+        </div>
+        <div class="modehint">Shuffle randomises questions and options each attempt.</div>
+      </div>
+    </div>
+    <div class="startrow">
+      <button class="btn btn-primary" id="startBtn">Start Test &nbsp;&rarr;</button>
+      <div class="modehint" id="qCount" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <div class="panel hide" id="quizScreen">
+    <div class="topbar">
+      <span>Question <b id="qNow">1</b> / <b id="qTot">0</b></span>
+      <span id="modeBadge"></span>
+      <span><span id="scoreLbl">Score:</span> <b id="scoreNow">0</b></span>
+    </div>
+    <div class="pbar"><div class="pfill" id="pfill"></div></div>
+    <div class="qtag" id="qTag">Topic</div>
+    <div class="qtext" id="qText">…</div>
+    <div id="optBox"></div>
+    <div class="explain" id="explainBox"></div>
+    <div class="navrow">
+      <button class="btn btn-ghost" id="prevBtn">&larr; Previous</button>
+      <button class="btn btn-primary" id="nextBtn">Next &rarr;</button>
+    </div>
+  </div>
+
+  <div class="panel hide" id="resultScreen">
+    <div class="ring" id="ring"></div>
+    <div class="scorebig" id="rScore">0%</div>
+    <div class="scoresub" id="rSub">0 of 0 correct</div>
+    <div class="verdict" id="rVerdict"></div>
+    <div style="text-align:center;">
+      <button class="btn btn-primary" id="retryBtn">Take Test Again</button>
+      <button class="btn btn-ghost" id="reviewBtn">Show / Hide Review</button>
+    </div>
+    <div class="review hide" id="reviewBox"></div>
+  </div>
+
+  <div class="foot">Consolidated Class 6: Analyze Phase (Process Door + Data Door, Pareto, Hypothesis Testing) · KPMG LSS Black Belt programme</div>
+</div>
+
+<script>
+const BANK = [
+ // ============== Analyze Phase Overview ==============
+ {topic:"Analyze — Objective",
+  q:"The primary objective of the Analyze phase is to:",
+  options:["Define the project charter","Calculate the baseline sigma level","VALIDATE the root causes of the Y","Implement the solution"],
+  correct:2,
+  explain:"Analyze is about VALIDATING (not just identifying) root causes — the Xs that drive the Y."},
+ {topic:"Analyze — Y=f(X)",
+  q:"In Y = f(X), what does Analyze focus on?",
+  options:["The Y (output)","The Xs (input factors / root causes)","The customer specification","The defect rate"],
+  correct:1,
+  explain:"Measure quantifies the Y; Analyze identifies and validates the Xs that drive it."},
+ {topic:"Analyze — Two approaches",
+  q:"Analyze splits into which two complementary approaches?",
+  options:["Quantitative and qualitative","Process-Door and Data-Door","Define and Measure","Internal and external"],
+  correct:1,
+  explain:"Process-Door critiques the process map; Data-Door collects and analyses data on candidate Xs."},
+
+ // ============== Process Door ==============
+ {topic:"Process Door — Decision boxes",
+  q:"When critically analysing a process map, a decision box is justified ONLY when:",
+  options:["You want to slow the process down","An activity undergoes an irreversible state change OR before a customer/regulator hand-off","The team is large","It looks complex"],
+  correct:1,
+  explain:"Decision boxes are only justified before irreversible state changes or before external/regulatory hand-offs. Everything else is waste."},
+ {topic:"Process Door — Effectiveness vs Efficiency",
+  q:"In challenging a decision box, 'effectiveness' asks:",
+  options:["Am I doing it the right way (the mechanism)","Am I doing the right thing (is the box in the right place)","Is it fast enough","Is it cheap enough"],
+  correct:1,
+  explain:"Effectiveness = doing the right thing (correct placement). Efficiency = doing it the right way (correct mechanism)."},
+ {topic:"Process Door — Repair vs Replace",
+  q:"Rule of thumb: if the cost of repair is what fraction of replacement cost, replace instead:",
+  options:["10% or more","30% or more","70% or more","100% or more"],
+  correct:2,
+  explain:"If repair cost ≥ 70% of replacement, replace. Repaired items have higher early-life failure probability."},
+ {topic:"Process Door — Sequential vs Parallel",
+  q:"To increase process velocity (per Lean), convert what?",
+  options:["Parallel activities into sequential","Sequential activities into parallel","All activities into manual","All activities into automated"],
+  correct:1,
+  explain:"Sequential activities stack lead time; parallel activities don't. Pre-assembled kits are a classic example."},
+ {topic:"Process Door — Central repositories",
+  q:"Every central repository in a process must have:",
+  options:["A backup tape","An independent audit system to update and upgrade it","A web interface","A printable version"],
+  correct:1,
+  explain:"Repositories rot quietly. An independent audit must keep them updated and upgraded."},
+ {topic:"Process Door — Four rules",
+  q:"Which of these is NOT one of the four Process-Door rules?",
+  options:["Challenge every decision box","Convert sequential to parallel","Audit central repositories","Always automate every step"],
+  correct:3,
+  explain:"The four rules are: challenge decision boxes, replace over repair, sequential→parallel, audit repositories. Blanket automation is not one of them."},
+
+ // ============== Brainstorming ==============
+ {topic:"Brainstorming — Size",
+  q:"The recommended team size for a brainstorming session is:",
+  options:["2–3","4–6","8–10","15–20"],
+  correct:2,
+  explain:"8–10 people, cross-functional. Bigger groups lose individual airtime."},
+ {topic:"Brainstorming — Agenda",
+  q:"The agenda for a brainstorming session should be sent:",
+  options:["On the morning of the meeting","1–2 days before","An hour before","After the meeting"],
+  correct:1,
+  explain:"Send the agenda 1–2 days ahead so participants come prepared with thoughts and triggers."},
+ {topic:"Brainstorming — Structure",
+  q:"In structured brainstorming, who is allowed to speak?",
+  options:["Anyone, anytime","Only the person holding the token, in rotation","Only the facilitator","Only managers"],
+  correct:1,
+  explain:"Token-based / structured brainstorming — only the token holder speaks; rotate to give everyone a turn."},
+ {topic:"Brainstorming — Goal",
+  q:"In the idea-generation phase of brainstorming, the goal is:",
+  options:["Quality of ideas","Quantity of ideas","Consensus","Voting on solutions"],
+  correct:1,
+  explain:"Aim for QUANTITY first. Idea harvestation (filtering) comes after the generation phase."},
+ {topic:"Brainstorming — Time",
+  q:"A typical brainstorming session runs for:",
+  options:["5 minutes","About 30–45 minutes, ~3 min per person","2–3 hours","A full day"],
+  correct:1,
+  explain:"With 8–10 people × ~3 min each, the session runs 30–45 minutes total."},
+
+ // ============== Fishbone / Grouping ==============
+ {topic:"Fishbone — Other names",
+  q:"The fishbone diagram is also known as:",
+  options:["Pareto diagram","Cause-and-effect diagram (Ishikawa)","Affinity diagram","SIPOC"],
+  correct:1,
+  explain:"Also called the cause-and-effect diagram or Ishikawa diagram (after Kaoru Ishikawa)."},
+ {topic:"Fishbone — 6Ms",
+  q:"The 6 standard categories used in a fishbone diagram are:",
+  options:["Money, Markets, Marketing, Management, Materials, Methods","Man, Machine, Material, Method, Measurement, Mother Nature","Mean, Median, Mode, Min, Max, Manual","Magnitude, Manner, Material, Method, Machine, Money"],
+  correct:1,
+  explain:"The 6Ms: Man, Machine, Material, Method, Measurement, Mother Nature (environment)."},
+ {topic:"Fishbone — Head",
+  q:"The 'head' (right side) of a fishbone diagram contains:",
+  options:["The team members","The problem statement (the effect)","The solutions","The customer"],
+  correct:1,
+  explain:"The head carries the effect / problem statement; the bones carry candidate causes by category."},
+ {topic:"Affinity diagram — Use",
+  q:"An affinity diagram is used when:",
+  options:["The 6M categories don\'t naturally fit the causes","You need to compute a sigma level","The data is continuous","There are exactly 6 causes"],
+  correct:0,
+  explain:"Affinity is a free-form grouping — useful for services or knowledge work where 6Ms don\'t apply."},
+ {topic:"Control-Impact Matrix",
+  q:"In a Control-Impact Matrix, which quadrant is the project's sweet spot?",
+  options:["Low control + Low impact","Low control + High impact","High control + Low impact","High control + High impact"],
+  correct:3,
+  explain:"High control AND high impact — the team can act on it, and the result matters."},
+ {topic:"Control-Impact Matrix — Escalate",
+  q:"In a Control-Impact Matrix, which quadrant should be escalated to top management?",
+  options:["High control + High impact","Low control + High impact","Low control + Low impact","High control + Low impact"],
+  correct:1,
+  explain:"Low control but High impact — the team can't act, but the issue matters; top management must own it."},
+
+ // ============== Cause classification ==============
+ {topic:"Cause classification",
+  q:"After grouping, candidate causes are classified into three buckets:",
+  options:["Easy / Medium / Hard","Non-controllable / Direct improvement / Controllable","Old / New / Recurring","Cheap / Expensive / Free"],
+  correct:1,
+  explain:"Non-controllable (escalate), Direct improvement (just do it), Controllable (validate with data)."},
+ {topic:"Cause classification — Healthy split",
+  q:"In a healthy brainstorm, what is the typical share of CONTROLLABLE causes?",
+  options:["~5%","~25%","~50%","~70%"],
+  correct:3,
+  explain:"Healthy split: ~5% non-controllable, ~20–25% direct improvement, ~70% controllable. If much less than 70% controllable, re-run the brainstorm."},
+ {topic:"Controllable sub-types",
+  q:"Controllable causes split into three sub-types matched to three tools. Match them correctly:",
+  options:["Event → Hypothesis testing; Theory → Regression; Parameter → Pareto","Event → Pareto+5Whys; Theory → Hypothesis testing; Parameter → Regression","Event → Regression; Theory → Pareto; Parameter → Hypothesis testing","All three use ANOVA"],
+  correct:1,
+  explain:"Event-based → Pareto + 5 Whys. Theory-based → Hypothesis testing. Parameter-based → Correlation & regression."},
+ {topic:"Non-controllable",
+  q:"A non-controllable cause should be:",
+  options:["Ignored","Escalated to top management for ownership","Treated with a Pareto chart","Validated with a hypothesis test"],
+  correct:1,
+  explain:"Non-controllable causes are beyond the team's authority — escalate to top management."},
+ {topic:"Direct improvement",
+  q:"A 'direct improvement' cause is one where:",
+  options:["You need a hypothesis test to validate it","The cause and the fix are obvious and need no further analysis","It\'s impossible to fix","It only happens at night"],
+  correct:1,
+  explain:"Direct improvements (lack of equipment, training, tooling) need no statistical validation — just go and do it."},
+
+ // ============== Pareto ==============
+ {topic:"Pareto — Origin",
+  q:"The Pareto principle was originally observed by:",
+  options:["Joseph Juran","W. Edwards Deming","Vilfredo Pareto (Italian economist)","Kaoru Ishikawa"],
+  correct:2,
+  explain:"Vilfredo Pareto, an Italian economist, observed that 80% of wealth belonged to 20% of the population."},
+ {topic:"Pareto — Quality application",
+  q:"Who applied the Pareto principle to quality control?",
+  options:["Pareto himself","Walter Shewhart","Dr Joseph Juran","Edwards Deming"],
+  correct:2,
+  explain:"Joseph Juran applied the Pareto principle to defects — 20% of causes drive 80% of problems."},
+ {topic:"Pareto — Chart structure",
+  q:"A Pareto chart is:",
+  options:["A pie chart","A sorted histogram with a cumulative-percentage line on top","A scatter plot","A control chart"],
+  correct:1,
+  explain:"Pareto = sorted descending histogram with a cumulative-% line; the line shows where the vital few end."},
+ {topic:"Pareto — Vital few",
+  q:"The Pareto principle is often summarised as:",
+  options:["All causes are equal","Vital few from trivial many — about 80% of effects from 20% of causes","Defects are random","Quality is free"],
+  correct:1,
+  explain:"Vital few from trivial many. The exact ratio varies (80/20, 70/30, 65/35) but the idea is universal."},
+ {topic:"Pareto — Weighting",
+  q:"When defect costs vary widely (rare but expensive vs common but cheap), Pareto should be done on:",
+  options:["Count only","Cost × count","Cost only","Random order"],
+  correct:1,
+  explain:"Multiply count by per-defect cost. A high-cost rare defect may outrank a high-count cheap one."},
+ {topic:"Pareto — Minitab path",
+  q:"In Minitab, the Pareto chart is found at:",
+  options:["Stat → Basic Statistics → Pareto","Stat → Quality Tools → Pareto Chart","Graph → Histogram","Stat → ANOVA → Pareto"],
+  correct:1,
+  explain:"Stat → Quality Tools → Pareto Chart."},
+ {topic:"Pareto — Follow-up",
+  q:"A Pareto chart should always be followed by:",
+  options:["A second Pareto","A hypothesis test","A 5 Whys analysis","A control chart"],
+  correct:2,
+  explain:"Pareto identifies the vital-few CAUSES; 5 Whys gets to the actual ROOT of each cause."},
+
+ // ============== 5 Whys ==============
+ {topic:"5 Whys — Max depth",
+  q:"How many times should you typically ask 'why?' in the 5 Whys?",
+  options:["Twice","Maximum 5 (often 3–4 is enough)","Always exactly 10","Until you find someone to blame"],
+  correct:1,
+  explain:"5 is the max; usually the root cause emerges by the 3rd or 4th why."},
+ {topic:"5 Whys — Symptom vs cause",
+  q:"In 5 Whys, fever is a:",
+  options:["Cause","Symptom — the underlying infection is the cause","Treatment","Outcome"],
+  correct:1,
+  explain:"5 Whys distinguishes symptom (observable effect) from cause (the underlying driver)."},
+
+ // ============== Hypothesis testing — concept ==============
+ {topic:"Hypothesis testing — Purpose",
+  q:"A hypothesis test is run to:",
+  options:["Generate ideas","Validate whether an observed difference is actual or due to chance","Estimate cost","Set a target"],
+  correct:1,
+  explain:"It validates whether the observed difference between groups/values is real or just random sampling noise."},
+ {topic:"Hypothesis testing — Steps",
+  q:"How many steps are there in a hypothesis test?",
+  options:["3","4","5","7"],
+  correct:2,
+  explain:"5 steps: draft H₀/Hₐ → set α → collect data → select test → draw inference (p-value)."},
+
+ // ============== Null vs Alternate ==============
+ {topic:"Null hypothesis",
+  q:"The null hypothesis (H₀) represents:",
+  options:["The challenger's claim","The status quo — things have not changed","The customer's specification","The worst-case scenario"],
+  correct:1,
+  explain:"H₀ = status quo; condition of equality (=, ≤, ≥). Things have not changed."},
+ {topic:"Alternate hypothesis",
+  q:"The alternate hypothesis (Hₐ) represents:",
+  options:["The status quo","The challenger's claim — something has changed","The mean","The variance"],
+  correct:1,
+  explain:"Hₐ = researcher's challenge; never equality (>, <, ≠)."},
+ {topic:"Null symbols",
+  q:"Which of these symbols can appear in a null hypothesis?",
+  options:[">, <, ≠","=, ≤, ≥","Only =","Only ≠"],
+  correct:1,
+  explain:"H₀ always carries equality — =, ≤, or ≥."},
+ {topic:"Alternate symbols",
+  q:"Which symbol cannot appear in an alternate hypothesis?",
+  options:[">","<","≠","="],
+  correct:3,
+  explain:"Hₐ never carries equality. It uses >, <, or ≠."},
+ {topic:"Order convention",
+  q:"By convention, when writing both hypotheses, you write:",
+  options:["Hₐ first, then H₀","H₀ first, then Hₐ","Either order","Only Hₐ"],
+  correct:1,
+  explain:"Convention is H₀ first, Hₐ second."},
+ {topic:"Drafting — practical hook",
+  q:"Best way to identify the alternate hypothesis in a question:",
+  options:["Pick whatever sounds simpler","Look for words like 'believes', 'suspects', 'no longer', 'better than' — that is the challenger","It\'s always the second sentence","Pick the longer sentence"],
+  correct:1,
+  explain:"The alternate is whatever the challenger / researcher is claiming. Read for words like believes, doubts, no longer, better, different."},
+ {topic:"Drafting example",
+  q:"Doctor: 'teens sleep no longer than 10 hours.' Researcher believes teens sleep longer. What are H₀ and Hₐ?",
+  options:["H₀: sleep > 10; Hₐ: sleep ≤ 10","H₀: sleep ≤ 10; Hₐ: sleep > 10","H₀: sleep = 10; Hₐ: sleep < 10","H₀: sleep < 10; Hₐ: sleep = 10"],
+  correct:1,
+  explain:"Doctor's claim (no longer than 10) → null with equality ≤ 10. Researcher's challenge (longer) → alternate > 10."},
+ {topic:"Drafting example 2",
+  q:"For 'a straw machine NO LONGER makes 5 mm straws', what are H₀ and Hₐ?",
+  options:["H₀: d ≠ 5; Hₐ: d = 5","H₀: d = 5; Hₐ: d ≠ 5","H₀: d > 5; Hₐ: d < 5","Cannot tell"],
+  correct:1,
+  explain:"Status quo = diameter is 5 → H₀: d = 5. Challenge = no longer 5 → Hₐ: d ≠ 5."},
+
+ // ============== Level of significance ==============
+ {topic:"Level of significance — Default",
+  q:"The default level of significance (α) used in industry is:",
+  options:["0.01","0.05","0.10","0.50"],
+  correct:1,
+  explain:"Default α = 0.05 (95% confidence). Use this unless told otherwise."},
+ {topic:"Level of significance — Formula",
+  q:"Level of significance (α) is:",
+  options:["The mean of the sample","Confidence level × 100","1 − confidence level","The p-value"],
+  correct:2,
+  explain:"α = 1 − confidence. 95% confidence → α = 0.05; 99% confidence → α = 0.01."},
+ {topic:"Level of significance — High stakes",
+  q:"In pharmaceutical / aeronautical industries, the level of significance is typically:",
+  options:["0.50","0.10","0.05","0.01 (99% confidence)"],
+  correct:3,
+  explain:"High-stakes industries use 99% confidence (α = 0.01) — tighter than the 0.05 default."},
+ {topic:"Level of significance — Zero",
+  q:"An α of exactly 0 is achievable only when:",
+  options:["The data is perfect","The sample equals the entire population","The variance is zero","Never"],
+  correct:1,
+  explain:"α = 0 only when sample = population — at which point you no longer need inference."},
+
+ // ============== p-value ==============
+ {topic:"p-value — Definition",
+  q:"The p-value is:",
+  options:["The probability of the alternate being false","The probability of the null being true given the data","The standard deviation","The sample size"],
+  correct:1,
+  explain:"p-value = probability of H₀ being true given the observed data."},
+ {topic:"p-value — Mantra",
+  q:"The trainer's mantra for the p-value decision rule is:",
+  options:["P low, null fly","P low, null go; P high, null fly","P always, null never","P × null = data"],
+  correct:1,
+  explain:"P low, null go (reject H₀); P high, null fly (fail to reject H₀)."},
+ {topic:"p-value — Decision",
+  q:"If p = 0.001, what is your decision at α = 0.05?",
+  options:["Accept H₀","Fail to reject H₀","Reject H₀ and go with the alternate","No conclusion possible"],
+  correct:2,
+  explain:"p < α → reject H₀. 0.001 is far below 0.05, so the alternate is supported."},
+ {topic:"p-value — Decision (high)",
+  q:"If p = 0.30, what is your decision at α = 0.05?",
+  options:["Reject H₀","Fail to reject H₀","Accept the alternate","Cannot test"],
+  correct:1,
+  explain:"p > α → fail to reject H₀. The challenger's claim is not supported by the data."},
+ {topic:"Why 'fail to reject'",
+  q:"Why do we say 'fail to reject' the null rather than 'accept' it?",
+  options:["It\'s shorter","Courtroom logic — we can\'t prove the null is true, only that there\'s insufficient evidence to overturn it","No reason; either phrase works","Statisticians like long phrases"],
+  correct:1,
+  explain:"Just like in court — innocent until proven guilty. You never PROVE the null; you only fail to overturn it."},
+ {topic:"Confidence interval interpretation",
+  q:"In a one-sample test, if the hypothesised value falls OUTSIDE the confidence interval:",
+  options:["Fail to reject H₀","Reject H₀ — there is a significant difference","Add more samples","The CI is wrong"],
+  correct:1,
+  explain:"If the hypothesised mean is outside the CI, the data is inconsistent with H₀ → reject H₀."},
+ {topic:"ANOVA confidence intervals",
+  q:"In an ANOVA confidence-interval plot, two groups whose CIs OVERLAP indicate:",
+  options:["Significant difference between them","No significant difference between them","Sample sizes are unequal","Both groups are non-normal"],
+  correct:1,
+  explain:"Overlapping CIs → no significant difference between those two groups. Non-overlap → significant difference."},
+
+ // ============== Errors ==============
+ {topic:"Type 1 error",
+  q:"A Type 1 error occurs when you:",
+  options:["Reject H₀ when it is actually TRUE","Accept H₀ when it is actually FALSE","Use the wrong test","Have too few samples"],
+  correct:0,
+  explain:"Type 1 = reject H₀ when it is true. Producer's risk — rejecting good product."},
+ {topic:"Type 2 error",
+  q:"A Type 2 error occurs when you:",
+  options:["Reject H₀ when it is true","Accept H₀ when it is actually FALSE","Compute the p-value incorrectly","Confuse mean and median"],
+  correct:1,
+  explain:"Type 2 = accept H₀ when it is false. Consumer's risk — accepting bad product."},
+ {topic:"Producer\'s vs Consumer\'s risk",
+  q:"Type 1 error is also called:",
+  options:["Consumer\'s risk","Producer\'s risk","Sample risk","System risk"],
+  correct:1,
+  explain:"Type 1 = α = producer\'s risk (good products wrongly rejected). Type 2 = β = consumer\'s risk (bad products wrongly accepted)."},
+ {topic:"Controlling α",
+  q:"You directly control which error rate?",
+  options:["Type 2 (β)","Type 1 (α) — by setting the significance level","Neither","Both equally"],
+  correct:1,
+  explain:"You set α directly. β is harder to control and depends on effect size and sample size."},
+
+ // ============== Decision tree — continuous normal ==============
+ {topic:"Test selection — 1 dataset n<30",
+  q:"Comparing the mean of one normal dataset (n=15) to a specific value — which test?",
+  options:["One-Sample Z","One-Sample t","Two-Sample t","One-Way ANOVA"],
+  correct:1,
+  explain:"Continuous + normal + 1 vs value + n < 30 → One-Sample t-test."},
+ {topic:"Test selection — 1 dataset n>30",
+  q:"Comparing the mean of one normal dataset (n=200) to a specific value — which test?",
+  options:["One-Sample t","One-Sample Z","Paired t","Chi-Square"],
+  correct:1,
+  explain:"Continuous + normal + 1 vs value + n ≥ 30 → One-Sample Z-test (especially if σ is known)."},
+ {topic:"Test selection — 2 independent",
+  q:"Comparing means of two INDEPENDENT normal datasets (Shift A vs Shift B):",
+  options:["Paired t","Two-Sample t","One-Way ANOVA","Chi-Square"],
+  correct:1,
+  explain:"Two independent groups → Two-Sample t-test."},
+ {topic:"Test selection — 2 dependent",
+  q:"Comparing means of two DEPENDENT normal datasets (same person before/after):",
+  options:["Two-Sample t","Paired t","One-Sample t","ANOVA"],
+  correct:1,
+  explain:"Two measurements on the SAME subject → Paired t-test."},
+ {topic:"Test selection — Trap",
+  q:"Hospital A vs Hospital B discharge times (different patients) — which test?",
+  options:["Paired t — feels like 'comparison'","Two-Sample t — different subjects","Chi-Square","One-Sample t"],
+  correct:1,
+  explain:"Hospital A patients ≠ Hospital B patients, so the data is INDEPENDENT — Two-Sample t, NOT paired."},
+ {topic:"Test selection — Bike example",
+  q:"Mileage of one bike before vs after servicing — which test?",
+  options:["Two-Sample t","Paired t — same bike, before vs after","ANOVA","Chi-Square"],
+  correct:1,
+  explain:"Same subject (the bike) measured before and after → Paired t-test."},
+ {topic:"Test selection — ANOVA",
+  q:"Comparing the means of 4 normal blends:",
+  options:["Two-Sample t","Paired t","One-Way ANOVA","One-Proportion"],
+  correct:2,
+  explain:">2 normal groups → One-Way ANOVA."},
+ {topic:"ANOVA hypotheses",
+  q:"In ANOVA, the alternate hypothesis says:",
+  options:["All means are equal","All means are different","At least one mean is different from the others","The means are normal"],
+  correct:2,
+  explain:"H₀: all means equal. Hₐ: at least one differs. ANOVA doesn\'t tell you WHICH one — read the CI plot."},
+
+ // ============== Decision tree — non-parametric ==============
+ {topic:"Non-parametric — Concept",
+  q:"Non-parametric tests are used when the data is:",
+  options:["Continuous and normal","Discrete only","Continuous but NOT normal (and cannot be transformed)","Sample size > 30"],
+  correct:2,
+  explain:"Non-parametric is the fallback for non-normal continuous data — tests the MEDIAN instead of the mean."},
+ {topic:"Non-parametric — 1 dataset",
+  q:"Non-normal data, comparing the median of 1 dataset to a specific value:",
+  options:["One-Sample t","One-Sample Sign Test","Mann-Whitney","Mood\'s Median"],
+  correct:1,
+  explain:"Non-parametric, 1 dataset vs value → One-Sample Sign Test."},
+ {topic:"Non-parametric — 2 datasets",
+  q:"Non-normal data, comparing medians of 2 independent datasets:",
+  options:["Two-Sample t","Mann-Whitney","Paired t","Chi-Square"],
+  correct:1,
+  explain:"Non-parametric, 2 datasets → Mann-Whitney test."},
+ {topic:"Non-parametric — >2 datasets",
+  q:"Non-normal data, comparing medians of more than 2 datasets:",
+  options:["One-Way ANOVA","Mood\'s Median Test (or Kruskal-Wallis)","Chi-Square","Two-Sample t"],
+  correct:1,
+  explain:"Non-parametric, >2 datasets → Mood\'s Median Test (Kruskal-Wallis is the alternative)."},
+ {topic:"Parametric vs Non-parametric",
+  q:"Parametric tests are tests of ____; non-parametric tests are tests of ____:",
+  options:["Mode; range","Mean; median","Min; max","Variance; SD"],
+  correct:1,
+  explain:"Parametric = test of MEAN; non-parametric = test of MEDIAN."},
+
+ // ============== Decision tree — discrete ==============
+ {topic:"Discrete — 1 proportion",
+  q:"Comparing one proportion to a specific value (e.g., is response rate different from 6.5%?):",
+  options:["One-Sample t","One-Proportion Test","Chi-Square","One-Way ANOVA"],
+  correct:1,
+  explain:"Discrete + 1 proportion vs value → One-Proportion test."},
+ {topic:"Discrete — 2 proportions",
+  q:"Comparing two proportions (men vs women employed):",
+  options:["Two-Sample t","Two-Proportion Test","Chi-Square","Mann-Whitney"],
+  correct:1,
+  explain:"Two proportions → Two-Proportion test."},
+ {topic:"Discrete — Association",
+  q:"Testing association between two categorical variables (gender × hiring decision):",
+  options:["Two-Proportion","Chi-Square Test for Association","ANOVA","Mood\'s Median"],
+  correct:1,
+  explain:"Association between two categorical variables → Chi-Square test for association (contingency table)."},
+ {topic:"Discrete — Trap",
+  q:"You have 4 categorical viewing patterns × 4 nationalities — is there association? Which test?",
+  options:["ANOVA","Chi-Square test for association","Two-Sample t","One-Proportion"],
+  correct:1,
+  explain:"Two categorical variables, looking for association → Chi-Square test."},
+
+ // ============== Exercises ==============
+ {topic:"Exercise — Pareto 1",
+  q:"In the Pareto 1 application-failures dataset (Causes: Spelling=198, ALT=176, Browser=119, Image=54, Script=39), the vital few are likely:",
+  options:["Image and Script","Spelling, ALT Tags, Browser Compatibility (top 3)","Only Spelling Errors","All five equally"],
+  correct:1,
+  explain:"The top 3 causes account for the bulk of failures — they are the vital few; focus there."},
+ {topic:"Exercise — Eg 1 energy",
+  q:"Energy expenditure n=15, comparing to $1080 (testing whether it has INCREASED). What test?",
+  options:["Two-Sample t","One-Sample Z","One-Sample t (alternative: greater than)","ANOVA"],
+  correct:2,
+  explain:"Continuous + normal + 1 dataset vs $1080 + n=15 (<30) → One-Sample t-test; one-sided 'greater than'."},
+ {topic:"Exercise — Eg 1 result",
+  q:"The Eg 1 energy expenditure returns a p-value near 0.001. What is the conclusion?",
+  options:["Fail to reject H₀ — no change","Reject H₀ — mean expenditure HAS increased above 1080","Cannot tell","The sample is too small"],
+  correct:1,
+  explain:"p < 0.05 (very low) → reject H₀ → mean expenditure has statistically increased."},
+ {topic:"Exercise — Eg 2 delivery",
+  q:"Mode A: 6 days, σ=2. Mode B is sampled n=36 — which test?",
+  options:["One-Sample t","One-Sample Z (n ≥ 30, σ known)","Two-Sample t","Paired t"],
+  correct:1,
+  explain:"n ≥ 30 AND population σ is known → One-Sample Z-test, alternative 'less than'."},
+ {topic:"Exercise — Eg 3 hospitals",
+  q:"Hospital A (one set of patients) vs Hospital B (different patients) — which test?",
+  options:["Paired t","Two-Sample t","Chi-Square","ANOVA"],
+  correct:1,
+  explain:"Different patient pools → INDEPENDENT samples → Two-Sample t-test."},
+ {topic:"Exercise — Eg 4 blends",
+  q:"Hardness of 4 blends — which test?",
+  options:["Two-Sample t","Paired t","One-Way ANOVA","Mood\'s Median"],
+  correct:2,
+  explain:"4 groups, continuous, assume normal → One-Way ANOVA."},
+ {topic:"Exercise — Eg 4 interpretation",
+  q:"In Eg 4, ANOVA gives p ≈ 0.04. The interpretation is:",
+  options:["All four blends have the same hardness","At least one blend differs; check the CI plot to identify which","Cannot interpret","The data is not normal"],
+  correct:1,
+  explain:"p < 0.05 → reject H₀ (all equal). At least one differs — the CI overlap plot shows Blend 2 vs Blend 4 don\'t overlap."},
+ {topic:"Exercise — Eg 5 heart rate",
+  q:"15 people\'s heart rate measured before and after a running program — which test?",
+  options:["Two-Sample t","Paired t (same people before and after)","ANOVA","One-Sample t"],
+  correct:1,
+  explain:"Same subjects measured before and after → Paired t-test. The pairing removes person-to-person variability."},
+ {topic:"Exercise — Eg 5 alternate framing",
+  q:"For Eg 5, the alternate Hₐ might be stated as:",
+  options:["μ_before > μ_after (running reduces resting heart rate) OR μ_before ≠ μ_after","All means are equal","Heart rate is constant","Cannot be tested"],
+  correct:0,
+  explain:"Hₐ depends on the researcher\'s claim — either one-sided (reduces) or two-sided (changes)."}
+
+
+];
+
+let mode="instant", shuffle=true;
+let questions=[], idx=0, answers=[], locked=[];
+const $=id=>document.getElementById(id);
+document.getElementById("qCount").textContent=BANK.length+" questions in the bank.";
+
+function applyDark(on){
+  document.body.classList.toggle("dark",on);
+  $("darkBtn").innerHTML = on ? "&#9728;" : "&#9790;";
+  try{ localStorage.setItem("lss_c6full_dark", on?"1":"0"); }catch(e){}
+}
+$("darkBtn").addEventListener("click",()=>{
+  applyDark(!document.body.classList.contains("dark"));
+});
+(function(){
+  let pref=null;
+  try{ pref=localStorage.getItem("lss_c6full_dark"); }catch(e){}
+  if(pref===null && window.matchMedia)
+    pref = window.matchMedia("(prefers-color-scheme: dark)").matches ? "1":"0";
+  applyDark(pref==="1");
+})();
+
+$("modeSeg").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  mode=b.dataset.mode;
+  [...$("modeSeg").children].forEach(x=>x.classList.toggle("on",x===b));
+  $("modeHint").textContent = mode==="instant"
+    ? "Instant: each answer is marked correct/wrong right away, with an explanation."
+    : "Exam mode: answer everything first, then submit to see your score and full review.";
+});
+$("shufSeg").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  shuffle=b.dataset.shuf==="yes";
+  [...$("shufSeg").children].forEach(x=>x.classList.toggle("on",x===b));
+});
+
+function shuffleArr(a){
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function buildQuestions(){
+  let src=BANK.map((q,i)=>({...q,_orig:i}));
+  if(shuffle) shuffleArr(src);
+  questions=src.map(q=>{
+    let opts=q.options.map((t,i)=>({t,correct:i===q.correct}));
+    if(shuffle) shuffleArr(opts);
+    return { topic:q.topic, q:q.q, explain:q.explain,
+      opts:opts.map(o=>o.t), correct:opts.findIndex(o=>o.correct) };
+  });
+  answers=new Array(questions.length).fill(null);
+  locked=new Array(questions.length).fill(false);
+}
+$("startBtn").addEventListener("click",()=>{
+  buildQuestions();
+  idx=0;
+  $("startScreen").classList.add("hide");
+  $("resultScreen").classList.add("hide");
+  $("quizScreen").classList.remove("hide");
+  $("qTot").textContent=questions.length;
+  $("modeBadge").textContent = mode==="instant" ? "Instant feedback" : "Exam mode";
+  render();
+});
+function render(){
+  const Q=questions[idx];
+  $("qNow").textContent=idx+1;
+  $("qTag").textContent=Q.topic;
+  $("qText").textContent=Q.q;
+  $("pfill").style.width=((idx)/questions.length*100)+"%";
+  if(mode==="instant"){
+    $("scoreLbl").textContent="Score:";
+    $("scoreNow").textContent=scoreSoFar();
+  }else{
+    $("scoreLbl").textContent="Answered:";
+    $("scoreNow").textContent=answers.filter(a=>a!==null).length;
+  }
+  const box=$("optBox"); box.innerHTML="";
+  const KEYS=["A","B","C","D","E"];
+  const showFeedback = mode==="instant" && locked[idx];
+  Q.opts.forEach((txt,i)=>{
+    const el=document.createElement("button");
+    el.className="opt";
+    el.innerHTML='<span class="key">'+KEYS[i]+'</span><span>'+txt+'</span>';
+    if(answers[idx]===i) el.classList.add("sel");
+    if(showFeedback){
+      el.classList.add("locked");
+      if(i===Q.correct){el.classList.remove("sel");el.classList.add("correct");
+        el.innerHTML+='<span class="mark">&#10003;</span>';}
+      else if(answers[idx]===i){el.classList.remove("sel");el.classList.add("wrong");
+        el.innerHTML+='<span class="mark">&#10007;</span>';}
+    }else{
+      el.addEventListener("click",()=>choose(i));
+    }
+    box.appendChild(el);
+  });
+  const ex=$("explainBox");
+  if(showFeedback){
+    const right=answers[idx]===Q.correct;
+    ex.className="explain show";
+    ex.innerHTML='<b>'+(right?"Correct.":"Not quite.")+'</b> '+Q.explain;
+  }else{
+    ex.className="explain"; ex.innerHTML="";
+  }
+  $("prevBtn").disabled = idx===0;
+  const last = idx===questions.length-1;
+  $("nextBtn").innerHTML = last ? "Finish &amp; See Score" : "Next →";
+}
+function choose(i){
+  answers[idx]=i;
+  if(mode==="instant") locked[idx]=true;
+  render();
+}
+function scoreSoFar(){
+  let s=0;
+  questions.forEach((Q,i)=>{ if(answers[i]===Q.correct) s++; });
+  return s;
+}
+$("prevBtn").addEventListener("click",()=>{ if(idx>0){idx--;render();} });
+$("nextBtn").addEventListener("click",()=>{
+  if(idx<questions.length-1){ idx++; render(); }
+  else finish();
+});
+function finish(){
+  const total=questions.length;
+  const score=scoreSoFar();
+  const pct=Math.round(score/total*100);
+  $("quizScreen").classList.add("hide");
+  $("resultScreen").classList.remove("hide");
+  $("rScore").textContent=pct+"%";
+  $("rSub").textContent=score+" of "+total+" correct";
+  const pass=pct>=70;
+  $("rVerdict").textContent = pass ? "PASS — 70% threshold met ✓"
+                                   : "Below the 70% pass mark — review and retry";
+  $("rVerdict").className = "verdict "+(pass?"pass":"fail");
+  drawRing(pct,pass);
+  buildReview();
+  $("reviewBox").classList.add("hide");
+}
+function drawRing(pct,pass){
+  const r=70, c=2*Math.PI*r;
+  const col=pass?getCss("--green"):getCss("--red");
+  const track=getCss("--light");
+  const off=c*(1-pct/100);
+  $("ring").innerHTML=
+    '<svg width="160" height="160">'+
+    '<circle cx="80" cy="80" r="'+r+'" fill="none" stroke="'+track+'" stroke-width="16"/>'+
+    '<circle cx="80" cy="80" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="16" '+
+    'stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+off+'"/>'+
+    '</svg><div class="ctr"><div style="font-size:30px;font-weight:800;color:'+col+'">'+pct+'%</div>'+
+    '<div style="font-size:12px;color:var(--mut)">score</div></div>';
+}
+function getCss(v){
+  return getComputedStyle(document.body).getPropertyValue(v).trim()||"#888";
+}
+function buildReview(){
+  const KEYS=["A","B","C","D","E"];
+  let html='<h3>Full review — every question</h3>';
+  questions.forEach((Q,i)=>{
+    const ua=answers[i];
+    const right=ua===Q.correct;
+    html+='<div class="rv">';
+    html+='<div class="rvtag">'+(i+1)+' &middot; '+Q.topic+'</div>';
+    html+='<div class="rvq">'+Q.q+'</div>';
+    html+='<div class="rvline">Your answer: '+
+      (ua==null?'<span class="no">— not answered —</span>'
+       :(right?'<span class="ok">'+KEYS[ua]+'. '+Q.opts[ua]+' ✓</span>'
+              :'<span class="no">'+KEYS[ua]+'. '+Q.opts[ua]+' ✗</span>'))+'</div>';
+    if(!right)
+      html+='<div class="rvline"><span class="ok">Correct: '+KEYS[Q.correct]+'. '+Q.opts[Q.correct]+'</span></div>';
+    html+='<div class="rvline" style="color:var(--mut);margin-top:4px;">'+Q.explain+'</div>';
+    html+='</div>';
+  });
+  $("reviewBox").innerHTML=html;
+}
+$("reviewBtn").addEventListener("click",()=>{
+  $("reviewBox").classList.toggle("hide");
+});
+$("retryBtn").addEventListener("click",()=>{
+  $("resultScreen").classList.add("hide");
+  $("startScreen").classList.remove("hide");
+});
+</script>
+</body>
+</html>

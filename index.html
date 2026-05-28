@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LSS Black Belt — Study Hub</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --panel: #fff;
+  --border: #e2e8f0;
+  --text: #1e293b;
+  --muted: #64748b;
+  --hover: #f1f5f9;
+  --primary: #1e293b;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08);
+  --F: #f59e0b;
+  --R: #f97316;
+  --D: #3b82f6;
+  --M: #16a34a;
+  --A: #8b5cf6;
+  --I: #ef4444;
+  --C: #0d9488;
+  --special: #6366f1;
+}
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --panel: #1e293b;
+  --border: #334155;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --hover: #334155;
+  --primary: #f1f5f9;
+  --shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; line-height: 1.55; }
+header { background: var(--panel); border-bottom: 1px solid var(--border); padding: 20px 24px; box-shadow: var(--shadow); }
+header .inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+h1 { font-size: 22px; margin: 0 0 4px 0; font-weight: 700; }
+.tagline { color: var(--muted); font-size: 13px; margin: 0; }
+.theme-btn { background: var(--panel); border: 1px solid var(--border); color: var(--text); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.theme-btn:hover { background: var(--hover); }
+main { max-width: 1100px; margin: 0 auto; padding: 28px 24px 60px; }
+.recommended { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; border-radius: 12px; padding: 24px; margin-bottom: 32px; }
+.recommended h2 { margin: 0 0 8px 0; font-size: 18px; }
+.recommended ol { margin: 8px 0 0 0; padding-left: 22px; }
+.recommended li { margin: 4px 0; }
+.recommended a { color: white; text-decoration: underline; }
+.section { margin-bottom: 36px; }
+.section-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--border); }
+.section-head h2 { margin: 0; font-size: 17px; font-weight: 700; }
+.section-head .count { background: var(--hover); color: var(--muted); font-size: 12px; padding: 2px 10px; border-radius: 12px; font-weight: 600; }
+.section-desc { color: var(--muted); font-size: 13px; margin: 0 0 14px 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; text-decoration: none; color: var(--text);
+  display: flex; flex-direction: column; gap: 6px; transition: all 0.15s; box-shadow: var(--shadow); cursor: pointer; }
+.card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); border-color: var(--primary); }
+.card .top { display: flex; align-items: center; gap: 8px; }
+.card .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.card .badge { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px; color: white; }
+.badge-pdf { background: #dc2626; }
+.badge-html { background: #16a34a; }
+.badge-docx { background: #2563eb; }
+.badge-xlsx { background: #059669; }
+.card .title { font-weight: 600; font-size: 14px; line-height: 1.35; margin-top: 2px; }
+.card .desc { font-size: 12px; color: var(--muted); line-height: 1.45; }
+.card .meta { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 11px; color: var(--muted); padding: 12px 16px; background: var(--panel); border-radius: 8px; margin-bottom: 28px; border: 1px solid var(--border); }
+.legend-item { display: flex; align-items: center; gap: 5px; }
+.legend-item .dot { width: 10px; height: 10px; border-radius: 50%; }
+footer { max-width: 1100px; margin: 24px auto 0; padding: 20px 24px; text-align: center; color: var(--muted); font-size: 12px; border-top: 1px solid var(--border); }
+.warning { background: #fef3c7; border: 1px solid #f59e0b; color: #78350f; padding: 12px 16px; border-radius: 8px; margin-bottom: 24px; font-size: 13px; }
+[data-theme="dark"] .warning { background: #422006; border-color: #ca8a04; color: #fde68a; }
+.warning b { font-weight: 700; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <div>
+      <h1>LSS Black Belt — Study Hub</h1>
+      <p class="tagline">All study materials in one place. Click any tile to open.</p>
+    </div>
+    <button class="theme-btn" onclick="toggleTheme()">🌓 Theme</button>
+  </div>
+</header>
+
+<main>
+
+<div class="warning">
+  <b>Note:</b> If you're opening this from a downloaded folder, all files must be kept together in the same folder for the links to work. If you received this as a single HTML file in isolation, ask the sender for the full folder/zip.
+</div>
+
+<div class="recommended">
+  <h2>Recommended order to study</h2>
+  <ol>
+    <li>Open the <a href="./LSS Black Belt — Course Mind Map.html">Course Mind Map</a> first — get the big picture across all 8 classes.</li>
+    <li>Read class-by-class through the <b>Class Notes (PDFs)</b> below — Classes 1 to 8.</li>
+    <li>After each class, take the matching <b>Interactive MCQ Test</b>.</li>
+    <li>Drill weak topics using the <a href="./LSS Black Belt — Master Practice & Exam Platform.html">Master Practice & Exam Platform</a> (712 questions, 15 mock exams).</li>
+    <li>Final reality-check: take the <a href="./Prof Sample Paper — Interactive Test.html">Prof's Sample Paper</a> as a timed dry run.</li>
+  </ol>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><span class="badge badge-html" style="display:inline-block">HTML</span> Interactive — opens in your browser</div>
+  <div class="legend-item"><span class="badge badge-pdf" style="display:inline-block">PDF</span> Document</div>
+  <div class="legend-item"><span class="badge badge-docx" style="display:inline-block">DOCX</span> Word document</div>
+  <div class="legend-item"><span class="badge badge-xlsx" style="display:inline-block">XLSX</span> Excel</div>
+</div>
+
+<!-- BIG-PICTURE TOOLS -->
+<div class="section">
+  <div class="section-head">
+    <h2>Big-Picture Tools</h2>
+    <span class="count">3 items</span>
+  </div>
+  <p class="section-desc">Start here. The mind map shows the whole course visually; the master platform gives you 712 practice questions plus 15 full mock exams.</p>
+  <div class="grid">
+    <a class="card" href="./LSS Black Belt — Course Mind Map.html">
+      <div class="top"><span class="dot" style="background:var(--special)"></span><span class="badge badge-html">HTML</span></div>
+      <div class="title">Course Mind Map</div>
+      <div class="desc">Interactive tree of every topic across all 8 classes — click any node to drill into notes, formulas, and exam tips.</div>
+      <div class="meta">142 nodes · R-D-M-A-I-C structure</div>
+    </a>
+    <a class="card" href="./LSS Black Belt — Master Practice & Exam Platform.html">
+      <div class="top"><span class="dot" style="background:var(--special)"></span><span class="badge badge-html">HTML</span></div>
+      <div class="title">Master Practice & Exam Platform</div>
+      <div class="desc">712 questions tagged by phase + topic. Practice mode (instant feedback) and 15 mock-exam sets of 60 Qs each with 90-min timer.</div>
+      <div class="meta">Wrong-answer log with references</div>
+    </a>
+    <a class="card" href="./LSS Black Belt — Master Chapter-Wise Study Guide.docx">
+      <div class="top"><span class="dot" style="background:var(--special)"></span><span class="badge badge-docx">DOCX</span></div>
+      <div class="title">Master Chapter-Wise Study Guide</div>
+      <div class="desc">Single R-D-M-A-I-C study guide consolidating all 8 classes, with formula cheat sheet, decision trees, and exam tactics.</div>
+      <div class="meta">228 paragraphs · 49 reference tables</div>
+    </a>
+  </div>
+</div>
+
+<!-- CLASS NOTES -->
+<div class="section">
+  <div class="section-head">
+    <h2>Class Notes (PDFs)</h2>
+    <span class="count">8 classes</span>
+  </div>
+  <p class="section-desc">Comprehensive class-by-class notes. Read in order — each builds on the previous.</p>
+  <div class="grid">
+    <a class="card" href="./Class 1 - Study Guide (Introduction to Lean Six Sigma).pdf">
+      <div class="top"><span class="dot" style="background:var(--F)"></span><span class="badge badge-pdf">PDF</span></div>
+      <div class="title">Class 1 — Intro to Lean Six Sigma</div>
+      <div class="desc">Foundations. Quality concepts, Six Sigma history, gurus, team roles, Lean intro, DMAIC overview, 8 wastes.</div>
+      <div class="meta">25 pages</div>
+    </a>
+    <a class="card" href="./Class 2 - Study Guide (Recognize & Define Phases).pdf">
+      <div class="top"><span class="dot" style="background:var(--R)"></span><span class="badge badge-pdf">PDF</span></div>
+      <div class="title">Class 2 — Recognize & Define</div>
+      <div class="desc">BSC, COPQ, VOC, QFD, Affinity, Kano, CTQs, Project Charter begins.</div>
+      <div class="meta">17 pages</div>
+    </a>
+    <a class="card" href="./Class 3 - Study Guide (Define complete & Measure begins).pdf">
+      <div class="top"><span class="dot" style="background:var(--D)"></span><span class="badge badge-pdf">PDF</span></div>
+      <div class="title">Class 3 — Define complete + Measure begins</div>
+      <div class="desc">Project Charter (full), SIPOC, process mapping, data types, sampling.</div>
+      <div class="meta">15 pages</div>
+    </a>
+    <a class="card" href="./Class 4 - Study Guide (Measure phase - Statistics & MSA).pdf">
+      <div class="top"><span class="dot" style="background:var(--M)"></span><span class="badge badge-pdf">PDF</span></div>
+      <div class="title">Class 4 — Measure: Statistics & MSA</div>
+      <div class="desc">Descriptive stats, histograms, normal distribution, Anderson-Darling, box plots, Gauge R&R, AAA.</div>
+      <div class="meta">15 pages</div>
+    </a>
+    <a class="card" href="./Class 5 - Complete Notes (Consolidated).pdf">
+      <div class="top"><span class="dot" style="background:var(--M)"></span><span class="badge badge-pdf">PDF</span></div>
+      <div class="title">Class 5 — Measure complete: Capability & Sigma Level</div>
+      <div class="desc">Stability vs Capability, Cp/Cpk, sigma level, DPMO/DPU/PPM/RTY, Box-Cox & Johnson transformations.</div>
+      <div class="meta">17 pages · consolidated</div>
+    </a>
+    <a class="card" href="./Class 6 - Complete Notes (Consolidated).pdf">
+      <div class="top"><span class="dot" style="background:var(--A)"></span><span class="badge badge-pdf">PDF</span></div>
+      <div class="title">Class 6 — Analyze begins</div>
+      <div class="desc">VSM, fishbone, control-impact matrix, Pareto, 5 Whys, hypothesis testing framework, p-value & Type I/II errors.</div>
+      <div class="meta">20 pages · consolidated</div>
+    </a>
+    <a class="card" href="./Class 7 - Complete Notes (Consolidated).pdf">
+      <div class="top"><span class="dot" style="background:var(--A)"></span><span class="badge badge-pdf">PDF</span></div>
+      <div class="title">Class 7 — Analyze deep dive</div>
+      <div class="desc">Continuous/discrete/non-parametric tests, ANOVA, scatter/correlation, simple & multiple regression, logistic regression.</div>
+      <div class="meta">20 pages · consolidated</div>
+    </a>
+    <a class="card" href="./Class 8 - Complete Notes (Consolidated).pdf">
+      <div class="top"><span class="dot" style="background:var(--I)"></span><span class="badge badge-pdf">PDF</span></div>
+      <div class="title">Class 8 — Improve & Control</div>
+      <div class="desc">DOE 2^k factorial, Jugaad/Design Thinking, solution prioritisation, Kaizen/Kanban/5S/Poka-Yoke, FMEA, SPC, 7 control charts, special-cause rules, closure.</div>
+      <div class="meta">20 pages · consolidated</div>
+    </a>
+  </div>
+</div>
+
+<!-- CLASS MCQ TESTS -->
+<div class="section">
+  <div class="section-head">
+    <h2>Class-by-Class MCQ Tests</h2>
+    <span class="count">8 tests</span>
+  </div>
+  <p class="section-desc">Take after reading the matching class notes. Each test has instant feedback and explanations.</p>
+  <div class="grid">
+    <a class="card" href="./Class 1 - Interactive MCQ Test.html">
+      <div class="top"><span class="dot" style="background:var(--F)"></span><span class="badge badge-html">HTML</span></div>
+      <div class="title">Class 1 MCQ Test</div>
+      <div class="desc">Foundations: quality, history, gurus, team, Lean intro.</div>
+    </a>
+    <a class="card" href="./Class 2 - Interactive MCQ Test.html">
+      <div class="top"><span class="dot" style="background:var(--R)"></span><span class="badge badge-html">HTML</span></div>
+      <div class="title">Class 2 MCQ Test</div>
+      <div class="desc">Recognize phase: BSC, COPQ, VOC, QFD.</div>
+    </a>
+    <a class="card" href="./Class 3 - Interactive MCQ Test.html">
+      <div class="top"><span class="dot" style="background:var(--D)"></span><span class="badge badge-html">HTML</span></div>
+      <div class="title">Class 3 MCQ Test</div>
+      <div class="desc">Define: Charter, SIPOC, process map.</div>
+    </a>
+    <a class="card" href="./Class 4 - Interactive MCQ Test.html">
+      <div class="top"><span class="dot" style="background:var(--M)"></span><span class="badge badge-html">HTML</span></div>
+      <div class="title">Class 4 MCQ Test</div>
+      <div class="desc">Measure: stats, normality, MSA, Gauge R&R, AAA.</div>
+    </a>
+    <a class="card" href="./Class 5 - Complete MCQ Test (Consolidated).html">
+      <div class="top"><span class="dot" style="background:var(--M)"></span><span class="badge badge-html">HTML</span></div>
+      <div class="title">Class 5 MCQ Test (Consolidated)</div>
+      <div class="desc">Capability, Cpk, sigma, DPMO, transformations. 121 questions.</div>
+    </a>
+    <a class="card" href="./Class 6 - Complete MCQ Test (Consolidated).html">
+      <div class="top"><span class="dot" style="background:var(--A)"></span><span class="badge badge-html">HTML</span></div>
+      <div class="title">Class 6 MCQ Test (Consolidated)</div>
+      <div class="desc">Analyze begins: fishbone, Pareto, hypothesis tests. 85 Qs.</div>
+    </a>
+    <a class="card" href="./Class 7 - Complete MCQ Test (Consolidated).html">
+      <div class="top"><span class="dot" style="background:var(--A)"></span><span class="badge badge-html">HTML</span></div>
+      <div class="title">Class 7 MCQ Test (Consolidated)</div>
+      <div class="desc">ANOVA, regression, correlation, logistic. 70 Qs.</div>
+    </a>
+    <a class="card" href="./Class 8 - Complete MCQ Test (Consolidated).html">
+      <div class="top"><span class="dot" style="background:var(--I)"></span><span class="badge badge-html">HTML</span></div>
+      <div class="title">Class 8 MCQ Test (Consolidated)</div>
+      <div class="desc">DOE, FMEA, 5S, Poka-Yoke, control charts. 75 Qs.</div>
+    </a>
+  </div>
+</div>
+
+<!-- EXAM PREP -->
+<div class="section">
+  <div class="section-head">
+    <h2>Final Exam Prep</h2>
+    <span class="count">2 items</span>
+  </div>
+  <p class="section-desc">Do these last, when you're 80%+ on the class tests. Simulates the real exam pace and traps.</p>
+  <div class="grid">
+    <a class="card" href="./LSS Black Belt — Master Practice & Exam Platform.html">
+      <div class="top"><span class="dot" style="background:var(--special)"></span><span class="badge badge-html">HTML</span></div>
+      <div class="title">Master Practice & 15 Mock Exams</div>
+      <div class="desc">15 pre-built 60-question mock papers with a 90-min timer that matches the real exam format. Wrong-answer log shows topic + reference for each miss.</div>
+      <div class="meta">712 questions across all phases</div>
+    </a>
+    <a class="card" href="./Prof Sample Paper — Interactive Test.html">
+      <div class="top"><span class="dot" style="background:var(--special)"></span><span class="badge badge-html">HTML</span></div>
+      <div class="title">Prof's Sample Paper — Interactive</div>
+      <div class="desc">12 questions reconstructed from the KPMG sample paper, with detailed explanations of each trap (paired vs 2-sample, Cp/Cpk, FMEA, Gauge R&R, regression).</div>
+      <div class="meta">3 sections · 29 marks · 18-min timer</div>
+    </a>
+  </div>
+</div>
+
+<!-- WORKED EXAMPLES -->
+<div class="section">
+  <div class="section-head">
+    <h2>Worked Examples & Workbooks</h2>
+    <span class="count">6 items</span>
+  </div>
+  <p class="section-desc">End-to-end worked solutions for VSM, QFD, and the Class 4–5 workbook exercises.</p>
+  <div class="grid">
+    <a class="card" href="./VSM - ABC Clinic Emergency Department (AS-IS).html">
+      <div class="top"><span class="dot" style="background:var(--A)"></span><span class="badge badge-html">HTML</span></div>
+      <div class="title">VSM — ABC Clinic ED (AS-IS)</div>
+      <div class="desc">Class 1 case study: full Value Stream Map with cycle times, wait times, PCE calculation.</div>
+    </a>
+    <a class="card" href="./QFD - Pizza Delivery (Worked Example).xlsx">
+      <div class="top"><span class="dot" style="background:var(--R)"></span><span class="badge badge-xlsx">XLSX</span></div>
+      <div class="title">QFD — Pizza Delivery</div>
+      <div class="desc">Worked QFD example with all 10 steps filled in for a pizza-delivery scenario.</div>
+    </a>
+    <a class="card" href="./Class 4 - Workbook Exercises (Worked Solutions).docx">
+      <div class="top"><span class="dot" style="background:var(--M)"></span><span class="badge badge-docx">DOCX</span></div>
+      <div class="title">Class 4 Workbook — Worked Solutions</div>
+      <div class="desc">All Measure-phase exercises (statistics, Gauge R&R, AAA) with step-by-step solutions.</div>
+    </a>
+    <a class="card" href="./Class 4 - Workbook Exercises MCQ (Component).html">
+      <div class="top"><span class="dot" style="background:var(--M)"></span><span class="badge badge-html">HTML</span></div>
+      <div class="title">Class 4 Workbook MCQ</div>
+      <div class="desc">Practice MCQs covering the Class 4 workbook exercises.</div>
+    </a>
+    <a class="card" href="./Class 5 - Workbook Exercises (Worked Solutions).docx">
+      <div class="top"><span class="dot" style="background:var(--M)"></span><span class="badge badge-docx">DOCX</span></div>
+      <div class="title">Class 5 Workbook — Worked Solutions</div>
+      <div class="desc">All Capability/Sigma/DPMO exercises with step-by-step solutions (piston, DPMO scenarios).</div>
+    </a>
+    <a class="card" href="./Class 5 - Workbook Exercises MCQ (Component).html">
+      <div class="top"><span class="dot" style="background:var(--M)"></span><span class="badge badge-html">HTML</span></div>
+      <div class="title">Class 5 Workbook MCQ</div>
+      <div class="desc">Practice MCQs covering the Class 5 workbook exercises.</div>
+    </a>
+  </div>
+</div>
+
+<!-- EDITABLE WORD DOCS -->
+<div class="section">
+  <div class="section-head">
+    <h2>Editable Versions (Word docs)</h2>
+    <span class="count">8 items</span>
+  </div>
+  <p class="section-desc">Same as the PDFs above, but as Word documents — useful if you want to add your own notes.</p>
+  <div class="grid">
+    <a class="card" href="./Class 1 - Study Guide (Introduction to Lean Six Sigma).docx">
+      <div class="top"><span class="dot" style="background:var(--F)"></span><span class="badge badge-docx">DOCX</span></div>
+      <div class="title">Class 1 — Study Guide (DOCX)</div>
+    </a>
+    <a class="card" href="./Class 2 - Study Guide (Recognize & Define Phases).docx">
+      <div class="top"><span class="dot" style="background:var(--R)"></span><span class="badge badge-docx">DOCX</span></div>
+      <div class="title">Class 2 — Study Guide (DOCX)</div>
+    </a>
+    <a class="card" href="./Class 3 - Study Guide (Define complete & Measure begins).docx">
+      <div class="top"><span class="dot" style="background:var(--D)"></span><span class="badge badge-docx">DOCX</span></div>
+      <div class="title">Class 3 — Study Guide (DOCX)</div>
+    </a>
+    <a class="card" href="./Class 4 - Study Guide (Measure phase - Statistics & MSA).docx">
+      <div class="top"><span class="dot" style="background:var(--M)"></span><span class="badge badge-docx">DOCX</span></div>
+      <div class="title">Class 4 — Study Guide (DOCX)</div>
+    </a>
+    <a class="card" href="./Class 5 - Complete Notes (Consolidated).docx">
+      <div class="top"><span class="dot" style="background:var(--M)"></span><span class="badge badge-docx">DOCX</span></div>
+      <div class="title">Class 5 — Complete Notes (DOCX)</div>
+    </a>
+    <a class="card" href="./Class 6 - Complete Notes (Consolidated).docx">
+      <div class="top"><span class="dot" style="background:var(--A)"></span><span class="badge badge-docx">DOCX</span></div>
+      <div class="title">Class 6 — Complete Notes (DOCX)</div>
+    </a>
+    <a class="card" href="./Class 7 - Complete Notes (Consolidated).docx">
+      <div class="top"><span class="dot" style="background:var(--A)"></span><span class="badge badge-docx">DOCX</span></div>
+      <div class="title">Class 7 — Complete Notes (DOCX)</div>
+    </a>
+    <a class="card" href="./Class 8 - Complete Notes (Consolidated).docx">
+      <div class="top"><span class="dot" style="background:var(--I)"></span><span class="badge badge-docx">DOCX</span></div>
+      <div class="title">Class 8 — Complete Notes (DOCX)</div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  Phase colour key:
+  <span style="color:var(--F);font-weight:600">●</span> Foundations ·
+  <span style="color:var(--R);font-weight:600">●</span> Recognize ·
+  <span style="color:var(--D);font-weight:600">●</span> Define ·
+  <span style="color:var(--M);font-weight:600">●</span> Measure ·
+  <span style="color:var(--A);font-weight:600">●</span> Analyze ·
+  <span style="color:var(--I);font-weight:600">●</span> Improve ·
+  <span style="color:var(--C);font-weight:600">●</span> Control
+  <br><br>
+  Keep all files in the same folder for links to work · Built from class transcripts + KPMG reference book
+</footer>
+
+</main>
+
+<script>
+function toggleTheme() {
+  const cur = document.documentElement.dataset.theme;
+  document.documentElement.dataset.theme = (cur === 'dark') ? '' : 'dark';
+  try { localStorage.setItem('lss_hub_theme', document.documentElement.dataset.theme); } catch(e) {}
+}
+try {
+  const saved = localStorage.getItem('lss_hub_theme');
+  if (saved) document.documentElement.dataset.theme = saved;
+} catch(e) {}
+</script>
+
+</body>
+</html>
